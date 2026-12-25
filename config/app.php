@@ -67,6 +67,9 @@ return [
 
     'timezone' => 'UTC',
 
+    // Waktu Makassar, untuk tanggal dan jam yang dibaca orang. Database tetap memakai UTC.
+    'display_timezone' => 'Asia/Makassar',
+
     /*
     |--------------------------------------------------------------------------
     | Application Locale Configuration

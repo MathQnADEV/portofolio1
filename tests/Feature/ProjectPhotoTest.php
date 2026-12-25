@@ -14,15 +14,6 @@ beforeEach(function () {
     $this->project = Project::factory()->create();
 });
 
-/** Unlike Laravel's fake files, this one is recognised by its content instead of its name. */
-function realUpload(string $name, string $content): UploadedFile
-{
-    $path = tempnam(sys_get_temp_dir(), 'foto');
-    file_put_contents($path, $content);
-
-    return new UploadedFile($path, $name, test: true);
-}
-
 /** A photo as phones store it: sideways, with the turn and the place written next to it. */
 function sidewaysPhoto(int $width, int $height): UploadedFile
 {
@@ -81,15 +72,15 @@ test('a file that is not a usable photo is refused by name', function (Closure $
 })->with([
     'document' => [
         fn () => realUpload('cv.pdf', '%PDF-1.4'),
-        'File "cv.pdf" bukan foto JPG, PNG, atau WebP.',
+        'File "cv.pdf" bukan gambar JPG, PNG, atau WebP.',
     ],
     'script named as a photo' => [
         fn () => realUpload('foto.jpg', '<?php echo 1;'),
-        'File "foto.jpg" bukan foto JPG, PNG, atau WebP.',
+        'File "foto.jpg" bukan gambar JPG, PNG, atau WebP.',
     ],
     'vector drawing' => [
         fn () => realUpload('logo.svg', '<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>'),
-        'File "logo.svg" bukan foto JPG, PNG, atau WebP.',
+        'File "logo.svg" bukan gambar JPG, PNG, atau WebP.',
     ],
     'too heavy' => [
         fn () => UploadedFile::fake()->image('berat.jpg', 40, 30)->size(15 * 1024 + 1),
@@ -101,7 +92,7 @@ test('a file that is not a usable photo is refused by name', function (Closure $
     ],
     'cut off halfway' => [
         fn () => realUpload('putus.png', substr(UploadedFile::fake()->image('a.png', 400, 300)->getContent(), 0, 60)),
-        'Foto "putus.png" rusak atau tidak bisa dibaca.',
+        'File "putus.png" rusak atau tidak bisa dibaca.',
     ],
 ]);
 

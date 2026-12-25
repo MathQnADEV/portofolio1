@@ -29,6 +29,7 @@ export default defineConfig({
             formVariants: true,
         }),
     ]),
+    worker: { format: 'es' },
     server: {
         watch: {
             ignored: [

@@ -20,6 +20,7 @@ return [
     'confirmed' => 'Ulangan :attribute tidak sama.',
     'current_password' => 'Kata sandi salah.',
     'date' => ':Attribute bukan tanggal yang benar.',
+    'date_format' => ':Attribute bukan tanggal yang benar.',
     'dimensions' => 'Ukuran gambar :attribute tidak sesuai.',
     'distinct' => ':Attribute tidak boleh berulang.',
     'email' => ':Attribute harus berupa alamat email yang benar.',

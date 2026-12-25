@@ -1,6 +1,7 @@
 import { Form } from '@inertiajs/react';
 import { Field } from '@/components/panel/field';
 import {
+    TranslatableInput,
     Translations,
     type TranslatableField,
 } from '@/components/panel/translations';
@@ -15,6 +16,7 @@ export function ProjectForm({ project }: { project?: ProjectDetails }) {
         {
             name: 'summary',
             label: 'Ringkasan',
+            hint: 'Satu atau dua kalimat, tampil di daftar proyek.',
             max: 300,
             rows: 3,
             value: project?.summary,
@@ -67,36 +69,14 @@ export function ProjectForm({ project }: { project?: ProjectDetails }) {
                                 )}
                             </Field>
                         </div>
-                        {translatable.map(
-                            ({ name, label, max, rows, value }) => (
-                                <Field
-                                    key={name}
-                                    label={label}
-                                    error={errors[`${name}.id`] ?? errors[name]}
-                                    hint={
-                                        name === 'summary'
-                                            ? 'Satu atau dua kalimat, tampil di daftar proyek.'
-                                            : undefined
-                                    }
-                                >
-                                    {(control) => {
-                                        const shared = {
-                                            ...control,
-                                            name: `${name}.id`,
-                                            defaultValue: value?.id,
-                                            required: true,
-                                            maxLength: max,
-                                        };
-
-                                        return rows ? (
-                                            <textarea {...shared} rows={rows} />
-                                        ) : (
-                                            <input {...shared} />
-                                        );
-                                    }}
-                                </Field>
-                            ),
-                        )}
+                        {translatable.map((field) => (
+                            <TranslatableInput
+                                key={field.name}
+                                field={field}
+                                code="id"
+                                errors={errors}
+                            />
+                        ))}
                         <Field
                             label="Teknologi"
                             hint="Pisahkan dengan koma, misalnya Laravel, React, MySQL."

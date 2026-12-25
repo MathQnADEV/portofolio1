@@ -136,9 +136,17 @@ Satu akun di `/admin`, tanpa pendaftaran, dengan verifikasi dua langkah. Akun di
 Aturan yang berlaku untuk semua isi:
 
 - Isi baru selalu Draf. Status diubah dengan tombol sendiri, tidak lewat formulir isi, dan waktu terbitnya disimpan untuk Kabar.
-- Isi baru tampil paling atas sampai urutannya diubah. Urutan diubah dengan tombol yang bisa dipakai dari keyboard.
+- Proyek dan Prestasi baru tampil paling atas sampai urutannya diubah. Urutan diubah dengan tombol yang bisa dipakai dari keyboard. Sertifikat selalu urut dari tanggal terbit terbaru.
 - Foto diunggah sesudah isinya tersimpan. Foto pertama menjadi sampul.
 - Foto disimpan sebagai WebP dengan sisi terpanjang 1920 piksel. File aslinya, termasuk data lokasi pemotretan, tidak disimpan.
+
+Aturan Sertifikat dan Prestasi:
+
+- Pengunjung hanya mendapat gambar Sertifikat. PDF aslinya disimpan tertutup dan hanya bisa dibuka dari panel.
+- Gambar untuk PDF dibuat otomatis dari halaman pertamanya, di browser admin. Gambarnya bisa diganti sendiri.
+- Prestasi baru bisa Terbit bila punya bukti yang bisa dilihat pengunjung: tautan, atau Sertifikat yang sudah Terbit.
+- Sertifikat yang menjadi satu-satunya bukti Prestasi yang Terbit tidak bisa dihapus atau dijadikan Draf.
+- Sertifikat ditandai Kedaluwarsa sesudah hari terakhirnya lewat, menurut waktu Makassar.
 
 Semua isi berstatus Draf atau Terbit, dengan kolom terpisah untuk ID, EN, dan JP. Hanya ID yang wajib. Tombol Terjemahkan ditunda (issue 15).
 
@@ -158,7 +166,9 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 - Laravel 13, Fortify, Inertia 3, React 19, TypeScript, Tailwind 4. SQLite di laptop, MySQL di Hostinger.
 - GSAP dan Lenis dipakai untuk gerak halaman depan. Pustaka baru selalu ditanyakan dulu ke Shaquille.
 - Font diunduh saat build dan disajikan dari server sendiri.
-- Foto diolah dengan `Image` bawaan Laravel dan pustaka `intervention/image`. Yang diterima JPG, PNG, dan WebP, paling besar 15 MB dan 6000 piksel per sisi.
+- Semua gambar disimpan lewat `App\Services\WebImages`, memakai `Image` bawaan Laravel dan pustaka `intervention/image`. Yang diterima JPG, PNG, dan WebP, paling besar 15 MB dan 6000 piksel per sisi.
+- `pdfjs-dist` hanya dimuat saat admin memilih PDF, tidak pernah di halaman pengunjung.
+- Tindakan yang melanggar aturan isi ditolak dengan `App\Exceptions\ActionRefused`, dan pesannya tampil di halaman asal.
 - Isi yang punya status memakai `App\Concerns\Publishable`, dan yang punya urutan memakai `App\Concerns\Sortable`. Halaman publik wajib mengambil isinya lewat `published()`.
 - Judul, deskripsi, dan gambar pratinjau tautan ditulis dari server.
 - Halaman publik didaftarkan di grup `{locale}` di `routes/web.php`, dan komponennya di `pages/site`.
@@ -207,20 +217,21 @@ Sebuah issue selesai bila semua syaratnya dicentang, tes, Larastan, Pint, TypeSc
 
 Semua tanggal di bawah adalah 25 Desember 2026.
 
-| #   | Keputusan Shaquille                                                        | Akibatnya                                          |
-| --- | -------------------------------------------------------------------------- | -------------------------------------------------- |
-| 1   | Situs untuk menarik orang pada karyanya sendiri, bukan jualan jasa         | Kaladipa tampil sebagai cerita                     |
-| 2   | Persis gaya mono, kecuali fontnya JetBrains Mono                           | Ukuran dan waktu gerak diukur, bukan dikira-kira   |
-| 3   | Tiga bahasa: ID, EN, JP                                                    | Kolom terpisah untuk tiap bahasa                   |
-| 4   | Bagian bisa ditambah dari panel, bentuknya sama seperti mono               | Hanya ada empat Tata letak                         |
-| 5   | Logo kanji 灼 tanpa tulisan SHAQ                                           | Nama lengkap di bawah logo, hanya di layar pertama |
-| 6   | Ungu dibatalkan karena bertabrakan dengan gambar Dunia, diganti merah bara | Warna baru selalu dicoba di atas gambar Dunia      |
-| 7   | Dunia yang digambar dengan kode ditolak karena terlihat buatan AI          | Dipakai gambar pilihan Shaquille                   |
-| 8   | Issue dibuat sebelum mulai mengerjakan                                     | Lihat bagian 10                                    |
-| 9   | Ada tempat untuk game, dari Enka.Network atau diisi sendiri                | Issue 17 dan 18                                    |
-| 10  | Panel admin bawaan starter kit ditolak, harus seperti Sipakainge           | Issue 20 dan [gaya-panel.md](gaya-panel.md)        |
-| 11  | Acuan harus dibaca total, dan hasilnya ditulis di PRD                      | Dokumen ini dan kedua lampirannya                  |
-| 12  | Pustaka `intervention/image` boleh dipasang untuk mengolah foto            | Dipakai semua unggahan gambar                      |
+| #   | Keputusan Shaquille                                                          | Akibatnya                                          |
+| --- | ---------------------------------------------------------------------------- | -------------------------------------------------- |
+| 1   | Situs untuk menarik orang pada karyanya sendiri, bukan jualan jasa           | Kaladipa tampil sebagai cerita                     |
+| 2   | Persis gaya mono, kecuali fontnya JetBrains Mono                             | Ukuran dan waktu gerak diukur, bukan dikira-kira   |
+| 3   | Tiga bahasa: ID, EN, JP                                                      | Kolom terpisah untuk tiap bahasa                   |
+| 4   | Bagian bisa ditambah dari panel, bentuknya sama seperti mono                 | Hanya ada empat Tata letak                         |
+| 5   | Logo kanji 灼 tanpa tulisan SHAQ                                             | Nama lengkap di bawah logo, hanya di layar pertama |
+| 6   | Ungu dibatalkan karena bertabrakan dengan gambar Dunia, diganti merah bara   | Warna baru selalu dicoba di atas gambar Dunia      |
+| 7   | Dunia yang digambar dengan kode ditolak karena terlihat buatan AI            | Dipakai gambar pilihan Shaquille                   |
+| 8   | Issue dibuat sebelum mulai mengerjakan                                       | Lihat bagian 10                                    |
+| 9   | Ada tempat untuk game, dari Enka.Network atau diisi sendiri                  | Issue 17 dan 18                                    |
+| 10  | Panel admin bawaan starter kit ditolak, harus seperti Sipakainge             | Issue 20 dan [gaya-panel.md](gaya-panel.md)        |
+| 11  | Acuan harus dibaca total, dan hasilnya ditulis di PRD                        | Dokumen ini dan kedua lampirannya                  |
+| 12  | Pustaka `intervention/image` boleh dipasang untuk mengolah foto              | Dipakai semua unggahan gambar                      |
+| 13  | Pustaka `pdfjs-dist` boleh dipasang untuk membuat gambar dari PDF Sertifikat | Cukup memilih PDF, gambarnya jadi sendiri          |
 
 ## 12. Belum diputuskan
 
@@ -228,5 +239,7 @@ Semua tanggal di bawah adalah 25 Desember 2026.
 | ---------------------------------------------------------------------------------------------- | ---------------- |
 | Gambar Dunia untuk versi publik, karena gambar sekarang memuat karakter anime milik pihak lain | Issue 14         |
 | Empat gambar Tokoh versi anime                                                                 | Issue 9          |
+| Gambar kartu untuk Prestasi yang buktinya hanya tautan, seperti Sipakainge                     | Issue 9          |
+| Apakah pengunjung boleh mengunduh PDF asli Sertifikat. Sementara ini tidak                     | Issue 11         |
 | File sertifikat BNSP dan IDSECCONF                                                             | Issue 12         |
 | UID Genshin Impact                                                                             | Issue 17         |

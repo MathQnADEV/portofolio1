@@ -50,14 +50,6 @@ class Project extends Model
         ];
     }
 
-    protected static function booted(): void
-    {
-        // Proyek baru tampil paling atas sampai urutannya diubah.
-        static::creating(function (Project $project): void {
-            $project->position ??= (int) static::query()->min('position') - 1;
-        });
-    }
-
     /**
      * Foto pertama adalah sampulnya.
      *
