@@ -1,9 +1,6 @@
 import { Form, router } from '@inertiajs/react';
-import Heading from '@/components/heading';
-import InputError from '@/components/input-error';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import { ConfirmDialog } from '@/components/panel/confirm-dialog';
+import { Field } from '@/components/panel/field';
 import {
     confirm,
     disable,
@@ -25,17 +22,13 @@ const loadRecoveryCodes = () => router.reload({ only: ['recoveryCodes'] });
 
 export function TwoFactorSettings({ enabled, setup, recoveryCodes }: Props) {
     return (
-        <section className="space-y-6">
-            <Heading
-                variant="small"
-                title="Verifikasi dua langkah"
-                description={
-                    enabled
-                        ? 'Menyala. Setiap masuk butuh kode dari aplikasi autentikator.'
-                        : 'Mati. Nyalakan supaya sandi yang bocor saja tidak cukup untuk masuk.'
-                }
-            />
-
+        <section className="panel-section is-putih">
+            <h2>Verifikasi dua langkah</h2>
+            <p>
+                {enabled
+                    ? 'Menyala. Setiap masuk butuh kode dari ponselmu.'
+                    : 'Mati. Nyalakan supaya sandi yang bocor saja tidak cukup untuk masuk.'}
+            </p>
             {enabled ? (
                 <EnabledActions recoveryCodes={recoveryCodes} />
             ) : setup ? (
@@ -43,7 +36,12 @@ export function TwoFactorSettings({ enabled, setup, recoveryCodes }: Props) {
             ) : (
                 <Form {...enable.form()} options={keepScroll}>
                     {({ processing }) => (
-                        <Button disabled={processing}>Nyalakan</Button>
+                        <button
+                            className="panel-button is-utama"
+                            disabled={processing}
+                        >
+                            Nyalakan
+                        </button>
                     )}
                 </Form>
             )}
@@ -54,111 +52,127 @@ export function TwoFactorSettings({ enabled, setup, recoveryCodes }: Props) {
 /** Pindai kode QR, lalu buktikan aplikasinya sudah tersambung. */
 function SetupSteps({ setup }: { setup: TwoFactorSetup }) {
     return (
-        <div className="space-y-6">
-            <ol className="list-decimal space-y-4 pl-5 text-sm">
+        <>
+            <ol className="panel-steps">
                 <li>
-                    Pindai kode ini dengan aplikasi autentikator, misalnya
-                    Google Authenticator atau 1Password.
+                    <p>
+                        Pindai kode ini dengan aplikasi autentikator, misalnya
+                        Google Authenticator.
+                    </p>
                     <img
                         src={setup.qrCode}
                         alt="Kode QR untuk aplikasi autentikator"
-                        className="mt-3 size-48 rounded-md border bg-white p-2"
                     />
-                    <span className="mt-3 block text-muted-foreground">
-                        Tidak bisa memindai? Ketik kunci ini di aplikasinya:
-                    </span>
-                    <code className="block font-bold break-all select-all">
-                        {setup.secret}
-                    </code>
+                    <p>
+                        Tidak bisa memindai? Ketik kunci ini:
+                        <code>{setup.secret}</code>
+                    </p>
                 </li>
-                <li>Ketik 6 angka yang muncul di aplikasi.</li>
+                <li>
+                    <p>Ketik 6 angka yang muncul di aplikasi.</p>
+                    <Form
+                        {...confirm.form()}
+                        options={keepScroll}
+                        errorBag="confirmTwoFactorAuthentication"
+                        resetOnError
+                        onSuccess={loadRecoveryCodes}
+                        className="panel-form"
+                    >
+                        {({ processing, errors }) => (
+                            <>
+                                <Field label="Kode" error={errors.code}>
+                                    {(control) => (
+                                        <input
+                                            {...control}
+                                            name="code"
+                                            required
+                                            inputMode="numeric"
+                                            autoComplete="one-time-code"
+                                        />
+                                    )}
+                                </Field>
+                                <button
+                                    className="panel-button is-utama"
+                                    disabled={processing}
+                                >
+                                    Selesaikan
+                                </button>
+                            </>
+                        )}
+                    </Form>
+                    <Form {...disable.form()} options={keepScroll}>
+                        {({ processing }) => (
+                            <button
+                                className="panel-link"
+                                disabled={processing}
+                            >
+                                Batalkan pemasangan
+                            </button>
+                        )}
+                    </Form>
+                </li>
             </ol>
-
-            <Form
-                {...confirm.form()}
-                options={keepScroll}
-                errorBag="confirmTwoFactorAuthentication"
-                resetOnError
-                onSuccess={loadRecoveryCodes}
-                className="space-y-4"
-            >
-                {({ processing, errors }) => (
-                    <>
-                        <div className="grid gap-2">
-                            <Label htmlFor="code">Kode 6 angka</Label>
-                            <Input
-                                id="code"
-                                name="code"
-                                required
-                                className="max-w-40"
-                                inputMode="numeric"
-                                autoComplete="one-time-code"
-                                aria-invalid={Boolean(errors.code)}
-                                aria-describedby="code-error"
-                            />
-                            <InputError id="code-error" message={errors.code} />
-                        </div>
-                        <Button disabled={processing}>
-                            Selesaikan pemasangan
-                        </Button>
-                    </>
-                )}
-            </Form>
-
-            <Form {...disable.form()} options={keepScroll}>
-                {({ processing }) => (
-                    <Button variant="ghost" disabled={processing}>
-                        Batal
-                    </Button>
-                )}
-            </Form>
-        </div>
+        </>
     );
 }
 
 function EnabledActions({ recoveryCodes }: { recoveryCodes?: string[] }) {
     return (
-        <div className="space-y-6">
-            {recoveryCodes ? (
-                <div className="space-y-3 rounded-lg border bg-card p-4">
-                    <p className="text-sm">
-                        Simpan kode ini di pengelola sandi. Tiap kode hanya bisa
-                        dipakai sekali, saat ponselmu tidak ada.
+        <div className="grid gap-7">
+            {recoveryCodes && (
+                <div className="panel-codes">
+                    <p>
+                        Simpan kode ini di pengelola sandi. Tiap kode berlaku
+                        sekali, untuk saat ponselmu tidak ada.
                     </p>
-                    <ul
-                        aria-label="Kode pemulihan"
-                        className="grid gap-1 text-sm font-bold select-all sm:grid-cols-2"
-                    >
+                    <ul aria-label="Kode pemulihan">
                         {recoveryCodes.map((code) => (
                             <li key={code}>{code}</li>
                         ))}
                     </ul>
                 </div>
-            ) : (
-                <Button variant="outline" onClick={loadRecoveryCodes}>
-                    Lihat kode pemulihan
-                </Button>
             )}
-
-            <div className="flex flex-wrap gap-3">
-                <Form
-                    {...regenerateRecoveryCodes.form()}
-                    options={keepScroll}
-                    onSuccess={loadRecoveryCodes}
+            <div className="panel-actions">
+                {recoveryCodes ? (
+                    <Form
+                        {...regenerateRecoveryCodes.form()}
+                        options={keepScroll}
+                        onSuccess={loadRecoveryCodes}
+                    >
+                        {({ processing }) => (
+                            <button
+                                className="panel-button"
+                                disabled={processing}
+                            >
+                                Buat kode baru
+                            </button>
+                        )}
+                    </Form>
+                ) : (
+                    <button
+                        type="button"
+                        className="panel-button"
+                        onClick={loadRecoveryCodes}
+                    >
+                        Lihat kode pemulihan
+                    </button>
+                )}
+                <ConfirmDialog
+                    action="Matikan"
+                    title="Matikan verifikasi dua langkah?"
+                    text="Sesudah ini, kata sandi saja cukup untuk masuk. Kode pemulihan yang lama tidak berlaku lagi."
                 >
-                    {({ processing }) => (
-                        <Button variant="outline" disabled={processing}>
-                            Buat kode pemulihan baru
-                        </Button>
-                    )}
-                </Form>
-                <Form {...disable.form()} options={keepScroll}>
-                    {({ processing }) => (
-                        <Button variant="destructive" disabled={processing}>
-                            Matikan verifikasi
-                        </Button>
-                    )}
-                </Form>
+                    <Form {...disable.form()} options={keepScroll}>
+                        {({ processing }) => (
+                            <button
+                                className="panel-button is-bahaya"
+                                disabled={processing}
+                            >
+                                Matikan verifikasi
+                            </button>
+                        )}
+                    </Form>
+                </ConfirmDialog>
             </div>
         </div>
     );

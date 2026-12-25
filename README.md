@@ -59,15 +59,17 @@ npm run check:fix
 
 ## Susunan kode
 
-| Letak                                  | Isi                                         |
-| -------------------------------------- | ------------------------------------------- |
-| `resources/js/pages`                   | Halaman, satu file per alamat               |
-| `resources/js/components`              | Komponen, termasuk logo                     |
-| `resources/css/app.css`                | Warna situs dan aksen tiap bagian           |
-| `vite.config.ts`                       | Daftar font yang diunduh saat build         |
-| [GLOSSARY.md](GLOSSARY.md)             | Arti istilah yang dipakai di kode dan issue |
-| [docs/rancangan.md](docs/rancangan.md) | Rancangan tampilan, isi, dan panel admin    |
-| [docs/adr](docs/adr)                   | Alasan di balik keputusan teknis            |
+| Letak                                    | Isi                                         |
+| ---------------------------------------- | ------------------------------------------- |
+| `resources/js/pages`                     | Halaman, satu file per alamat               |
+| `resources/js/components`                | Komponen, termasuk logo                     |
+| `resources/css/app.css`                  | Warna situs dan aksen tiap bagian           |
+| `vite.config.ts`                         | Daftar font yang diunduh saat build         |
+| [GLOSSARY.md](GLOSSARY.md)               | Arti istilah yang dipakai di kode dan issue |
+| [docs/PRD.md](docs/PRD.md)               | Tujuan, isi, aturan, dan keputusan          |
+| [docs/gaya-situs.md](docs/gaya-situs.md) | Ukuran dan gerak halaman pengunjung         |
+| [docs/gaya-panel.md](docs/gaya-panel.md) | Pola tampilan panel admin                   |
+| [docs/adr](docs/adr)                     | Alasan di balik keputusan teknis            |
 
 ## Yang tidak masuk repo
 
