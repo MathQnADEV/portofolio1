@@ -1,15 +1,15 @@
 import '../../css/site.css';
 import type { ReactNode } from 'react';
-import { LocaleSwitcher } from '@/components/locale-switcher';
+import { Cursor } from '@/components/site/cursor';
+import { PageTransition } from '@/components/site/page-transition';
 
-/** Kerangka halaman publik. */
+/** Kerangka halaman publik. Kepala halamannya berbeda-beda, jadi ditulis di halamannya. */
 export default function SiteLayout({ children }: { children: ReactNode }) {
     return (
         <>
-            <header className="site-header">
-                <LocaleSwitcher />
-            </header>
             {children}
+            <PageTransition />
+            <Cursor />
         </>
     );
 }

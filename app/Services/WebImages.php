@@ -2,6 +2,9 @@
 
 namespace App\Services;
 
+use App\Models\Section;
+use App\Models\SectionItem;
+use App\Models\SiteProfile;
 use App\Support\ImageMemory;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Image\ImageException;
@@ -9,6 +12,7 @@ use Illuminate\Support\Facades\Image;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
+use Throwable;
 
 /**
  * Menyimpan gambar unggahan dalam bentuk yang siap tampil di situs.
@@ -56,6 +60,42 @@ class WebImages
         }
 
         return ['path' => $path, 'width' => $width, 'height' => $height];
+    }
+
+    /**
+     * Mengganti gambar milik sebuah isi, lihat App\Concerns\HasImage.
+     *
+     * File lama dihapus setelah database selesai. Bila gagal, yang tersisa hanya file yang tidak dipakai lagi.
+     *
+     * @throws ValidationException
+     */
+    public function replace(Section|SectionItem|SiteProfile $owner, UploadedFile $upload, string $folder): void
+    {
+        $old = $owner->image_path;
+        $image = $this->store($upload, $folder, 'image');
+
+        try {
+            $owner->forceFill([
+                'image_path' => $image['path'],
+                'image_width' => $image['width'],
+                'image_height' => $image['height'],
+            ])->save();
+        } catch (Throwable $exception) {
+            $this->delete([$image['path']]);
+
+            throw $exception;
+        }
+
+        $this->delete([$old]);
+    }
+
+    public function remove(Section|SectionItem|SiteProfile $owner): void
+    {
+        $old = $owner->image_path;
+
+        $owner->forceFill(['image_path' => null, 'image_width' => null, 'image_height' => null])->save();
+
+        $this->delete([$old]);
     }
 
     /**

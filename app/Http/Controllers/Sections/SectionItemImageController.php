@@ -6,17 +6,18 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ImageRequest;
 use App\Models\Section;
 use App\Models\SectionItem;
-use App\Services\SectionImages;
+use App\Services\Sections;
+use App\Services\WebImages;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 
 class SectionItemImageController extends Controller
 {
-    public function __construct(private readonly SectionImages $images) {}
+    public function __construct(private readonly WebImages $images) {}
 
     public function update(ImageRequest $request, Section $section, SectionItem $item): RedirectResponse
     {
-        $this->images->replace($item, $request->upload());
+        $this->images->replace($item, $request->upload(), Sections::Folder);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Gambar tersimpan.']);
 

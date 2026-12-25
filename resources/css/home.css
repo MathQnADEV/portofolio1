@@ -1,0 +1,811 @@
+@import 'lenis/dist/lenis.css';
+
+/*
+ * Halaman depan. Susunannya mengikuti prototipe, dan satuannya docs/gaya-situs.md
+ * bagian 1: `--u` adalah satu piksel di layar rancangan 1200 x 640.
+ */
+.home {
+    --u: min(100vw / 1200, 100vh / 640, 1px);
+    --edge: max(18px, 40 * var(--u));
+    --button: max(48px, 80 * var(--u));
+    --night: 30 22 18;
+    --stabilo: var(--color-bara);
+    /* Jari-jarinya harus menutup sudut layar di semua sudut putaran. */
+    --world: max(216vh, 124vw);
+    --bounce: cubic-bezier(0.54, 1.82, 0.81, 1.06);
+    --smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow-x: clip;
+    color: #fff;
+    background: #2a2423;
+}
+.home :focus-visible,
+.menu :focus-visible {
+    outline: 3px solid var(--color-bara-muda);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-tinta);
+}
+/* Selama menu terbuka, halaman di belakangnya tidak ikut tergulir. */
+html:has(.menu[open]) {
+    overflow: hidden;
+}
+
+/* ---------- Dunia ---------- */
+.stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+.stage__zoom {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 126vh;
+    will-change: transform;
+}
+.stage__zoom img {
+    position: absolute;
+    top: 52vh;
+    left: 50%;
+    width: var(--world);
+    max-width: none;
+    height: var(--world);
+    margin: calc(var(--world) / -2) 0 0 calc(var(--world) / -2);
+    will-change: transform;
+}
+.stage__shade {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse 75% 80% at 50% 48%,
+            transparent 50%,
+            rgb(var(--night) / 0.62)
+        ),
+        linear-gradient(
+            90deg,
+            rgb(var(--night) / 0.55),
+            transparent 34% 80%,
+            rgb(var(--night) / 0.3)
+        ),
+        linear-gradient(0deg, rgb(var(--night) / 0.6), transparent 34%);
+}
+
+/* ---------- Kepala yang ikut tergulir ---------- */
+.head {
+    position: fixed;
+    z-index: 30;
+    inset: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--edge);
+    pointer-events: none;
+}
+.head > * {
+    pointer-events: auto;
+}
+.head__logo {
+    width: max(56px, 80 * var(--u));
+}
+.head__logo,
+.head > .menu-button {
+    transition:
+        opacity 0.4s,
+        transform 0.5s var(--smooth),
+        visibility 0.4s;
+}
+/* Di layar pertama sudah ada logo besar dan tautan mendatar. */
+.home[data-first='true'] .head__logo,
+.home[data-first='true'] .head > .menu-button {
+    opacity: 0;
+    transform: translateY(-60px);
+    visibility: hidden;
+}
+
+/* ---------- Tombol menu ---------- */
+.menu-button {
+    position: relative;
+    display: grid;
+    width: var(--button);
+    aspect-ratio: 1;
+    place-content: center;
+    gap: 9px;
+    border: 1.5px solid rgb(255 255 255 / 0.7);
+    border-radius: 50%;
+    background: var(--color-tinta);
+    outline: 3px solid var(--color-tinta);
+    cursor: pointer;
+}
+.menu-button i {
+    width: max(20px, 26 * var(--u));
+    height: 2px;
+    background: currentcolor;
+    transition: transform 0.35s var(--smooth);
+}
+@media (hover: hover) {
+    .menu-button:hover i:first-child {
+        transform: translateX(3px);
+    }
+    .menu-button:hover i:last-child {
+        transform: translateX(-3px);
+    }
+}
+
+/* ---------- Layar pertama ---------- */
+.first {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 520px;
+    overflow: clip;
+}
+.first__photo {
+    position: absolute;
+    bottom: -27vh;
+    left: 53%;
+    width: auto;
+    max-width: none;
+    height: 105vh;
+    translate: -50% 0;
+    pointer-events: none;
+    will-change: opacity;
+}
+/* Diam di tempat selama memudar. Tanpa gerak, fotonya ikut tergulir seperti biasa. */
+.is-moving .first__photo {
+    position: fixed;
+}
+.first__intro {
+    position: relative;
+    height: 100%;
+}
+.first__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: max(12px, 14 * var(--u)) calc(var(--edge) - 12px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    background: linear-gradient(rgb(var(--night) / 0.7), transparent);
+}
+.first__bar nav ul {
+    display: flex;
+    flex-wrap: wrap;
+}
+.first__bar nav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 12px;
+    font-size: max(16px, 20 * var(--u));
+    text-transform: uppercase;
+}
+.first__left {
+    position: absolute;
+    top: max(120px, 170 * var(--u));
+    bottom: var(--edge);
+    left: var(--edge);
+    display: flex;
+    width: clamp(260px, 28vw, 440px);
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+/* Garis tepi gelap menjaga tulisannya terbaca di atas gambar apa pun. */
+.first__title {
+    font-weight: 800;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 7px var(--color-tinta);
+}
+.first__title p {
+    font-size: clamp(22px, min(2.2vw, 4vh), 36px);
+    line-height: 1.12;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+}
+.first__title em {
+    color: var(--color-bara-muda);
+    font-size: 1.12em;
+    font-style: normal;
+}
+.first__title h1 {
+    margin-top: max(10px, 18 * var(--u));
+}
+.first__title h1 svg {
+    width: max(96px, 156 * var(--u));
+    margin-left: -8px;
+}
+.first__title h1 span {
+    display: block;
+    margin-top: 6px;
+    font-size: max(15px, 18 * var(--u));
+    letter-spacing: -0.03em;
+    -webkit-text-stroke-width: 5px;
+}
+.first__right {
+    position: absolute;
+    top: max(84px, 110 * var(--u));
+    right: var(--edge);
+    display: flex;
+    width: max(210px, 250 * var(--u));
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* ---------- Unduh CV ---------- */
+.pill {
+    position: relative;
+    display: flex;
+    min-width: max(170px, 180 * var(--u));
+    min-height: max(48px, 62 * var(--u));
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0 18px;
+    overflow: hidden;
+    border: 1.5px solid #fff;
+    border-radius: 99px;
+    font-size: max(14px, 15 * var(--u));
+    font-weight: 800;
+    background: rgb(var(--night) / 0.72);
+    isolation: isolate;
+}
+/* Latar menyapu dari kiri, lalu panahnya bergeser. */
+.pill::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--color-bara);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+}
+.pill svg {
+    width: 22px;
+    flex: none;
+    transition: transform 0.25s 0.2s;
+}
+
+/* ---------- Kabar yang disematkan ---------- */
+.pinned {
+    display: grid;
+    width: 100%;
+    gap: max(12px, 20 * var(--u));
+    margin-top: max(28px, 90 * var(--u));
+}
+.pinned li > * {
+    display: grid;
+    justify-items: start;
+    padding: 12px 16px 14px;
+    border: 2px solid var(--color-tinta);
+    border-radius: 12px;
+    color: var(--color-tinta);
+    font-size: 14px;
+    line-height: 1.35;
+    background: #fff;
+    outline: 3px solid #fff;
+    transition: transform 0.4s var(--bounce);
+}
+.pinned li:nth-child(even) > * {
+    background: var(--color-krem);
+}
+.pinned small {
+    margin-bottom: 6px;
+    padding: 1px 10px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--color-tinta);
+}
+
+/* ---------- Proyek unggulan ---------- */
+.featured {
+    position: relative;
+    display: grid;
+    width: max(210px, 250 * var(--u));
+    min-height: max(112px, 136 * var(--u));
+    align-content: end;
+    overflow: hidden;
+    padding: 14px 18px;
+    border-radius: 24px;
+    font-size: 14px;
+    line-height: 1.35;
+    background: var(--color-bara);
+    outline: 1.5px solid #fff;
+    isolation: isolate;
+    transition: transform 0.4s var(--bounce);
+}
+.featured img {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Tulisannya tetap terbaca di atas foto yang terang. */
+.featured img + small::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgb(var(--night) / 0.92) 30%,
+        rgb(var(--night) / 0.45)
+    );
+}
+.featured small {
+    font-size: 13px;
+    font-weight: 700;
+}
+.featured b {
+    font-size: 18px;
+    letter-spacing: -0.03em;
+}
+
+/* ---------- Bagian ---------- */
+.part {
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ---------- Nomor dan judul Bagian ---------- */
+.marker {
+    position: fixed;
+    z-index: 20;
+    bottom: var(--edge);
+    left: var(--edge);
+    font-weight: 800;
+    text-shadow: 0 2px 14px rgb(var(--night) / 0.7);
+    pointer-events: none;
+    animation: appear 0.3s;
+}
+.marker p {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+.marker b {
+    display: flex;
+    overflow: hidden;
+    font-size: max(30px, 44 * var(--u));
+    font-weight: 400;
+    line-height: 1;
+}
+.marker p > span {
+    position: relative;
+    padding-left: 14px;
+    border-left: 1.5px solid rgb(255 255 255 / 0.6);
+    font-size: 20px;
+    line-height: 1;
+}
+.marker small {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    padding-bottom: 5px;
+    font-size: 12px;
+}
+.marker i {
+    font-size: 16px;
+    font-style: normal;
+    line-height: 1.2;
+}
+.marker strong {
+    display: flex;
+    overflow: hidden;
+    font-size: max(35px, 58 * var(--u));
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    white-space: pre;
+}
+.marker b span,
+.marker strong span {
+    animation: rise 0.4s var(--smooth) both;
+}
+
+/* ---------- Tombol gulir ---------- */
+.scroll-button {
+    position: fixed;
+    z-index: 20;
+    right: var(--edge);
+    bottom: var(--edge);
+    display: grid;
+    width: max(76px, 120 * var(--u));
+    aspect-ratio: 1;
+    place-content: center;
+    justify-items: center;
+    gap: max(4px, 12 * var(--u));
+    border-radius: 50%;
+    font-size: max(12px, 14 * var(--u));
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+    background: rgb(var(--night) / 0.5);
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45);
+}
+.scroll-button svg {
+    width: max(16px, 20 * var(--u));
+    height: auto;
+    transition: transform 0.25s;
+}
+/* Garis lingkaran tergambar ulang tiap 4 detik: dua separuh garis yang diputar masuk ke bingkainya. */
+.scroll-ring,
+.scroll-ring i {
+    position: absolute;
+    inset: 0;
+}
+.scroll-ring i {
+    left: 50%;
+    overflow: hidden;
+}
+.scroll-ring i + i {
+    right: 50%;
+    left: 0;
+}
+.scroll-ring i::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 -100%;
+    border: 2px solid var(--color-bara-muda);
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    animation: ring-right 4s linear infinite;
+}
+.scroll-ring i + i::before {
+    inset: 0 -100% 0 0;
+    border-color: transparent var(--color-bara-muda) var(--color-bara-muda)
+        transparent;
+    animation-name: ring-left;
+}
+/* -45 derajat membuat garisnya tersembunyi di separuh yang lain, 135 derajat memperlihatkan semuanya. */
+@keyframes ring-right {
+    0% {
+        transform: rotate(-45deg);
+    }
+    20%,
+    100% {
+        transform: rotate(135deg);
+    }
+}
+@keyframes ring-left {
+    0%,
+    20% {
+        transform: rotate(-45deg);
+    }
+    40%,
+    100% {
+        transform: rotate(135deg);
+    }
+}
+
+/* ---------- Menu layar penuh ---------- */
+.menu {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    /* Bukan hidden: fokus pada tautan yang masih di luar layar akan menggulirnya. */
+    overflow: clip;
+    color: #fff;
+    background: #2a2423;
+    opacity: 0;
+    transition:
+        opacity 0.3s,
+        overlay 0.3s allow-discrete,
+        display 0.3s allow-discrete;
+}
+.menu[open] {
+    opacity: 1;
+}
+.menu__world {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(150vw, 150vh);
+    max-width: none;
+    height: auto;
+    translate: -50% -50%;
+}
+.menu__figure {
+    position: absolute;
+    bottom: -20vh;
+    left: 25%;
+    width: auto;
+    max-width: none;
+    height: 105vh;
+    translate: -50% 0;
+}
+.menu__panel {
+    position: absolute;
+    inset: 0 0 0 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 40px clamp(24px, 4vw, 64px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgb(var(--night) / 0.62);
+    backdrop-filter: blur(4px);
+    transition: transform 0.3s cubic-bezier(0.54, 0.32, 0.46, 1.03);
+}
+.menu:not([open]) .menu__panel {
+    transform: translateX(100%);
+}
+.menu__panel > ul {
+    margin-block: auto;
+}
+.menu__panel > ul a {
+    display: inline-flex;
+    min-height: 44px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 14px;
+    padding: 6px 0;
+    font-size: clamp(26px, min(2.7vw, 5vh), 36px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+}
+.menu__panel > ul small {
+    font-size: 15px;
+    letter-spacing: 0;
+    text-transform: none;
+}
+.menu__extra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    margin-left: -8px;
+}
+.menu__extra > a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0 8px;
+    font-weight: 800;
+}
+.menu__news {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    width: 50%;
+    align-items: center;
+    gap: 20px;
+    padding-right: 20px;
+    background: var(--color-tinta);
+}
+.menu__news b {
+    padding: 20px 24px;
+    background: #000;
+}
+.menu__news span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.menu-button.is-close {
+    position: absolute;
+    top: var(--edge);
+    right: var(--edge);
+    color: var(--color-tinta);
+    border-color: var(--color-tinta);
+    background: var(--color-krem);
+    outline-color: var(--color-krem);
+}
+.menu-button.is-close i:first-child {
+    transform: translateY(5.5px) rotate(45deg);
+}
+.menu-button.is-close i:last-child {
+    transform: translateY(-5.5px) rotate(-45deg);
+}
+.menu__panel li {
+    transition:
+        opacity 0.4s calc(0.15s + var(--i, 0) * 0.05s),
+        transform 0.4s calc(0.15s + var(--i, 0) * 0.05s) var(--smooth);
+}
+@starting-style {
+    .menu[open] {
+        opacity: 0;
+    }
+    .menu[open] .menu__panel {
+        transform: translateX(100%);
+    }
+    .menu[open] .menu__panel li {
+        opacity: 0;
+        transform: translateY(25%);
+    }
+    .menu[open] .is-close i {
+        transform: none;
+    }
+}
+
+/* ---------- Layar pembuka ---------- */
+.opening {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-krem);
+    transition: opacity 0.3s;
+}
+.opening[data-leaving='true'] {
+    opacity: 0;
+    pointer-events: none;
+}
+.opening__logo {
+    width: min(38vw, 220px);
+    animation:
+        grow 0.4s var(--bounce) both,
+        shake 1.4s 0.6s infinite;
+}
+
+@media (hover: hover) {
+    .pill:hover::before {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+    .pill:hover svg {
+        transform: translateX(50%);
+    }
+    .pinned a:hover,
+    .featured:is(a):hover {
+        transform: translateY(-6px);
+    }
+    .scroll-button:hover svg {
+        transform: translateY(4px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}
+@keyframes rise {
+    from {
+        transform: translateY(110%);
+    }
+}
+@keyframes grow {
+    from {
+        opacity: 0;
+        transform: scale(0.25);
+    }
+}
+@keyframes shake {
+    0%,
+    30%,
+    100% {
+        rotate: 0deg;
+    }
+    8% {
+        rotate: -7deg;
+    }
+    16% {
+        rotate: 6deg;
+    }
+    24% {
+        rotate: -3deg;
+    }
+}
+
+/* ---------- Layar pendek ---------- */
+@media (max-height: 680px) {
+    .pinned {
+        margin-top: max(20px, 40 * var(--u));
+    }
+    /* Kabar kedua akan menimpa tombol gulir. */
+    .pinned li + li {
+        display: none;
+    }
+}
+
+/* ---------- Tablet dan HP ---------- */
+@media (max-width: 1024px) {
+    .first__bar,
+    .pinned {
+        display: none;
+    }
+    .home[data-first='true'] .head > .menu-button {
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+    }
+    .first__left {
+        top: max(18px, 26 * var(--u));
+    }
+    /* Di bawah tombol menu, yang di sini tampil sejak awal. */
+    .first__right {
+        top: calc(var(--edge) + var(--button) + 18px);
+    }
+    .first__title {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 8px;
+    }
+    .first__title h1 {
+        margin: 0;
+    }
+    .first__title h1 svg {
+        width: 96px;
+    }
+    .first__photo {
+        left: 50%;
+    }
+}
+@media (max-width: 768px) {
+    .home,
+    .menu {
+        --u: 100vw / 750;
+    }
+    .home {
+        --edge: 20px;
+        --world: max(116vh, 232vw);
+    }
+    .stage__zoom {
+        transform-origin: 50% 82vh;
+    }
+    .first__left {
+        width: calc(100% - 2 * var(--edge));
+        pointer-events: none;
+    }
+    .first__left > * {
+        pointer-events: auto;
+    }
+    .first__title {
+        width: min(270px, 68%);
+    }
+    .first__title p {
+        font-size: 21px;
+    }
+    .first__right {
+        width: auto;
+    }
+    .first__photo {
+        bottom: -14svh;
+        height: 72svh;
+    }
+    .pill {
+        min-width: 0;
+        min-height: 44px;
+    }
+    .featured {
+        width: min(210px, 56vw);
+        min-height: 96px;
+        padding: 12px 14px;
+        border-radius: 18px;
+    }
+    .featured b {
+        font-size: 16px;
+    }
+    .menu__figure {
+        display: none;
+    }
+    .menu__panel {
+        inset: 0;
+        padding: 96px 24px 110px;
+    }
+    .menu__news {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home *,
+    .home *::before,
+    .menu {
+        animation: none !important;
+        transition: none !important;
+    }
+}

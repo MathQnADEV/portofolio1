@@ -20,6 +20,7 @@ export type CertificateDetails = {
     expiresOn: string | null;
     credentialId: string | null;
     credentialUrl: string | null;
+    isPinned: boolean;
     image: { url: string; width: number; height: number } | null;
     hasPdf: boolean;
     isExpired: boolean;

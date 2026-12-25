@@ -1,5 +1,6 @@
 import { Form, Head } from '@inertiajs/react';
 import { Field } from '@/components/panel/field';
+import { ImageSlot } from '@/components/panel/image-slot';
 import {
     TranslatableInput,
     Translations,
@@ -7,14 +8,20 @@ import {
 } from '@/components/panel/translations';
 import { UnsavedWarning } from '@/components/panel/unsaved-warning';
 import { update } from '@/routes/general/profile';
-import type { SiteProfile } from '@/types';
+import {
+    destroy as destroyPhoto,
+    update as updatePhoto,
+} from '@/routes/general/photo';
+import type { SiteProfile, StoredImage } from '@/types';
 
-export default function GeneralProfile({ profile }: { profile: SiteProfile }) {
+type Props = { profile: SiteProfile; photo: StoredImage | null };
+
+export default function GeneralProfile({ profile, photo }: Props) {
     const translatable: TranslatableField[] = [
         {
             name: 'tagline',
             label: 'Kalimat pembuka',
-            hint: 'Kalimat pertama yang dibaca pengunjung.',
+            hint: 'Apit kata dengan tanda * untuk mewarnainya, misalnya *keamanannya*.',
             max: 160,
             value: profile.tagline,
         },
@@ -117,6 +124,21 @@ export default function GeneralProfile({ profile }: { profile: SiteProfile }) {
                         </>
                     )}
                 </Form>
+            </section>
+            <section className="panel-section is-putih">
+                <h2>Foto di layar pertama</h2>
+                <p>
+                    Berdiri di tengah layar, terlihat dari kepala sampai
+                    pinggang.
+                </p>
+                <ImageSlot
+                    name="foto"
+                    hint="PNG atau WebP berlatar transparan, paling besar 15 MB."
+                    accept="image/png,image/webp"
+                    image={photo}
+                    uploadUrl={updatePhoto.url()}
+                    remove={destroyPhoto.form()}
+                />
             </section>
         </>
     );

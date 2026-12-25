@@ -25,6 +25,7 @@ class ProfileController extends Controller
                 'linkedinUrl' => $profile->linkedin_url,
                 'githubUrl' => $profile->github_url,
             ],
+            'photo' => $profile->imageDetails(),
         ]);
     }
 

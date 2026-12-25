@@ -61,6 +61,7 @@ class AchievementController extends Controller
                 'isTeam' => $achievement->is_team,
                 'certificateId' => $achievement->certificate_id,
                 'proofUrl' => $achievement->proof_url,
+                'isPinned' => $achievement->is_pinned,
                 'isPublished' => $achievement->isPublished(),
             ],
             'certificates' => $this->certificates(),

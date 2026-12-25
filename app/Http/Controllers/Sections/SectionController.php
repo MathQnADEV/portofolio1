@@ -8,7 +8,7 @@ use App\Http\Requests\SectionRequest;
 use App\Models\Section;
 use App\Models\SectionItem;
 use App\Services\SectionContent;
-use App\Services\SectionImages;
+use App\Services\Sections;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -79,9 +79,9 @@ class SectionController extends Controller
         return to_route('sections.edit', $section);
     }
 
-    public function destroy(Section $section, SectionImages $images): RedirectResponse
+    public function destroy(Section $section, Sections $sections): RedirectResponse
     {
-        $images->deleteSection($section);
+        $sections->delete($section);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Bagian dihapus.']);
 

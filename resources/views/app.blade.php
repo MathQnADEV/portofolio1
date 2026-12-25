@@ -28,6 +28,12 @@
             @endforeach
         @endisset
 
+        {{-- Gambar terbesar di layar pertama mulai diunduh sebelum JavaScript-nya siap. --}}
+        @isset($page['props']['world']['large'])
+            <link rel="preload" as="image" href="{{ $page['props']['world']['large'] }}" media="(min-width: 769px)">
+            <link rel="preload" as="image" href="{{ $page['props']['world']['small'] }}" media="(max-width: 768px)">
+        @endisset
+
         {{-- Font Jepang terdiri dari ratusan potongan, jadi hanya didaftarkan di halaman berbahasa Jepang. --}}
         @fonts(app()->isLocale('ja') ? ['jetbrains-mono', 'm-plus-1-code'] : ['jetbrains-mono'])
 

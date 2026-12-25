@@ -21,6 +21,7 @@ function achievementForm(array $changes = []): array
         'organizer' => 'DevFest Makassar',
         'year' => '2026',
         'is_team' => '1',
+        'is_pinned' => '1',
         'certificate_id' => '',
         'proof_url' => 'https://example.com/pengumuman',
     ], $changes);
@@ -36,6 +37,7 @@ test('an achievement is stored as a draft above the older ones', function () {
     expect($achievement->id)->not->toBe($older->id)
         ->and($achievement->isPublished())->toBeFalse()
         ->and($achievement->is_team)->toBeTrue()
+        ->and($achievement->is_pinned)->toBeTrue()
         ->and($achievement->result->toArray())->toBe(['id' => 'Peringkat 9', 'en' => '9th place', 'ja' => '第9位'])
         ->and($achievement->certificate_id)->toBeNull();
 });
@@ -114,4 +116,15 @@ test('an achievement can be withdrawn and deleted', function () {
 
     $this->delete(route('achievements.destroy', $achievement))->assertRedirect(route('achievements.index'));
     expect(Achievement::query()->count())->toBe(0);
+});
+
+test('unticking the pin takes an achievement off the first screen', function () {
+    $achievement = Achievement::factory()->create(['is_pinned' => true]);
+    $form = achievementForm();
+    // A browser leaves an unticked box out of the form.
+    unset($form['is_pinned']);
+
+    $this->put(route('achievements.update', $achievement), $form)->assertSessionHasNoErrors();
+
+    expect($achievement->refresh()->is_pinned)->toBeFalse();
 });

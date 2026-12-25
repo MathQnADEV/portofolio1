@@ -32,6 +32,7 @@ class CertificateRequest extends FormRequest
             'expires_on' => ['nullable', 'date_format:Y-m-d', 'after:issued_on', 'before:2100-01-01'],
             'credential_id' => ['nullable', 'string', 'max:200'],
             'credential_url' => ['nullable', 'string', 'url:http,https', 'max:500'],
+            'is_pinned' => ['required', 'boolean'],
             'document' => [
                 'nullable',
                 ...($isPdf ? ['bail', 'file', 'mimes:pdf', $this->maxSizeRule()] : $this->imageRules()),
@@ -39,6 +40,11 @@ class CertificateRequest extends FormRequest
             // PDF tidak bisa ditampilkan langsung, jadi selalu datang bersama gambarnya.
             'preview' => [$isPdf ? 'required' : 'nullable', ...$this->imageRules()],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['is_pinned' => $this->boolean('is_pinned')]);
     }
 
     /**

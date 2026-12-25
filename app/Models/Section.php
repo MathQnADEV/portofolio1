@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * Satu Bagian di halaman depan. Terbit berarti ditampilkan, dan Draf berarti disembunyikan.
  *
- * Gambarnya adalah Tokoh yang menemani Bagian ini, dikelola oleh App\Services\SectionImages.
+ * Gambarnya adalah Tokoh yang menemani Bagian ini, disimpan lewat App\Services\WebImages.
  *
  * @property int $id
  * @property string $title

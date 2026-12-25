@@ -12,6 +12,10 @@ _Avoid_: Produk, jasa, portofolio
 Tanda pada **Proyek** yang boleh tampil di layar pertama halaman depan.
 _Avoid_: Favorit, sematan, terbaik
 
+**Sematan**:
+Tanda pada **Prestasi** atau **Sertifikat** yang boleh tampil sebagai **Kabar** di layar pertama.
+_Avoid_: Unggulan, pin
+
 **Prestasi**:
 Hasil lomba atau pengakuan yang diraih Shaquille, sendiri atau bersama tim. Buktinya bisa berupa **Sertifikat** atau tautan pengumuman.
 _Avoid_: Penghargaan, juara, sertifikat

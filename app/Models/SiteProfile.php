@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\HasImage;
 use App\Enums\Locale;
 use App\Services\WebImages;
 use App\Support\TranslatedText;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Storage;
 /**
  * Isi umum situs. Hanya ada satu, jadi selalu diambil lewat `current()`.
  *
- * CV dikelola oleh App\Services\CvFiles, dan gambar Dunia oleh App\Services\WorldImage.
+ * Gambarnya adalah foto di layar pertama. CV dikelola oleh App\Services\CvFiles, dan gambar Dunia oleh App\Services\WorldImage.
  *
  * @property int $id
  * @property TranslatedText|null $tagline
@@ -29,6 +30,8 @@ use Illuminate\Support\Facades\Storage;
 #[Fillable(['tagline', 'about', 'email', 'linkedin_url', 'github_url'])]
 class SiteProfile extends Model
 {
+    use HasImage;
+
     private const OnlyId = 1;
 
     /**

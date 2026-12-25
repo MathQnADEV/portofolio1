@@ -136,6 +136,15 @@ export function AchievementForm({ achievement, certificates }: Props) {
                                 />
                             )}
                         </Field>
+                        <label className="panel-check">
+                            <input
+                                type="checkbox"
+                                name="is_pinned"
+                                value="1"
+                                defaultChecked={achievement?.isPinned}
+                            />
+                            Sematkan sebagai Kabar di layar pertama
+                        </label>
                     </div>
                     <Translations fields={translatable} errors={errors} />
                     <div className="panel-actions">

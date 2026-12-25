@@ -21,11 +21,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property string $organizer
  * @property int $year
  * @property bool $is_team
+ * @property bool $is_pinned
  * @property int|null $certificate_id
  * @property string|null $proof_url
  * @property-read Certificate|null $certificate
  */
-#[Fillable(['name', 'result', 'organizer', 'year', 'is_team', 'certificate_id', 'proof_url'])]
+#[Fillable(['name', 'result', 'organizer', 'year', 'is_team', 'is_pinned', 'certificate_id', 'proof_url'])]
 class Achievement extends Model
 {
     /** @use HasFactory<AchievementFactory> */
@@ -41,6 +42,7 @@ class Achievement extends Model
             'result' => TranslatedText::class,
             'year' => 'integer',
             'is_team' => 'boolean',
+            'is_pinned' => 'boolean',
             'certificate_id' => 'integer',
         ];
     }
