@@ -1,0 +1,5 @@
+{
+    "The provided password was incorrect.": "Kata sandi salah.",
+    "The provided two factor authentication code was invalid.": "Kode salah atau sudah kedaluwarsa.",
+    "The provided two factor recovery code was invalid.": "Kode pemulihan salah atau sudah pernah dipakai."
+}

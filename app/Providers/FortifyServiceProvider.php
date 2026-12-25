@@ -2,43 +2,24 @@
 
 namespace App\Providers;
 
-use App\Actions\Fortify\ResetUserPassword;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rules\Password;
 use Inertia\Inertia;
-use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
 
 class FortifyServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        //
-    }
-
-    /**
      * Bootstrap any application services.
      */
     public function boot(): void
     {
-        $this->configureActions();
         $this->configureViews();
         $this->configureRateLimiting();
-    }
-
-    /**
-     * Configure Fortify actions.
-     */
-    private function configureActions(): void
-    {
-        Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
     }
 
     /**
@@ -46,21 +27,9 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureViews(): void
     {
-        Fortify::loginView(fn (Request $request) => Inertia::render('auth/login', [
-            'canResetPassword' => Features::enabled(Features::resetPasswords()),
-            'status' => $request->session()->get('status'),
-        ]));
-
-        Fortify::resetPasswordView(fn (Request $request) => Inertia::render('auth/reset-password', [
-            'email' => $request->email,
-            'token' => $request->route('token'),
-            'passwordRules' => Password::defaults()->toPasswordRulesString(),
-        ]));
-
-        Fortify::requestPasswordResetLinkView(fn (Request $request) => Inertia::render('auth/forgot-password', [
-            'status' => $request->session()->get('status'),
-        ]));
-
+        Fortify::loginView(fn () => Inertia::render('auth/login'));
+        Fortify::twoFactorChallengeView(fn () => Inertia::render('auth/two-factor-challenge'));
+        Fortify::confirmPasswordView(fn () => Inertia::render('auth/confirm-password'));
     }
 
     /**
@@ -68,12 +37,34 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureRateLimiting(): void
     {
-
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+            $email = Str::transliterate(Str::lower($request->string(Fortify::username())->value()));
 
-            return Limit::perMinute(5)->by($throttleKey);
+            return [
+                Limit::perMinute(5)
+                    ->by($email.'|'.$request->ip())
+                    ->response($this->tooManyAttempts(Fortify::username())),
+                // Menahan satu alamat yang mencoba banyak email sekaligus.
+                Limit::perMinute(20)
+                    ->by('ip|'.$request->ip())
+                    ->response($this->tooManyAttempts(Fortify::username())),
+            ];
         });
 
+        RateLimiter::for('two-factor', fn (Request $request) => Limit::perMinute(5)
+            ->by($request->session()->get('login.id').'|'.$request->ip())
+            ->response($this->tooManyAttempts('code')));
+    }
+
+    /**
+     * Pesan tunggu ditampilkan di formulirnya, bukan sebagai halaman galat 429.
+     *
+     * @return callable(Request, array<string, int|string>): RedirectResponse
+     */
+    private function tooManyAttempts(string $field): callable
+    {
+        return fn (Request $request, array $headers): RedirectResponse => back()->withErrors([
+            $field => __('auth.throttle', ['seconds' => $headers['Retry-After'] ?? 60]),
+        ]);
     }
 }

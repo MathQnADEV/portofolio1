@@ -1,12 +1,9 @@
 <?php
 
 use App\Models\User;
-use Illuminate\Support\Facades\RateLimiter;
 
 test('login screen can be rendered', function () {
-    $response = $this->get(route('login'));
-
-    $response->assertOk();
+    $this->get(route('login'))->assertOk();
 });
 
 test('users can authenticate using the login screen', function () {
@@ -17,40 +14,66 @@ test('users can authenticate using the login screen', function () {
         'password' => 'password',
     ]);
 
-    $this->assertAuthenticated();
+    $this->assertAuthenticatedAs($user);
     $response->assertRedirect(route('dashboard', absolute: false));
 });
 
-test('users can not authenticate with invalid password', function () {
-    $user = User::factory()->create();
+test('a failed login does not reveal whether the email is registered', function (string $email) {
+    User::factory()->create(['email' => 'admin@example.com']);
 
-    $this->post(route('login.store'), [
-        'email' => $user->email,
-        'password' => 'wrong-password',
-    ]);
+    $this->post(route('login.store'), ['email' => $email, 'password' => 'wrong-password'])
+        ->assertSessionHasErrors(['email' => __('auth.failed')]);
 
     $this->assertGuest();
-});
+})->with([
+    'registered email' => 'admin@example.com',
+    'unknown email' => 'stranger@example.com',
+]);
 
 test('users can logout', function () {
-    $user = User::factory()->create();
-
-    $response = $this->actingAs($user)->post(route('logout'));
+    $response = $this->actingAs(User::factory()->create())->post(route('logout'));
 
     $response->assertRedirect(route('home'));
-
     $this->assertGuest();
 });
 
-test('users are rate limited', function () {
+test('the sixth attempt within a minute is refused even with the right password', function () {
     $user = User::factory()->create();
 
-    RateLimiter::increment(md5('login'.implode('|', [$user->email, '127.0.0.1'])), amount: 5);
+    foreach (range(1, 5) as $attempt) {
+        $this->post(route('login.store'), ['email' => $user->email, 'password' => 'wrong-password']);
+    }
 
-    $response = $this->post(route('login.store'), [
-        'email' => $user->email,
-        'password' => 'wrong-password',
-    ]);
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+        ->assertSessionHasErrors('email');
+    $this->assertGuest();
 
-    $response->assertTooManyRequests();
+    $this->travel(61)->seconds();
+
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+    $this->assertAuthenticatedAs($user);
+});
+
+test('one address cannot keep guessing by switching emails', function () {
+    $user = User::factory()->create();
+
+    foreach (range(1, 20) as $attempt) {
+        $this->post(route('login.store'), ['email' => "guess{$attempt}@example.com", 'password' => 'wrong-password']);
+    }
+
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password'])
+        ->assertSessionHasErrors('email');
+    $this->assertGuest();
+});
+
+test('other devices are signed out after the password changes', function () {
+    $user = User::factory()->create();
+
+    $this->post(route('login.store'), ['email' => $user->email, 'password' => 'password']);
+    $this->get(route('dashboard'))->assertOk();
+
+    $user->update(['password' => 'changed-elsewhere']);
+    auth()->forgetGuards();
+
+    $this->get(route('dashboard'))->assertRedirect(route('login'));
 });
