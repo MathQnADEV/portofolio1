@@ -1,0 +1,50 @@
+/*
+ * Halaman publik. Ukuran dan geraknya mengikuti docs/gaya-situs.md.
+ */
+.site-header {
+    position: absolute;
+    z-index: 10;
+    inset: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    padding: 16px;
+}
+
+/* ---------- Ganti bahasa ---------- */
+.locale-switcher ul {
+    display: flex;
+}
+.locale-switcher a {
+    display: grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+    padding: 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1;
+}
+.locale-switcher a:focus-visible {
+    outline: 3px solid var(--color-bara);
+}
+/* Stabilo setinggi 40% huruf, tumbuh dari kiri dan menyusut ke kanan. */
+.locale-switcher span {
+    background: linear-gradient(var(--color-bara-muda), var(--color-bara-muda))
+        right bottom / 0 40% no-repeat;
+    transition: background-size 0.4s;
+}
+.locale-switcher [aria-current] span {
+    background-position: left bottom;
+    background-size: 100% 40%;
+}
+@media (hover: hover) {
+    .locale-switcher a:hover span {
+        background-position: left bottom;
+        background-size: 100% 40%;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .locale-switcher span {
+        transition: none;
+    }
+}

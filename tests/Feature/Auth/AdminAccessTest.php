@@ -42,7 +42,7 @@ test('admin pages are kept out of search engines', function () {
 });
 
 test('the public site does not reveal the admin address', function () {
-    $this->get(route('home'))
+    $this->get(route('site.home', ['locale' => 'id']))
         ->assertOk()
         ->assertHeaderMissing('X-Robots-Tag')
         ->assertDontSee('/admin');

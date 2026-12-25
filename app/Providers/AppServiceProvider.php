@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Enums\Locale;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Date;
@@ -78,12 +79,26 @@ class AppServiceProvider extends ServiceProvider
                 return null;
             }
 
-            // The user lookup may be what failed, so server errors skip it.
-            $signedIn = $status < 500 && $request->user() !== null;
+            $inAdmin = $request->is('admin', 'admin/*');
+
+            // An unmatched address never reaches the SetLocale middleware.
+            if (! $inAdmin) {
+                app()->setLocale(Locale::forRequest($request)->value);
+            }
 
             return $error->render('error', [
                 'status' => $status,
-                'homeUrl' => route($signedIn ? 'dashboard' : 'home', absolute: false),
+                'title' => __("errors.{$status}.title"),
+                'text' => __("errors.{$status}.text"),
+                'home' => [
+                    'label' => __('errors.home'),
+                    'url' => match (true) {
+                        ! $inAdmin => route('site.home', ['locale' => app()->getLocale()], absolute: false),
+                        // The user lookup may be what failed, so server errors skip it.
+                        $status < 500 && $request->user() !== null => route('dashboard', absolute: false),
+                        default => route('home', absolute: false),
+                    },
+                ],
             ]);
         });
     }

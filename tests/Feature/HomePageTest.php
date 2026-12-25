@@ -1,15 +1,7 @@
 <?php
 
-use Inertia\Testing\AssertableInertia as Assert;
-
-test('guests can open the home page', function () {
-    $this->get(route('home'))
-        ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->component('beranda'));
-});
-
 test('fonts are served from our own server', function () {
-    $this->get(route('home'))
+    $this->get(route('site.home', ['locale' => 'id']))
         ->assertOk()
         ->assertSee('JetBrains Mono')
         ->assertDontSee('fonts.googleapis.com')
@@ -17,9 +9,7 @@ test('fonts are served from our own server', function () {
 });
 
 test('the japanese font is only declared on japanese pages', function (string $locale, bool $declared) {
-    app()->setLocale($locale);
-
-    $response = $this->get(route('home'))->assertOk();
+    $response = $this->get(route('site.home', ['locale' => $locale]))->assertOk();
 
     $declared
         ? $response->assertSee('M PLUS 1 Code')

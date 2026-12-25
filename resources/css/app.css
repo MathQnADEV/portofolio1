@@ -48,4 +48,9 @@
         color: var(--color-tinta);
         background: var(--color-krem);
     }
+
+    /* Bahasa Jepang tidak memakai spasi. Tanpa ini barisnya terpotong di tengah kata. */
+    :lang(ja) {
+        word-break: auto-phrase;
+    }
 }

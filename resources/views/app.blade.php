@@ -17,6 +17,17 @@
         <link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
+        {{-- Hanya halaman publik yang punya versi bahasa lain. Lihat SetLocale. --}}
+        @isset($page['props']['locale'])
+            <link rel="canonical" href="{{ url()->current() }}">
+            @foreach ($page['props']['locale']['options'] as $option)
+                <link rel="alternate" hreflang="{{ $option['code'] }}" href="{{ $option['url'] }}">
+                @if ($option['code'] === App\Enums\Locale::Fallback->value)
+                    <link rel="alternate" hreflang="x-default" href="{{ $option['url'] }}">
+                @endif
+            @endforeach
+        @endisset
+
         {{-- Font Jepang terdiri dari ratusan potongan, jadi hanya didaftarkan di halaman berbahasa Jepang. --}}
         @fonts(app()->isLocale('ja') ? ['jetbrains-mono', 'm-plus-1-code'] : ['jetbrains-mono'])
 
