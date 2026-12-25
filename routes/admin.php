@@ -16,6 +16,11 @@ use App\Http\Controllers\General\WorldController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectPhotoController;
 use App\Http\Controllers\ProjectPublicationController;
+use App\Http\Controllers\Sections\SectionController;
+use App\Http\Controllers\Sections\SectionImageController;
+use App\Http\Controllers\Sections\SectionItemController;
+use App\Http\Controllers\Sections\SectionItemImageController;
+use App\Http\Controllers\Sections\SectionPublicationController;
 use App\Http\Controllers\Settings\ProfileController;
 use App\Http\Controllers\Settings\SecurityController;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +63,26 @@ Route::put('experiences/{experience}/publication', [ExperiencePublicationControl
     ->whereNumber('experience')->name('experiences.publish');
 Route::delete('experiences/{experience}/publication', [ExperiencePublicationController::class, 'destroy'])
     ->whereNumber('experience')->name('experiences.unpublish');
+
+Route::put('sections/order', [SectionController::class, 'reorder'])->name('sections.reorder');
+Route::resource('sections', SectionController::class)->except('show')->whereNumber('section');
+
+Route::prefix('sections/{section}')
+    ->name('sections.')
+    ->whereNumber(['section', 'item'])
+    ->scopeBindings()
+    ->group(function () {
+        Route::put('publication', [SectionPublicationController::class, 'store'])->name('publish');
+        Route::delete('publication', [SectionPublicationController::class, 'destroy'])->name('unpublish');
+
+        Route::post('image', [SectionImageController::class, 'update'])->name('image.update');
+        Route::delete('image', [SectionImageController::class, 'destroy'])->name('image.destroy');
+
+        Route::put('items/order', [SectionItemController::class, 'reorder'])->name('items.reorder');
+        Route::resource('items', SectionItemController::class)->except(['index', 'show']);
+        Route::post('items/{item}/image', [SectionItemImageController::class, 'update'])->name('items.image.update');
+        Route::delete('items/{item}/image', [SectionItemImageController::class, 'destroy'])->name('items.image.destroy');
+    });
 
 Route::redirect('general', '/admin/general/profile');
 Route::prefix('general')->name('general.')->group(function () {

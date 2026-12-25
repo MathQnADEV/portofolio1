@@ -9,6 +9,7 @@ import { index as experiences } from '@/routes/experiences';
 import { edit as general } from '@/routes/general/profile';
 import { edit as editProfile } from '@/routes/profile';
 import { index as projects } from '@/routes/projects';
+import { index as sections } from '@/routes/sections';
 
 const HOME = dashboard.url();
 
@@ -19,6 +20,7 @@ const MENU: { text: string; href: string; section?: string }[] = [
     { text: 'Prestasi', href: achievements.url() },
     { text: 'Sertifikat', href: certificates.url() },
     { text: 'Pengalaman', href: experiences.url() },
+    { text: 'Bagian', href: sections.url() },
     { text: 'Umum', href: general.url(), section: `${HOME}/general` },
 ];
 

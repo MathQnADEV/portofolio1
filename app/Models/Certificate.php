@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
+use App\Concerns\HasImage;
 use App\Concerns\Publishable;
 use App\Exceptions\ActionRefused;
-use App\Services\WebImages;
 use App\Support\TranslatedText;
 use Database\Factories\CertificateFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -14,7 +14,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Storage;
 
 /**
  * Sertifikat beserta Kredensialnya. Gambar dan PDF-nya dikelola oleh App\Services\Certificates.
@@ -26,16 +25,13 @@ use Illuminate\Support\Facades\Storage;
  * @property Carbon|null $expires_on
  * @property string|null $credential_id
  * @property string|null $credential_url
- * @property string|null $image_path
- * @property int|null $image_width
- * @property int|null $image_height
  * @property string|null $pdf_path
  */
 #[Fillable(['name', 'issuer', 'issued_on', 'expires_on', 'credential_id', 'credential_url'])]
 class Certificate extends Model
 {
     /** @use HasFactory<CertificateFactory> */
-    use HasFactory, Publishable;
+    use HasFactory, HasImage, Publishable;
 
     /**
      * @return array<string, string>
@@ -73,11 +69,6 @@ class Certificate extends Model
     {
         return $this->expires_on !== null
             && $this->expires_on->toDateString() < now(config('app.display_timezone'))->toDateString();
-    }
-
-    public function imageUrl(): ?string
-    {
-        return $this->image_path === null ? null : Storage::disk(WebImages::Disk)->url($this->image_path);
     }
 
     /**

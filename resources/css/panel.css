@@ -495,6 +495,32 @@
     color: #fff;
     background: var(--color-tinta);
 }
+/* Pilihan dengan penjelasan dibuat sama lebar, supaya mudah dibandingkan. */
+.panel-choice label:has(small) {
+    min-width: 220px;
+    flex-basis: 40%;
+    justify-content: start;
+    padding-block: 12px;
+}
+.panel-choice small {
+    display: block;
+    color: var(--redup);
+    font-size: 14px;
+    font-weight: 500;
+}
+.panel-choice label:has(:checked) small {
+    color: var(--color-krem);
+}
+/* Pasangan warna gelap dan terang sebuah aksen. */
+.panel-swatch {
+    width: 32px;
+    height: 20px;
+    margin-right: 10px;
+    border: 1.5px solid var(--color-tinta);
+    border-left: 16px solid var(--aksen);
+    outline: 1.5px solid #fff;
+    background: var(--aksen-muda);
+}
 .panel-choice label:has(:focus-visible) {
     z-index: 1;
     outline: 3px solid var(--color-bara);
@@ -662,6 +688,16 @@
     padding: 24px;
     font-weight: 700;
     text-align: center;
+}
+
+/* Gambar kecil yang berdiri sendiri, seperti Tokoh. */
+.panel-file.is-ringkas {
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 420px));
+}
+.panel-file.is-ringkas img {
+    width: auto;
+    max-width: 100%;
+    max-height: 420px;
 }
 
 /* Gambar asli Dunia dengan lingkaran yang menandai ukuran daratannya. */

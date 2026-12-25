@@ -38,26 +38,27 @@ Lampiran [PRD](PRD.md). Polanya diambil dari panel petugas Sipakainge, dengan wa
 
 ## 4. Komponen
 
-| Komponen       | Bentuk                                                                                                                     |
-| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Baris daftar   | Kolom kiri 210 px berisi label kecil dan nilai tebal, tengah berisi judul dan keterangan, kanan berisi status dan tombol   |
-| Urutan         | Dua tombol panah 44 px. Layar langsung berubah, fokus tetap di tombolnya, dan posisi barunya dibacakan                     |
-| Terjemahan     | Isian Inggris dan Jepang berdampingan di dalam lipatan, dengan hitungan yang sudah terisi                                  |
-| Unggah foto    | Satu kotak putus-putus yang bisa diklik atau dijatuhi file. Pesan salah menyebut nama filenya                              |
-| Kolom sejajar  | Satu kolom untuk tiap bahasa, bergaris di atasnya, misalnya di CV. Di HP bertumpuk                                         |
-| Ukuran daratan | Lingkaran merah di atas gambar asli Dunia, diatur dengan penggeser                                                         |
-| Status         | Kotak kecil bergaris. Draf putih, Terbit hitam, selalu dengan tulisan                                                      |
-| Daftar kosong  | Kotak putus-putus dengan satu kalimat dan langkah berikutnya                                                               |
-| Catatan        | Garis kiri 6 px                                                                                                            |
-| Isian          | Label di atas, isian bergaris 1,5 px, pesan salah tepat di bawahnya                                                        |
-| Pilihan pendek | Deretan kotak yang bisa diklik, bukan daftar turun, bila pilihannya lima atau kurang                                       |
-| Dialog         | `<dialog>` bawaan browser, judul berupa pertanyaan, tombol Batal dan satu tindakan. Menutup sendiri begitu server menjawab |
-| Lipatan        | `<details>` bawaan browser dengan tanda + dan −                                                                            |
-| Nomor halaman  | Sepuluh isi per halaman                                                                                                    |
-| Pesan singkat  | Kotak siku di sudut, hilang sendiri                                                                                        |
-| Sedang memuat  | Garis tipis di tepi atas layar                                                                                             |
-| Halaman galat  | Kode, satu kalimat, dan satu tombol pulang                                                                                 |
-| Halaman masuk  | Layar dibagi dua: lambang besar di kiri, formulir di kanan. Di HP lambang ada di atas                                      |
+| Komponen       | Bentuk                                                                                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Baris daftar   | Kolom kiri 210 px berisi label kecil dan nilai tebal, tengah berisi judul dan keterangan, kanan berisi status dan tombol                                   |
+| Urutan         | Dua tombol panah 44 px. Layar langsung berubah, fokus tetap di tombolnya, dan posisi barunya dibacakan                                                     |
+| Terjemahan     | Isian Inggris dan Jepang berdampingan di dalam lipatan, dengan hitungan yang sudah terisi                                                                  |
+| Unggah foto    | Satu kotak putus-putus yang bisa diklik atau dijatuhi file. Pesan salah menyebut nama filenya                                                              |
+| Kolom sejajar  | Satu kolom untuk tiap bahasa, bergaris di atasnya, misalnya di CV. Di HP bertumpuk                                                                         |
+| Ukuran daratan | Lingkaran merah di atas gambar asli Dunia, diatur dengan penggeser                                                                                         |
+| Satu gambar    | Pratinjau di kiri, kotak unggah dan tombol hapus di kanan. Dipakai Tokoh dan gambar isi Bagian                                                             |
+| Status         | Kotak kecil bergaris. Draf putih, Terbit hitam, selalu dengan tulisan. Untuk Bagian: Tersembunyi dan Tampil                                                |
+| Daftar kosong  | Kotak putus-putus dengan satu kalimat dan langkah berikutnya                                                                                               |
+| Catatan        | Garis kiri 6 px                                                                                                                                            |
+| Isian          | Label di atas, isian bergaris 1,5 px, pesan salah tepat di bawahnya                                                                                        |
+| Pilihan pendek | Deretan kotak yang bisa diklik, bukan daftar turun, bila pilihannya lima atau kurang. Bila perlu, ada penjelasan kecil atau contoh warna di dalam kotaknya |
+| Dialog         | `<dialog>` bawaan browser, judul berupa pertanyaan, tombol Batal dan satu tindakan. Menutup sendiri begitu server menjawab                                 |
+| Lipatan        | `<details>` bawaan browser dengan tanda + dan −                                                                                                            |
+| Nomor halaman  | Sepuluh isi per halaman                                                                                                                                    |
+| Pesan singkat  | Kotak siku di sudut, hilang sendiri                                                                                                                        |
+| Sedang memuat  | Garis tipis di tepi atas layar                                                                                                                             |
+| Halaman galat  | Kode, satu kalimat, dan satu tombol pulang                                                                                                                 |
+| Halaman masuk  | Layar dibagi dua: lambang besar di kiri, formulir di kanan. Di HP lambang ada di atas                                                                      |
 
 ## 5. Tulisan
 

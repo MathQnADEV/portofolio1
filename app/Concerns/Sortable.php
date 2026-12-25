@@ -15,12 +15,17 @@ use Illuminate\Validation\ValidationException;
  */
 trait Sortable
 {
-    /** Isi baru tampil paling atas sampai urutannya diubah. */
     protected static function bootSortable(): void
     {
         static::creating(function (self $item): void {
-            $item->position ??= (int) static::query()->min('position') - 1;
+            $item->position ??= $item->initialPosition();
         });
+    }
+
+    /** Isi baru tampil paling atas sampai urutannya diubah. Ditimpa oleh isi yang masuk dari bawah. */
+    protected function initialPosition(): int
+    {
+        return (int) static::query()->min('position') - 1;
     }
 
     /**

@@ -7,6 +7,8 @@ export type TranslatableField = {
     label: string;
     max: number;
     hint?: string;
+    /** Versi Indonesianya pun boleh kosong. */
+    optional?: boolean;
     /** Jumlah baris bila isiannya panjang. */
     rows?: number;
     value?: TranslatedText;
@@ -19,9 +21,9 @@ const LANGUAGES: { code: Exclude<LocaleCode, 'id'>; name: string }[] = [
     { code: 'ja', name: 'Jepang' },
 ];
 
-/** Satu isian dalam satu bahasa. Hanya versi Indonesia yang wajib. */
+/** Satu isian dalam satu bahasa. Yang wajib paling banyak versi Indonesianya. */
 export function TranslatableInput({
-    field: { name, label, max, hint, rows, value },
+    field: { name, label, max, hint, optional, rows, value },
     code,
     errors,
 }: {
@@ -46,7 +48,7 @@ export function TranslatableInput({
                     name: `${name}.${code}`,
                     lang: code,
                     maxLength: max,
-                    required: isSource,
+                    required: isSource && !optional,
                     defaultValue: value?.[code],
                 };
 
