@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\ImageMemory;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Image\ImageException;
 use Illuminate\Support\Facades\Image;
@@ -22,9 +23,6 @@ class WebImages
 
     private const Quality = 82;
 
-    /** Cukup untuk gambar 6000 x 6000 piksel yang harus diputar. */
-    private const MemoryLimit = '512M';
-
     /**
      * Meluruskan, mengecilkan, dan mengubah gambar ke WebP. Data asli seperti lokasi pemotretan ikut terbuang.
      *
@@ -35,7 +33,7 @@ class WebImages
      */
     public function store(UploadedFile $upload, string $folder, string $field): array
     {
-        $this->makeRoomForLargeImages();
+        ImageMemory::raise();
 
         $image = Image::fromUpload($upload)
             ->orient()
@@ -70,16 +68,5 @@ class WebImages
         if ($paths !== []) {
             Storage::disk(self::Disk)->delete($paths);
         }
-    }
-
-    private function makeRoomForLargeImages(): void
-    {
-        $current = ini_parse_quantity((string) ini_get('memory_limit'));
-
-        if ($current > 0 && $current < ini_parse_quantity(self::MemoryLimit)) {
-            ini_set('memory_limit', self::MemoryLimit);
-        }
-
-        set_time_limit(120);
     }
 }

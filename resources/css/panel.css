@@ -49,10 +49,14 @@
     width: 60px;
     flex: none;
 }
+/* Digeser mendatar bila layarnya tidak cukup lebar. */
 .panel-nav > ul {
     display: flex;
+    min-width: 0;
     gap: clamp(0px, 1vw, 16px);
     margin-right: auto;
+    overflow-x: auto;
+    scrollbar-width: none;
     font-size: 18px;
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -65,6 +69,9 @@
     background: linear-gradient(var(--color-bara-muda), var(--color-bara-muda))
         50% 72% / 0 10px no-repeat;
     transition: background-size 0.25s var(--halus);
+}
+.panel-nav > ul a:focus-visible {
+    outline-offset: -3px;
 }
 .panel-nav > ul a[aria-current] {
     background-size: calc(100% - 14px) 10px;
@@ -402,6 +409,9 @@
     text-underline-offset: 4px;
     cursor: pointer;
 }
+.panel-actions.is-atas {
+    margin-bottom: 28px;
+}
 .panel-actions {
     display: flex;
     flex-wrap: wrap;
@@ -494,6 +504,18 @@
     height: 52px;
     padding: 5px;
     cursor: pointer;
+}
+.panel-field input[type='range'] {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    accent-color: var(--color-tinta);
+    background: transparent;
+}
+.panel-field :disabled {
+    border-color: var(--garis);
+    color: var(--redup);
+    background: #eceada;
 }
 .panel-field ::placeholder {
     color: var(--redup);
@@ -640,6 +662,67 @@
     padding: 24px;
     font-weight: 700;
     text-align: center;
+}
+
+/* Gambar asli Dunia dengan lingkaran yang menandai ukuran daratannya. */
+.panel-world {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+    aspect-ratio: 1;
+    place-items: center;
+    overflow: hidden;
+    border: 1.5px solid var(--color-tinta);
+    font-weight: 700;
+    background: var(--color-krem);
+}
+.panel-world img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.panel-world span {
+    position: absolute;
+    aspect-ratio: 1;
+    border: 3px solid var(--color-bara);
+    border-radius: 50%;
+    outline: 2px solid #fff;
+}
+
+/* ---------- Kolom sejajar, misalnya satu untuk tiap bahasa ---------- */
+.panel-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 32px clamp(24px, 3vw, 48px);
+    margin-top: 32px;
+}
+.panel-slot {
+    display: grid;
+    align-content: start;
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--color-tinta);
+}
+.panel-section .panel-slot h2,
+.panel-section .panel-slot h2 + p:not(.panel-empty) {
+    margin: 0;
+}
+.panel-slot h2 {
+    font-size: 26px;
+}
+.panel-slot code {
+    overflow-wrap: anywhere;
+    color: var(--redup);
+    font-size: 14px;
+    user-select: all;
+}
+.panel-note {
+    max-width: 74ch;
+    padding: 14px 18px;
+    border-left: 6px solid var(--color-bara-muda);
+    background: #fff;
 }
 
 /* ---------- Verifikasi dua langkah ---------- */
@@ -881,8 +964,6 @@ body [data-sonner-toaster] {
         order: 3;
         margin-inline: -18px;
         padding-inline: 8px;
-        overflow-x: auto;
-        scrollbar-width: none;
     }
     .panel-nav__account {
         min-height: 44px;

@@ -16,14 +16,14 @@ trait ImageUploadRules
     /**
      * @return list<string>
      */
-    protected function imageRules(): array
+    protected function imageRules(int $minPixels = 1): array
     {
         return [
             'bail',
             'file',
             'mimes:jpg,jpeg,png,webp',
             $this->maxSizeRule(),
-            'dimensions:max_width='.self::MaxPixels.',max_height='.self::MaxPixels,
+            sprintf('dimensions:min_width=%1$d,min_height=%1$d,max_width=%2$d,max_height=%2$d', $minPixels, self::MaxPixels),
         ];
     }
 
