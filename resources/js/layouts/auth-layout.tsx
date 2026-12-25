@@ -1,17 +1,25 @@
-import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout';
+import '../../css/panel.css';
+import type { ReactNode } from 'react';
+import { LogoMark } from '@/components/logo';
 
-export default function AuthLayout({
-    title = '',
-    description = '',
-    children,
-}: {
+type Props = {
     title?: string;
     description?: string;
-    children: React.ReactNode;
-}) {
+    children: ReactNode;
+};
+
+/** Halaman masuk: lambang sebesar poster di kiri, formulir di kanan. */
+export default function AuthLayout({ title, description, children }: Props) {
     return (
-        <AuthLayoutTemplate title={title} description={description}>
-            {children}
-        </AuthLayoutTemplate>
+        <main className="auth">
+            <div className="auth__mark" aria-hidden="true">
+                <LogoMark />
+            </div>
+            <div className="auth__form">
+                <h1>{title}</h1>
+                <p>{description}</p>
+                {children}
+            </div>
+        </main>
     );
 }

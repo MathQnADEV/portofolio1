@@ -1,16 +1,11 @@
 import { Form, Head } from '@inertiajs/react';
-import { useRef } from 'react';
 import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
-import Heading from '@/components/heading';
-import InputError from '@/components/input-error';
-import PasswordInput from '@/components/password-input';
+import { Field } from '@/components/panel/field';
+import { PasswordInput } from '@/components/panel/password-input';
 import {
     TwoFactorSettings,
     type TwoFactorSetup,
 } from '@/components/two-factor-settings';
-import { Button } from '@/components/ui/button';
-import { Label } from '@/components/ui/label';
-import { edit } from '@/routes/security';
 
 type Props = {
     passwordRules: string;
@@ -19,125 +14,85 @@ type Props = {
     recoveryCodes?: string[];
 };
 
-export default function Security(props: Props) {
-    const passwordInput = useRef<HTMLInputElement>(null);
-    const currentPasswordInput = useRef<HTMLInputElement>(null);
+const PASSWORD_FIELDS = [
+    { name: 'current_password', label: 'Kata sandi sekarang', isNew: false },
+    { name: 'password', label: 'Kata sandi baru', isNew: true },
+    {
+        name: 'password_confirmation',
+        label: 'Ulangi kata sandi baru',
+        isNew: true,
+    },
+];
 
+export default function Security({
+    passwordRules,
+    twoFactorEnabled,
+    twoFactorSetup,
+    recoveryCodes,
+}: Props) {
     return (
         <>
             <Head title="Keamanan" />
-
-            <h1 className="sr-only">Keamanan</h1>
-
             <TwoFactorSettings
-                enabled={props.twoFactorEnabled}
-                setup={props.twoFactorSetup}
-                recoveryCodes={props.recoveryCodes}
+                enabled={twoFactorEnabled}
+                setup={twoFactorSetup}
+                recoveryCodes={recoveryCodes}
             />
-
-            <div className="space-y-6">
-                <Heading
-                    variant="small"
-                    title="Ganti kata sandi"
-                    description="Perangkat lain otomatis keluar setelah sandi diganti."
-                />
-
-                <Form
-                    {...SecurityController.update.form()}
-                    options={{
-                        preserveScroll: true,
-                    }}
-                    resetOnError={[
-                        'password',
-                        'password_confirmation',
-                        'current_password',
-                    ]}
-                    resetOnSuccess
-                    onError={(errors) => {
-                        if (errors.password) {
-                            passwordInput.current?.focus();
-                        }
-
-                        if (errors.current_password) {
-                            currentPasswordInput.current?.focus();
-                        }
-                    }}
-                    className="space-y-6"
-                >
-                    {({ errors, processing }) => (
-                        <>
-                            <div className="grid gap-2">
-                                <Label htmlFor="current_password">
-                                    Kata sandi sekarang
-                                </Label>
-
-                                <PasswordInput
-                                    id="current_password"
-                                    ref={currentPasswordInput}
-                                    name="current_password"
-                                    className="mt-1 block w-full"
-                                    autoComplete="current-password"
-                                />
-
-                                <InputError message={errors.current_password} />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="password">
-                                    Kata sandi baru
-                                </Label>
-
-                                <PasswordInput
-                                    id="password"
-                                    ref={passwordInput}
-                                    name="password"
-                                    className="mt-1 block w-full"
-                                    autoComplete="new-password"
-                                    passwordrules={props.passwordRules}
-                                />
-
-                                <InputError message={errors.password} />
-                            </div>
-
-                            <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">
-                                    Ulangi kata sandi baru
-                                </Label>
-
-                                <PasswordInput
-                                    id="password_confirmation"
-                                    name="password_confirmation"
-                                    className="mt-1 block w-full"
-                                    autoComplete="new-password"
-                                    passwordrules={props.passwordRules}
-                                />
-
-                                <InputError
-                                    message={errors.password_confirmation}
-                                />
-                            </div>
-
-                            <div className="flex items-center gap-4">
-                                <Button
-                                    disabled={processing}
-                                    data-test="update-password-button"
-                                >
-                                    Simpan
-                                </Button>
-                            </div>
-                        </>
-                    )}
-                </Form>
-            </div>
+            <section className="panel-section">
+                <details className="panel-details">
+                    <summary>
+                        <h2>Ganti kata sandi</h2>
+                    </summary>
+                    <p>Perangkat lain otomatis keluar setelah sandi diganti.</p>
+                    <Form
+                        {...SecurityController.update.form()}
+                        options={{ preserveScroll: true }}
+                        resetOnError
+                        resetOnSuccess
+                        className="panel-form"
+                    >
+                        {({ processing, errors }) => (
+                            <>
+                                {PASSWORD_FIELDS.map(
+                                    ({ name, label, isNew }) => (
+                                        <Field
+                                            key={name}
+                                            label={label}
+                                            error={errors[name]}
+                                        >
+                                            {(control) => (
+                                                <PasswordInput
+                                                    {...control}
+                                                    name={name}
+                                                    required
+                                                    autoComplete={
+                                                        isNew
+                                                            ? 'new-password'
+                                                            : 'current-password'
+                                                    }
+                                                    passwordrules={
+                                                        isNew
+                                                            ? passwordRules
+                                                            : undefined
+                                                    }
+                                                />
+                                            )}
+                                        </Field>
+                                    ),
+                                )}
+                                <div className="panel-actions">
+                                    <button
+                                        className="panel-button"
+                                        disabled={processing}
+                                    >
+                                        Simpan
+                                    </button>
+                                </div>
+                            </>
+                        )}
+                    </Form>
+                </details>
+            </section>
         </>
     );
 }
-
-Security.layout = {
-    breadcrumbs: [
-        {
-            title: 'Keamanan',
-            href: edit(),
-        },
-    ],
-};
