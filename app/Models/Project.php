@@ -7,16 +7,23 @@ use App\Concerns\Sortable;
 use App\Support\TranslatedText;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 /**
  * Karya Shaquille. Status dan urutannya tidak bisa diisi lewat formulir, lihat Publishable dan Sortable.
  *
+ * Alamatnya di situs (`slug`) mengikuti namanya selama Draf, dan tetap sesudah Terbit supaya
+ * tautan yang sudah dibagikan tidak rusak.
+ *
  * @property int $id
  * @property string $name
+ * @property string $slug
  * @property int $year
  * @property TranslatedText $role
  * @property TranslatedText $summary
@@ -34,6 +41,15 @@ class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */
     use HasFactory, Publishable, Sortable;
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $project): void {
+            if (! $project->exists || ($project->isDirty('name') && ! $project->isPublished())) {
+                $project->slug = $project->availableSlug();
+            }
+        });
+    }
 
     /**
      * @return array<string, string>
@@ -58,5 +74,29 @@ class Project extends Model
     public function photos(): HasMany
     {
         return $this->hasMany(ProjectPhoto::class)->inOrder();
+    }
+
+    /**
+     * Urutan yang dilihat pengunjung: unggulan di depan, lalu urutan dari panel.
+     *
+     * @param  Builder<static>  $query
+     */
+    #[Scope]
+    protected function featuredFirst(Builder $query): void
+    {
+        $query->orderByDesc('is_featured')->inOrder();
+    }
+
+    /** Namanya dalam bentuk alamat, ditambah angka bila sudah dipakai Proyek lain. */
+    private function availableSlug(): string
+    {
+        $name = rtrim(Str::limit(Str::slug($this->name), 100, ''), '-') ?: 'project';
+        $slug = $name;
+
+        for ($number = 2; self::query()->where('slug', $slug)->whereKeyNot($this->getKey())->exists(); $number++) {
+            $slug = "{$name}-{$number}";
+        }
+
+        return $slug;
     }
 }

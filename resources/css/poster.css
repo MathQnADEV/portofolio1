@@ -1,0 +1,67 @@
+/*
+ * Poster sebuah isi: nomor dan namanya ditulis tegak, dan kartunya berisi gambar
+ * dan perannya. Letak dan kemiringannya diatur tempat yang memakainya.
+ */
+.poster-name {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 0;
+}
+.poster-name > span {
+    padding: 0 6px 12px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px solid currentcolor;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1;
+}
+.poster-name :is(h2, h3) {
+    overflow: hidden;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    writing-mode: vertical-rl;
+}
+
+.poster {
+    display: flex;
+    flex-direction: column;
+    border: 8px solid #fff;
+    color: var(--color-tinta);
+    background: #fff;
+    box-shadow: 0 10px 26px rgb(34 34 34 / 0.35);
+}
+.poster img,
+.poster__blank {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    border-bottom: 1.5px solid var(--color-tinta);
+    object-fit: cover;
+}
+.poster__blank {
+    display: grid;
+    padding: 16px;
+    place-items: center;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    background: var(--aksen);
+}
+.poster__text {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 14px 10px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.poster__text small {
+    font-size: 14px;
+}

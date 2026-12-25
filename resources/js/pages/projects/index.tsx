@@ -33,7 +33,7 @@ export default function ProjectIndex({
                         Belum ada proyek. Mulai dari yang paling kamu banggakan.
                     </p>
                 ) : (
-                    <ul className="panel-rows">
+                    <ul className="panel-rows" aria-describedby="urutan-proyek">
                         {projects.map((project, index) => (
                             <Row
                                 key={project.id}
@@ -71,6 +71,10 @@ export default function ProjectIndex({
                         ))}
                     </ul>
                 )}
+                <p id="urutan-proyek">
+                    Di situs, proyek unggulan selalu tampil di depan proyek
+                    lain.
+                </p>
             </section>
         </>
     );

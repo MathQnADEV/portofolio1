@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\Locale;
 use App\Http\Requests\OrderRequest;
 use App\Http\Requests\ProjectRequest;
 use App\Models\Project;
@@ -68,6 +69,7 @@ class ProjectController extends Controller
                 'posterColor' => $project->poster_color,
                 'isFeatured' => $project->is_featured,
                 'isPublished' => $project->isPublished(),
+                'siteAddress' => route('site.projects.show', ['locale' => Locale::Source, 'slug' => $project->slug]),
             ],
             'photos' => $project->photos->map(fn (ProjectPhoto $photo): array => [
                 'id' => $photo->id,

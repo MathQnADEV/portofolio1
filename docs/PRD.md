@@ -102,7 +102,8 @@ Dunia ada di belakang semua layar dan berputar 72° setiap pindah Bagian.
 **Isi Bagian**
 
 - Semua sumber isi bisa tampil di semua Tata letak.
-- Tautannya menuju situs, repo, bukti, atau Kredensial di luar, sampai halaman lanjutannya ada.
+- Proyek menuju halamannya sendiri. Isi lain menuju bukti atau Kredensial di luar, sampai halaman lanjutannya ada.
+- Bagian yang isinya punya halaman lanjutan diberi tombol Lihat semua.
 - Tumpukan kartu digeser dengan tetikus, jari, tombol di bawahnya, atau tombol panah selama Bagiannya dilihat.
 - Kartu dan poster tanpa gambar berisi tulisan besar di atas warna aksen.
 - Teks About boleh memakai tanda `*` untuk stabilo.
@@ -113,6 +114,9 @@ Shaquille bisa menambah, mengurutkan, dan menyembunyikan Bagian, jadi angka dan 
 
 Memakai kepala halaman mono: menu mendatar, nomor halaman, judul besar, dan judul kecil sesuai bahasa.
 
+- Menunya sama dengan Bagian yang tampil di halaman depan, jadi judul dan nomornya ikut berubah bila Bagiannya diubah. Bagian yang sudah punya halaman menuju ke halamannya, dan yang belum menuju ke tempatnya di halaman depan.
+- Halaman yang Bagiannya disembunyikan tetap ada di menu, di urutan paling belakang.
+
 | Halaman       | Isi                                                                                                   |
 | ------------- | ----------------------------------------------------------------------------------------------------- |
 | Kabar         | Semua Kabar, dengan pilihan jenis dan nomor halaman                                                   |
@@ -121,6 +125,12 @@ Memakai kepala halaman mono: menu mendatar, nomor halaman, judul besar, dan judu
 | Pengalaman    | Kaladipa, Telkom AI Center of Excellence, Multitech, dan GDGoC UNM                                    |
 | Anime favorit | Judul, alasan, dan tautan ke situs resminya                                                           |
 | Game          | Build game dari Genshin Impact dan game lain                                                          |
+
+Halaman Proyek (`/{bahasa}/projects`) dan detailnya (`/{bahasa}/projects/{alamat}`):
+
+- Proyek unggulan selalu di depan, di sini maupun di halaman depan. Sesudah itu mengikuti urutan dari panel.
+- Tiga foto pertama tampil di samping ceritanya, dan sisanya di galeri. Foto yang diklik memenuhi layar, dan ditutup dengan tombol Escape, tombol silang, atau klik di luar foto.
+- Tombol sesudah di Proyek terakhir kembali ke yang pertama.
 
 ### 5.3 Bahasa
 
@@ -149,6 +159,7 @@ Satu akun di `/admin`, tanpa pendaftaran, dengan verifikasi dua langkah. Akun di
 Aturan yang berlaku untuk semua isi:
 
 - Isi baru selalu Draf. Status diubah dengan tombol sendiri, tidak lewat formulir isi, dan waktu terbitnya disimpan untuk Kabar.
+- Alamat Proyek dibuat dari namanya. Alamatnya mengikuti nama selama Draf, dan tetap sesudah Terbit supaya tautan yang sudah dibagikan tidak rusak.
 - Proyek dan Prestasi baru tampil paling atas sampai urutannya diubah. Urutan diubah dengan tombol yang bisa dipakai dari keyboard. Sertifikat selalu urut dari tanggal terbit terbaru.
 - Foto diunggah sesudah isinya tersimpan. Foto pertama menjadi sampul.
 - Foto disimpan sebagai WebP dengan sisi terpanjang 1920 piksel. File aslinya, termasuk data lokasi pemotretan, tidak disimpan.
@@ -216,6 +227,8 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 - Isi yang punya satu gambar memakai `App\Concerns\HasImage`. Gambarnya diganti lewat `WebImages::replace()`, dan Bagian dihapus lewat `App\Services\Sections`.
 - Isi sebuah Bagian disusun `App\Services\SectionContent::entries()`, dan tiap isinya berbentuk `App\Support\Entry`. Bagian yang isinya kosong tidak muncul di situs.
 - Semua data halaman depan disusun `App\Services\HomePage`, dan Kabar disusun `App\Services\News`.
+- Halaman lanjutan didaftarkan di `App\Enums\SitePage`, lalu masuk ke menu sendiri. Menu, nomor, dan penutupnya disusun `App\Services\SiteFrame`, dan tampilannya `components/site/page.tsx`.
+- Data halaman Proyek disusun `App\Services\ProjectPages`.
 - Lingkaran warna saat pindah halaman berlaku untuk semua tautan antarhalaman publik, tanpa perlu ditulis di tiap tautan. Lihat `components/site/page-transition.tsx`.
 - Judul, deskripsi, dan gambar pratinjau tautan ditulis dari server.
 - Halaman publik didaftarkan di grup `{locale}` di `routes/web.php`, dan komponennya di `pages/site`.
@@ -288,6 +301,5 @@ Semua tanggal di bawah adalah 25 Desember 2026.
 | Gambar Dunia untuk versi publik, karena gambar sekarang memuat karakter anime milik pihak lain | Issue 14         |
 | Empat gambar Tokoh versi anime                                                                 | Issue 9          |
 | Apakah pengunjung boleh mengunduh PDF asli Sertifikat. Sementara ini tidak                     | Issue 11         |
-| File CV tanpa nomor telepon, untuk bahasa Indonesia dan Inggris                                | Issue 12         |
 | File sertifikat BNSP dan IDSECCONF                                                             | Issue 12         |
 | UID Genshin Impact                                                                             | Issue 17         |

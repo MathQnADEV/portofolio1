@@ -1,0 +1,493 @@
+/*
+ * Halaman satu Proyek, berlatar warna posternya. Ukurannya docs/gaya-situs.md
+ * bagian 9, dan warnanya dari components/site/poster-face.tsx.
+ */
+.project {
+    --pale: color-mix(in srgb, var(--poster) 45%, #fff);
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+    background: var(--poster);
+    animation: arrive-plainly 0.4s ease both;
+}
+/* Terangnya selalu sama, supaya poster gelap tidak menghasilkan abu-abu. */
+@supports (color: oklch(from white l c h)) {
+    .project {
+        --pale: oklch(from var(--poster) 0.9 min(c, 0.08) h);
+    }
+}
+
+/* ---------- Tutup, sebelum, dan sesudah ---------- */
+.steps {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+}
+.steps > div {
+    position: sticky;
+    top: 0;
+    height: min(100%, 100vh);
+    height: min(100%, 100svh);
+}
+.step {
+    position: absolute;
+    top: 50%;
+    width: max(48px, 80 * var(--u));
+    aspect-ratio: 1;
+    overflow: hidden;
+    color: #fff;
+    background: var(--color-tinta);
+    translate: 0 -50%;
+    pointer-events: auto;
+}
+.step[data-kind='close'] {
+    top: 0;
+    right: 0;
+    translate: none;
+}
+.step[data-kind='previous'] {
+    left: 0;
+}
+.step[data-kind='next'] {
+    right: 0;
+}
+.step:focus-visible {
+    outline: 4px solid var(--color-bara-muda);
+    outline-offset: -8px;
+}
+/* Latar putih yang menyapu dari tepi layar. */
+.step::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s;
+}
+.step[data-kind='next']::before {
+    transform-origin: left;
+}
+.step[data-kind='close']::before {
+    transform: scale(0.8);
+    transform-origin: center;
+    opacity: 0;
+    transition:
+        transform 0.3s ease,
+        opacity 0.3s ease;
+}
+.step svg {
+    position: absolute;
+    inset: 0;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5px;
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease;
+}
+
+/* ---------- Logo dan bahasa ---------- */
+.project__bar {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px;
+}
+.project__logo {
+    width: max(56px, 72 * var(--u));
+}
+.project__bar .locale-switcher {
+    border: 1px solid var(--color-tinta);
+    color: var(--color-tinta);
+    background: #fff;
+}
+.project__bar .locale-switcher a {
+    font-size: 16px;
+}
+
+/* ---------- Isi ---------- */
+.project__body {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    padding: max(104px, 96 * var(--u)) 10% max(48px, 64 * var(--u));
+}
+.project__text {
+    min-width: 0;
+    flex: 1;
+}
+.frame + .project__text {
+    padding-left: calc(40 * var(--u));
+}
+
+/* Kotak putih bergaris silang, seperti jendela bidik kamera. */
+.frame {
+    display: flex;
+    width: 36%;
+    min-height: calc(420 * var(--u));
+    flex: none;
+    flex-direction: column;
+    padding: 14px;
+    border: 1px solid var(--color-tinta);
+    background:
+        linear-gradient(
+            to bottom right,
+            transparent calc(50% - 0.5px),
+            rgb(34 34 34 / 0.22) calc(50% - 0.5px) calc(50% + 0.5px),
+            transparent calc(50% + 0.5px)
+        ),
+        linear-gradient(
+            to top right,
+            transparent calc(50% - 0.5px),
+            rgb(34 34 34 / 0.22) calc(50% - 0.5px) calc(50% + 0.5px),
+            transparent calc(50% + 0.5px)
+        ),
+        #fff;
+}
+.frame > p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1;
+}
+.frame > p span::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--color-bara);
+}
+.frame > ul {
+    display: grid;
+    margin-block: auto;
+    padding-top: 14px;
+    gap: 14px;
+}
+.photo-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--color-tinta);
+    background: #fff;
+    cursor: zoom-in;
+}
+.photo-button img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    transition: transform 0.4s ease;
+}
+.photo-button svg {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+    color: #fff;
+    background: var(--color-tinta);
+}
+
+/* Kertas putih dengan siku di keempat sudutnya. */
+.sheet {
+    --ink: linear-gradient(var(--color-tinta) 0 0);
+    --long: calc(40 * var(--u));
+    position: relative;
+    padding: clamp(40px, 3.4vw, 48px);
+    background: #fff;
+}
+.sheet::before {
+    content: '';
+    position: absolute;
+    inset: 16px;
+    background:
+        var(--ink) left top / var(--long) 2px,
+        var(--ink) left top / 2px var(--long),
+        var(--ink) right top / var(--long) 2px,
+        var(--ink) right top / 2px var(--long),
+        var(--ink) left bottom / var(--long) 2px,
+        var(--ink) left bottom / 2px var(--long),
+        var(--ink) right bottom / var(--long) 2px,
+        var(--ink) right bottom / 2px var(--long);
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+.sheet > * {
+    position: relative;
+}
+/* Isi terang bergaris tepi gelap, seperti nama tokoh di mono. */
+.sheet h1 {
+    color: var(--pale);
+    font-size: clamp(28px, 3.3vw, 42px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 7px var(--color-tinta);
+}
+.sheet p {
+    max-width: 68ch;
+    margin-top: 1em;
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+}
+.sheet .sheet__summary {
+    margin-top: 18px;
+    font-weight: 700;
+}
+.sheet__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+.sheet__links .pill {
+    min-height: 48px;
+    border-color: var(--color-tinta);
+    background: #fff;
+}
+
+/* Kertas bergerigi yang ditempel miring. */
+.facts {
+    --tooth: 18px;
+    padding: 26px 36px;
+    margin-top: calc(40 * var(--u));
+    background: var(--pale);
+    transform: rotate(1.25deg);
+    transform-origin: right;
+    mask:
+        conic-gradient(from 45deg at left, #0000, #000 1deg 89deg, #0000 90deg)
+            left / 51% var(--tooth) repeat-y,
+        conic-gradient(
+                from -135deg at right,
+                #0000,
+                #000 1deg 89deg,
+                #0000 90deg
+            )
+            right / 51% var(--tooth) repeat-y;
+}
+.facts dl {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 14px 24px;
+}
+.facts [data-wide] {
+    grid-column: 1 / -1;
+}
+.facts dl > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 1em;
+    line-height: 1.6;
+}
+.facts dt {
+    font-weight: 800;
+}
+.facts dt span {
+    background: linear-gradient(#fff 0 0) bottom / 100% 40% no-repeat;
+}
+
+/* ---------- Foto lainnya ---------- */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: calc(40 * var(--u)) var(--edge);
+    border-top: 1px solid var(--color-tinta);
+    gap: calc(40 * var(--u));
+    background: #fff;
+}
+
+/* ---------- Tulisan berjalan ---------- */
+.running-text {
+    position: relative;
+    z-index: 1;
+    height: calc(80 * var(--u));
+    overflow: hidden;
+    border-block: 1px solid var(--color-tinta);
+    background: #fff;
+}
+.running-text p {
+    display: flex;
+    width: max-content;
+    font-size: calc(84 * var(--u));
+    font-weight: 800;
+    line-height: calc(78 * var(--u));
+    text-transform: uppercase;
+    white-space: pre;
+    /* 50 piksel per detik: tiap huruf selebar 0,6 kali 84 piksel. */
+    animation: run calc(var(--letters) * 1s) linear infinite;
+}
+@keyframes run {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Foto memenuhi layar ---------- */
+.viewer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    padding: 0;
+    overflow: clip;
+    border: 0;
+    background: rgb(255 255 255 / 0.85);
+    backdrop-filter: blur(8px);
+    opacity: 1;
+    transition: opacity 0.4s;
+}
+@starting-style {
+    .viewer {
+        opacity: 0;
+    }
+}
+.viewer::backdrop {
+    background: none;
+}
+html:has(.viewer[open]) {
+    overflow: hidden;
+}
+.viewer > img {
+    position: absolute;
+    inset: 0;
+    width: auto;
+    max-width: calc(100% - 2 * var(--edge));
+    height: auto;
+    max-height: calc(100% - 2 * var(--edge) - 72px);
+    margin: auto;
+    border: 1px solid var(--color-tinta);
+    translate: 0 -32px;
+}
+.viewer__steps {
+    position: absolute;
+    bottom: var(--edge);
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 800;
+    translate: -50% 0;
+}
+.viewer__steps button {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border: 1.5px solid var(--color-tinta);
+    border-radius: 50%;
+    background: #fff;
+    cursor: pointer;
+    transition:
+        color 0.25s,
+        background-color 0.25s;
+}
+
+@media (hover: hover) {
+    .step:hover {
+        color: var(--color-tinta);
+    }
+    .step:hover::before {
+        transform: none;
+        transform-origin: left;
+        opacity: 1;
+    }
+    .step[data-kind='next']:hover::before {
+        transform-origin: right;
+    }
+    .step[data-kind='close']:hover::before {
+        transform-origin: center;
+    }
+    .step[data-kind='close']:hover svg {
+        transform: rotate(90deg);
+    }
+    .step[data-kind='previous']:hover svg {
+        transform: translateX(-12.5%);
+    }
+    .step[data-kind='next']:hover svg {
+        transform: translateX(12.5%);
+    }
+    .photo-button:hover img {
+        transform: scale(1.075);
+    }
+    .sheet__links .pill:hover {
+        color: #fff;
+    }
+    .viewer__steps button:hover {
+        color: #fff;
+        background: var(--color-tinta);
+    }
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 768px) {
+    .project {
+        min-height: 0;
+    }
+    .project__body {
+        display: block;
+        padding: 96px 36px 44px;
+    }
+    .frame {
+        width: 100%;
+        min-height: 0;
+    }
+    .frame + .project__text {
+        padding: 32px 0 0;
+    }
+    .sheet {
+        --long: 16px;
+        padding: 28px 24px;
+    }
+    .sheet::before {
+        inset: 12px;
+    }
+    .sheet p {
+        font-size: 15px;
+        line-height: 1.85;
+    }
+    .facts {
+        padding: 22px 26px;
+        margin-top: 24px;
+        font-size: 14px;
+    }
+    .facts dl {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 24px 20px;
+        gap: 12px;
+    }
+    .running-text {
+        height: 48px;
+    }
+    .running-text p {
+        font-size: 48px;
+        line-height: 46px;
+        /* Tiap hurufnya selebar 29 piksel. */
+        animation-duration: calc(var(--letters) * 0.58s);
+    }
+    .viewer > img {
+        max-width: calc(100% - 24px);
+    }
+}

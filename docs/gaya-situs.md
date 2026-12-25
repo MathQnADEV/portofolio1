@@ -101,6 +101,18 @@ Latar krem, isi di atas pita putih selebar layar bergaris atas dan bawah.
 | Fakta              | Label rata kanan 6 sampai 11 huruf dengan aksen bergantian, isi di kanannya. Judul kecil berstabilo, dibingkai garis 1 px                                                                                              |
 | Artikel            | Tanggal beraksen, judul 20 px, garis, lalu isi dengan jarak baris 2                                                                                                                                                    |
 
+Isi kisi poster: nomor dan nama tegak selebar 120 px, lalu poster 330 px yang miring paling jauh 1,25° dan terpotong di tepi bawah kotaknya. Saat disorot, posternya naik 80 px melewati tepi atas. Di halaman detail kisinya tiga kolom setinggi 280 px. Di HP, kisi di daftar menjadi tangga selebar 614 u, dan kisi di detail menjadi dua kolom.
+
+Jendela gambar: latar putih 85% dan buram 8 px, gambar sebesar layar, tombol tutup bulat putih di kanan atas.
+
+Yang dipakai di sini:
+
+- Poster berisi gambar mendatar dengan peran dan ringkasan di bawahnya, karena gambar proyek berupa tangkapan layar.
+- Bingkai foto di halaman detail memuat tiga gambar bersusun, supaya setinggi satu tokoh di mono. Lebarnya 36%.
+- Sisa tempat di kisi diisi satu kotak putih bergaris miring, berapa pun sisanya.
+- Logo dan pilihan bahasa ada di kiri atas halaman detail. Mono tidak punya keduanya di sana.
+- Gerak pembuka halaman menunggu lingkaran warna mulai membuka.
+
 ## 10. Yang sengaja dibuat berbeda
 
 - Kursor asli tetap terlihat di bawah kursor khusus.

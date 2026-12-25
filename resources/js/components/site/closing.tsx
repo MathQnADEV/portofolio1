@@ -1,13 +1,13 @@
 import { Logo } from '@/components/logo';
 import { CircularText } from '@/components/site/circular-text';
 import { useTranslations } from '@/hooks/use-translations';
-import type { HomeProps } from '@/types';
+import type { SiteClosing } from '@/types';
 
 /** Alamat penutup di halaman ini. Tidak mungkin sama dengan Bagian, yang selalu berakhiran nomor. */
 export const CLOSING = 'closing';
 
 /** Layar terakhir: logo dengan tulisan melingkar dan cara menghubungi Shaquille. */
-export function Closing({ contact }: Pick<HomeProps, 'contact'>) {
+export function Closing({ contact }: Pick<SiteClosing, 'contact'>) {
     const t = useTranslations();
     const links = [
         { text: 'Email', href: contact.email && `mailto:${contact.email}` },

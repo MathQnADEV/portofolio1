@@ -5,6 +5,7 @@ export type * from './experience';
 export type * from './general';
 export type * from './home';
 export type * from './locale';
+export type * from './page';
 export type * from './project';
 export type * from './section';
 export type * from './ui';

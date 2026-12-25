@@ -9,6 +9,15 @@ import { UnsavedWarning } from '@/components/panel/unsaved-warning';
 import { store, update } from '@/routes/projects';
 import type { ProjectDetails } from '@/types';
 
+/** Alamatnya mengikuti nama sampai Terbit, lihat App\Models\Project. */
+function addressHint({ isPublished, siteAddress }: ProjectDetails): string {
+    const { pathname } = new URL(siteAddress);
+
+    return isPublished
+        ? `Alamatnya tetap ${pathname} walau namanya diubah.`
+        : `Alamatnya nanti ${pathname}, mengikuti nama ini sampai Terbit.`;
+}
+
 /** Formulir isi Proyek. Tanpa `project`, formulirnya membuat Proyek baru. */
 export function ProjectForm({ project }: { project?: ProjectDetails }) {
     const translatable: TranslatableField[] = [
@@ -42,7 +51,11 @@ export function ProjectForm({ project }: { project?: ProjectDetails }) {
                     <UnsavedWarning active={isDirty && !processing} />
                     <div className="panel-form">
                         <div className="panel-form__pair">
-                            <Field label="Nama proyek" error={errors.name}>
+                            <Field
+                                label="Nama proyek"
+                                hint={project && addressHint(project)}
+                                error={errors.name}
+                            >
                                 {(control) => (
                                     <input
                                         {...control}
@@ -147,7 +160,7 @@ export function ProjectForm({ project }: { project?: ProjectDetails }) {
                                     value="1"
                                     defaultChecked={project?.isFeatured}
                                 />
-                                Unggulan di layar pertama
+                                Unggulan: di layar pertama dan paling depan
                             </label>
                         </div>
                     </div>

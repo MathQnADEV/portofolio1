@@ -19,6 +19,16 @@ export default function ProjectEdit({ project, photos }: Props) {
                 back={{ text: 'Semua proyek', href: index.url() }}
                 status={<StatusBadge published={project.isPublished} />}
             >
+                {project.isPublished && (
+                    <a
+                        href={project.siteAddress}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="panel-button"
+                    >
+                        Lihat di situs
+                    </a>
+                )}
                 <PublicationButton
                     published={project.isPublished}
                     publish={publish.form(project.id)}

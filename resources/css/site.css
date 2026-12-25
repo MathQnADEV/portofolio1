@@ -32,6 +32,7 @@
     transition: background-size 0.4s;
 }
 .locale-switcher [aria-current] span,
+.marked [aria-current] span,
 .marked a:focus-visible span {
     background-position: left bottom;
     background-size: 100% 40%;
