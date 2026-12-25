@@ -147,7 +147,7 @@ export function ProjectForm({ project }: { project?: ProjectDetails }) {
                                     value="1"
                                     defaultChecked={project?.isFeatured}
                                 />
-                                Tampilkan di layar pertama
+                                Unggulan di layar pertama
                             </label>
                         </div>
                     </div>

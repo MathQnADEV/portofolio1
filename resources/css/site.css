@@ -1,14 +1,6 @@
 /*
- * Halaman publik. Ukuran dan geraknya mengikuti docs/gaya-situs.md.
+ * Semua halaman publik. Ukuran dan geraknya mengikuti docs/gaya-situs.md.
  */
-.site-header {
-    position: absolute;
-    z-index: 10;
-    inset: 0 0 auto;
-    display: flex;
-    justify-content: flex-end;
-    padding: 16px;
-}
 
 /* ---------- Ganti bahasa ---------- */
 .locale-switcher ul {
@@ -27,24 +19,104 @@
 .locale-switcher a:focus-visible {
     outline: 3px solid var(--color-bara);
 }
-/* Stabilo setinggi 40% huruf, tumbuh dari kiri dan menyusut ke kanan. */
-.locale-switcher span {
-    background: linear-gradient(var(--color-bara-muda), var(--color-bara-muda))
+
+/* ---------- Stabilo ---------- */
+/* Setinggi 40% huruf, tumbuh dari kiri dan menyusut ke kanan. */
+.locale-switcher span,
+.marked span {
+    background: linear-gradient(
+            var(--stabilo, var(--color-bara-muda)),
+            var(--stabilo, var(--color-bara-muda))
+        )
         right bottom / 0 40% no-repeat;
     transition: background-size 0.4s;
 }
-.locale-switcher [aria-current] span {
+.locale-switcher [aria-current] span,
+.marked a:focus-visible span {
     background-position: left bottom;
     background-size: 100% 40%;
 }
 @media (hover: hover) {
-    .locale-switcher a:hover span {
+    .locale-switcher a:hover span,
+    .marked a:hover span {
         background-position: left bottom;
         background-size: 100% 40%;
     }
 }
+
+/* ---------- Tiga lingkaran warna ---------- */
+.circles {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: none;
+}
+.circles i {
+    position: absolute;
+    top: calc(var(--y, 0px) - var(--radius, 0px));
+    left: calc(var(--x, 0px) - var(--radius, 0px));
+    width: calc(2 * var(--radius, 0px));
+    height: calc(2 * var(--radius, 0px));
+    border-radius: 50%;
+    background: var(--color-bara);
+    transform: scale(0);
+}
+.circles i:nth-child(2) {
+    background: var(--color-bara-muda);
+}
+.circles i:nth-child(3) {
+    background: var(--color-krem);
+}
+
+/* ---------- Kursor ---------- */
+.cursor {
+    position: fixed;
+    z-index: 90;
+    inset: 0;
+    overflow: hidden;
+    mix-blend-mode: difference;
+    pointer-events: none;
+}
+.cursor i {
+    position: absolute;
+    top: -48px;
+    left: -48px;
+    width: 96px;
+    height: 96px;
+}
+.cursor i::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+        transform 0.4s,
+        opacity 0.2s;
+}
+.cursor i:first-child::before {
+    inset: 32px;
+    border: 0;
+    background: #fff;
+    transform: scale(0.25);
+}
+.cursor[data-state] i::before {
+    opacity: 1;
+}
+.cursor[data-state='link'] i::before {
+    transform: scale(1);
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .locale-switcher span {
+    .locale-switcher span,
+    .marked span {
         transition: none;
     }
 }

@@ -19,6 +19,7 @@ export type AchievementDetails = {
     isTeam: boolean;
     certificateId: number | null;
     proofUrl: string | null;
+    isPinned: boolean;
     isPublished: boolean;
 };
 

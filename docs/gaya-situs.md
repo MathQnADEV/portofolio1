@@ -31,6 +31,8 @@ Unsur di layar pertama dan penanda Bagian juga dibatasi tinggi layar: `min(n / 1
 | Klik tautan                | Tiga lingkaran membesar dari titik klik, masing-masing 0,8 dtk, mulai 0,05, 0,35, dan 0,55 dtk. Halaman berganti sesudah 0,66 dtk                                               |
 | Halaman lanjutan terbuka   | Tiga lingkaran menutup ke tengah 0,5 dtk, dari krem ke kedua lalu utama                                                                                                         |
 
+**Kursor:** titik 32 px di dalam lingkaran 96 px, warnanya kebalikan dari yang di bawahnya. Keduanya membesar 0,4 detik saat berada di atas tautan, dan lingkarannya menyusul titiknya.
+
 Kurva yang dipakai: `cubic-bezier(.54,1.82,.81,1.06)` untuk muncul memantul, `cubic-bezier(.6,-.69,.59,1.02)` untuk menghilang, `cubic-bezier(.54,.32,.46,1.03)` untuk panel menu.
 
 ## 4. Menu
@@ -38,6 +40,8 @@ Kurva yang dipakai: `cubic-bezier(.54,1.82,.81,1.06)` untuk muncul memantul, `cu
 - **Layar pertama:** tautan mendatar 20 px putih di atas gradasi hitam. Tombol menu bulat dan logo kecil baru muncul sesudah layar pertama lewat.
 - **Tombol menu:** bulat 80 px hitam di kanan atas (96 u di HP), jarak 40 px dari tepi, garis lingkaran tipis di dalamnya, dan dua garis yang menjadi silang.
 - **Menu terbuka:** Dunia memenuhi layar dengan Tokoh acak di kiri. Panel kanan selebar 50% (53% di HP) berlatar putih 24% dan buram 4 px, masuk dari kanan 0,3 dtk. Tautannya 32 px, tampil bergiliran tiap 0,05 dtk. Pita Kabar ada di kiri bawah.
+
+**Layar pertama di HP:** logo dan tulisan di kiri atas, tombol menu di kanan atas, pil di bawahnya, foto di tengah, kartu di kiri bawah, dan tombol gulir di kanan bawah. Tautan mendatar dan Kabar tidak tampil di sini.
 
 ## 5. Dunia dan Tokoh
 
@@ -97,6 +101,7 @@ Latar krem, isi di atas pita putih selebar layar bergaris atas dan bawah.
 
 ## 10. Yang sengaja dibuat berbeda
 
+- Kursor asli tetap terlihat di bawah kursor khusus.
 - Fokus keyboard tetap terlihat. Mono menghilangkannya.
 - Gambar boleh disalin dan tautan boleh dibuka di tab baru.
 - Lebar layar yang berubah tidak memuat ulang halaman.

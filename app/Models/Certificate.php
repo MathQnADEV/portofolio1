@@ -25,9 +25,10 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $expires_on
  * @property string|null $credential_id
  * @property string|null $credential_url
+ * @property bool $is_pinned
  * @property string|null $pdf_path
  */
-#[Fillable(['name', 'issuer', 'issued_on', 'expires_on', 'credential_id', 'credential_url'])]
+#[Fillable(['name', 'issuer', 'issued_on', 'expires_on', 'credential_id', 'credential_url', 'is_pinned'])]
 class Certificate extends Model
 {
     /** @use HasFactory<CertificateFactory> */
@@ -42,6 +43,7 @@ class Certificate extends Model
             'name' => TranslatedText::class,
             'issued_on' => 'date',
             'expires_on' => 'date',
+            'is_pinned' => 'boolean',
         ];
     }
 

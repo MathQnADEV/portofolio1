@@ -26,9 +26,15 @@ class AchievementRequest extends FormRequest
             'organizer' => ['required', 'string', 'max:120'],
             'year' => ['required', 'integer', 'between:2000,'.(now()->year + 1)],
             'is_team' => ['required', 'boolean'],
+            'is_pinned' => ['required', 'boolean'],
             'certificate_id' => ['nullable', 'integer', Rule::exists(Certificate::class, 'id')],
             'proof_url' => ['nullable', 'string', 'url:http,https', 'max:500'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge(['is_pinned' => $this->boolean('is_pinned')]);
     }
 
     /**

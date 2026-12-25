@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Sections;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\CutoutImageRequest;
 use App\Models\Section;
-use App\Services\SectionImages;
+use App\Services\Sections;
+use App\Services\WebImages;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
 
@@ -14,11 +15,11 @@ use Inertia\Inertia;
  */
 class SectionImageController extends Controller
 {
-    public function __construct(private readonly SectionImages $images) {}
+    public function __construct(private readonly WebImages $images) {}
 
     public function update(CutoutImageRequest $request, Section $section): RedirectResponse
     {
-        $this->images->replace($section, $request->upload());
+        $this->images->replace($section, $request->upload(), Sections::Folder);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Tokoh tersimpan.']);
 

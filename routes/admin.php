@@ -11,6 +11,7 @@ use App\Http\Controllers\ExperiencePublicationController;
 use App\Http\Controllers\General\CvController;
 use App\Http\Controllers\General\FavoriteAnimeController;
 use App\Http\Controllers\General\FavoriteAnimePublicationController;
+use App\Http\Controllers\General\PhotoController;
 use App\Http\Controllers\General\ProfileController as SiteProfileController;
 use App\Http\Controllers\General\WorldController;
 use App\Http\Controllers\ProjectController;
@@ -88,6 +89,9 @@ Route::redirect('general', '/admin/general/profile');
 Route::prefix('general')->name('general.')->group(function () {
     Route::get('profile', [SiteProfileController::class, 'edit'])->name('profile.edit');
     Route::put('profile', [SiteProfileController::class, 'update'])->name('profile.update');
+
+    Route::post('photo', [PhotoController::class, 'update'])->name('photo.update');
+    Route::delete('photo', [PhotoController::class, 'destroy'])->name('photo.destroy');
 
     // Bukan `{locale}`, supaya tidak tercampur dengan bahasa halaman publik.
     Route::get('cv', [CvController::class, 'edit'])->name('cv.edit');

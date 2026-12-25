@@ -62,6 +62,7 @@ class CertificateController extends Controller
                 'expiresOn' => $certificate->expires_on?->toDateString(),
                 'credentialId' => $certificate->credential_id,
                 'credentialUrl' => $certificate->credential_url,
+                'isPinned' => $certificate->is_pinned,
                 'image' => $certificate->imageDetails(),
                 'hasPdf' => $certificate->pdf_path !== null,
                 'isExpired' => $certificate->isExpired(),

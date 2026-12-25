@@ -6,7 +6,21 @@ return [
     'home' => [
         'title' => 'Beranda',
         'name' => 'Shaquille Rashaun',
-        'tagline' => 'Saya membangun web, lalu menguji keamanannya.',
-        'notice' => 'Situs baru sedang disiapkan',
+        // Dipakai selama kalimat pembuka di Profil masih kosong.
+        'tagline' => 'Saya membangun web, lalu menguji *keamanannya*.',
+        'cv' => 'Unduh CV',
+        'featured' => 'Proyek unggulan',
+        'next' => 'Ke Bagian berikutnya',
+        'top' => 'Kembali ke atas',
+    ],
+    'menu' => [
+        'sections' => 'Bagian di halaman ini',
+        'open' => 'Buka menu',
+        'close' => 'Tutup menu',
+    ],
+    'news' => [
+        'title' => 'Kabar',
+        'achievement' => 'Prestasi',
+        'certificate' => 'Sertifikat',
     ],
 ];

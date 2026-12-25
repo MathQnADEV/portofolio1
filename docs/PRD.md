@@ -85,6 +85,11 @@ Dunia ada di belakang semua layar dan berputar 72° setiap pindah Bagian.
 
 **Layar pertama:** kalimat pembuka dan logo di kiri, foto di tengah, tombol Unduh CV di kanan atas, Kabar yang disematkan di kanan tengah, Proyek unggulan di kiri bawah, dan tombol gulir di kanan bawah.
 
+- Kata yang diapit tanda `*` di kalimat pembuka tampil berwarna.
+- Kabar yang tampil hanya dua yang paling baru Terbit. Di HP dan tablet, Kabar terbaru ada di menu.
+- Layar pembuka hanya tampil pada kunjungan pertama, paling lama 5 detik.
+- Bila isinya belum ada, tempatnya kosong dan halamannya tetap terbaca.
+
 | Bagian      | Tata letak     | Padanan di mono | Isi awal                                                        |
 | ----------- | -------------- | --------------- | --------------------------------------------------------------- |
 | 01 News     | Daftar         | News            | Kabar terbaru, tersusun sendiri                                 |
@@ -158,6 +163,12 @@ Aturan Pengalaman dan menu Umum:
 - Gambar asli Dunia disimpan tertutup, supaya ukuran daratannya bisa diubah tanpa mengunggah ulang.
 - Anime favorit tidak memakai gambar.
 
+Aturan layar pertama:
+
+- Foto diunggah di menu Umum, tab Profil. Harus PNG atau WebP berlatar transparan.
+- Prestasi dan Sertifikat bisa disematkan sebagai Kabar. Proyek memakai tanda unggulan, dan yang tampil hanya unggulan teratas.
+- Isi yang masih Draf tidak tampil, walau disematkan atau ditandai unggulan.
+
 Aturan Bagian:
 
 - Empat Bagian bawaan sudah ada sejak situs dipasang. Semuanya bisa diubah dan disembunyikan, tetapi tidak bisa dihapus. Sumber isinya tetap, dan About selalu memakai Cerita.
@@ -183,15 +194,17 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 ## 8. Teknis
 
 - Laravel 13, Fortify, Inertia 3, React 19, TypeScript, Tailwind 4. SQLite di laptop, MySQL di Hostinger.
-- GSAP dan Lenis dipakai untuk gerak halaman depan. Pustaka baru selalu ditanyakan dulu ke Shaquille.
+- GSAP dan Lenis dipakai untuk gerak halaman depan, di `lib/home-motion.ts`. Modul ini dimuat terpisah, dan tidak diunduh pengunjung yang mematikan animasi. Pustaka baru selalu ditanyakan dulu ke Shaquille.
 - Font diunduh saat build dan disajikan dari server sendiri.
 - Semua gambar disimpan lewat `App\Services\WebImages`, memakai `Image` bawaan Laravel dan pustaka `intervention/image`. Yang diterima JPG, PNG, dan WebP, paling besar 15 MB dan 6000 piksel per sisi.
 - Gambar Dunia diolah `App\Services\WorldImage`, dan CV disimpan `App\Services\CvFiles`. Keduanya, beserta Profil, ada di satu baris yang diambil lewat `SiteProfile::current()`.
 - `pdfjs-dist` hanya dimuat saat admin memilih PDF, tidak pernah di halaman pengunjung.
 - Tindakan yang melanggar aturan isi ditolak dengan `App\Exceptions\ActionRefused`, dan pesannya tampil di halaman asal.
 - Isi yang punya status memakai `App\Concerns\Publishable`, dan yang punya urutan memakai `App\Concerns\Sortable`. Halaman publik wajib mengambil isinya lewat `published()`.
-- Isi yang punya satu gambar memakai `App\Concerns\HasImage`. Gambar dan penghapusan Bagian dikerjakan `App\Services\SectionImages`.
+- Isi yang punya satu gambar memakai `App\Concerns\HasImage`. Gambarnya diganti lewat `WebImages::replace()`, dan Bagian dihapus lewat `App\Services\Sections`.
 - Bagian yang muncul di situs harus lolos `published()` dan `App\Services\SectionContent::exists()`.
+- Semua data halaman depan disusun `App\Services\HomePage`, dan Kabar disusun `App\Services\News`.
+- Lingkaran warna saat pindah halaman berlaku untuk semua tautan antarhalaman publik, tanpa perlu ditulis di tiap tautan. Lihat `components/site/page-transition.tsx`.
 - Judul, deskripsi, dan gambar pratinjau tautan ditulis dari server.
 - Halaman publik didaftarkan di grup `{locale}` di `routes/web.php`, dan komponennya di `pages/site`.
 - Teks tetap ditulis di `lang/{id,en,ja}/site.php` dan dipanggil dengan `t('kunci')`. Tes gagal bila satu bahasa terlewat.

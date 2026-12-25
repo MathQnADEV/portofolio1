@@ -139,6 +139,15 @@ export function CertificateForm({ certificate, issuers }: Props) {
                                 )}
                             </Field>
                         </div>
+                        <label className="panel-check">
+                            <input
+                                type="checkbox"
+                                name="is_pinned"
+                                value="1"
+                                defaultChecked={certificate?.isPinned}
+                            />
+                            Sematkan sebagai Kabar di layar pertama
+                        </label>
                     </div>
                     <Translations fields={[name]} errors={errors} />
                     <div className="panel-actions">

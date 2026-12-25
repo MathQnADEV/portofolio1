@@ -2,6 +2,7 @@
 
 use App\Enums\Locale;
 use App\Http\Controllers\DownloadCvController;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RedirectToLocaleController;
 use App\Http\Middleware\PreventIndexing;
 use App\Http\Middleware\SetLocale;
@@ -15,7 +16,7 @@ Route::prefix('{locale}')
     ->middleware(SetLocale::class)
     ->name('site.')
     ->group(function () {
-        Route::inertia('/', 'site/home')->name('home');
+        Route::get('/', HomeController::class)->name('home');
         Route::get('cv', DownloadCvController::class)->name('cv');
     });
 

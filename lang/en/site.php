@@ -6,7 +6,21 @@ return [
     'home' => [
         'title' => 'Home',
         'name' => 'Shaquille Rashaun',
-        'tagline' => 'I build for the web, then test how secure it is.',
-        'notice' => 'A new site is on its way',
+        // Dipakai selama kalimat pembuka di Profil masih kosong.
+        'tagline' => 'I build for the web, then test how *secure* it is.',
+        'cv' => 'Download CV',
+        'featured' => 'Featured project',
+        'next' => 'To the next section',
+        'top' => 'Back to top',
+    ],
+    'menu' => [
+        'sections' => 'Sections on this page',
+        'open' => 'Open menu',
+        'close' => 'Close menu',
+    ],
+    'news' => [
+        'title' => 'News',
+        'achievement' => 'Award',
+        'certificate' => 'Certificate',
     ],
 ];
