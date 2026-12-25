@@ -158,6 +158,15 @@ Aturan Pengalaman dan menu Umum:
 - Gambar asli Dunia disimpan tertutup, supaya ukuran daratannya bisa diubah tanpa mengunggah ulang.
 - Anime favorit tidak memakai gambar.
 
+Aturan Bagian:
+
+- Empat Bagian bawaan sudah ada sejak situs dipasang. Semuanya bisa diubah dan disembunyikan, tetapi tidak bisa dihapus. Sumber isinya tetap, dan About selalu memakai Cerita.
+- Bagian baru tersembunyi dulu dan masuk di urutan paling bawah. Isinya dari Kabar, Proyek, Prestasi, atau Sertifikat, paling banyak 12 teratas, atau ditulis sendiri.
+- Isi yang ditulis sendiri berupa judul, teks, tautan, dan gambar. Hanya judul yang wajib. Isi ini tidak punya status, jadi ikut tampil bersama Bagiannya.
+- Yang mendapat nomor hanya Bagian yang ditampilkan dan punya isi yang bisa dilihat pengunjung. Bagian lain dilewati.
+- Tokoh harus PNG atau WebP berlatar transparan. Tanpa Tokoh pun Bagiannya tetap tampil.
+- Warna aksen dipilih dari empat aksen Bagian di atas, ditambah bara.
+
 Profil, CV, dan Dunia langsung berlaku begitu disimpan. Isi lainnya berstatus Draf atau Terbit. Semua teks punya kolom terpisah untuk ID, EN, dan JP, dan hanya ID yang wajib. Tombol Terjemahkan ditunda (issue 15).
 
 ## 7. Peran di proyek awal
@@ -181,6 +190,8 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 - `pdfjs-dist` hanya dimuat saat admin memilih PDF, tidak pernah di halaman pengunjung.
 - Tindakan yang melanggar aturan isi ditolak dengan `App\Exceptions\ActionRefused`, dan pesannya tampil di halaman asal.
 - Isi yang punya status memakai `App\Concerns\Publishable`, dan yang punya urutan memakai `App\Concerns\Sortable`. Halaman publik wajib mengambil isinya lewat `published()`.
+- Isi yang punya satu gambar memakai `App\Concerns\HasImage`. Gambar dan penghapusan Bagian dikerjakan `App\Services\SectionImages`.
+- Bagian yang muncul di situs harus lolos `published()` dan `App\Services\SectionContent::exists()`.
 - Judul, deskripsi, dan gambar pratinjau tautan ditulis dari server.
 - Halaman publik didaftarkan di grup `{locale}` di `routes/web.php`, dan komponennya di `pages/site`.
 - Teks tetap ditulis di `lang/{id,en,ja}/site.php` dan dipanggil dengan `t('kunci')`. Tes gagal bila satu bahasa terlewat.

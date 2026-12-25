@@ -47,11 +47,11 @@ _Avoid_: Klien, tempat kerja
 ## Status
 
 **Draf**:
-Keadaan isi yang hanya terlihat oleh Shaquille, misalnya **Proyek** klien yang belum diizinkan tampil.
+Keadaan isi yang hanya terlihat oleh Shaquille, misalnya **Proyek** klien yang belum diizinkan tampil. Untuk **Bagian** disebut tersembunyi.
 _Avoid_: Privat, nonaktif
 
 **Terbit**:
-Keadaan isi yang terlihat oleh semua pengunjung.
+Keadaan isi yang terlihat oleh semua pengunjung. Untuk **Bagian** disebut tampil.
 _Avoid_: Aktif, publik
 
 ## Tampilan
@@ -69,5 +69,5 @@ Bentuk isi sebuah **Bagian**. Hanya ada empat: daftar, cerita, tumpukan kartu, d
 _Avoid_: Template, desain, tema
 
 **Tokoh**:
-Foto asli Shaquille bergaya stiker yang menemani sebuah **Bagian**.
+Gambar Shaquille yang berdiri di depan **Dunia**: foto asli di layar pertama, versi anime di tiap **Bagian**.
 _Avoid_: Karakter, maskot, avatar

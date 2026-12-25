@@ -1,9 +1,10 @@
-import { Form, router } from '@inertiajs/react';
-import { useState, type ChangeEvent } from 'react';
+import { Form } from '@inertiajs/react';
+import type { ChangeEvent } from 'react';
 import { ConfirmDialog } from '@/components/panel/confirm-dialog';
 import { MoveButtons } from '@/components/panel/move-buttons';
 import { UploadBox } from '@/components/panel/upload-box';
 import { saveOrder } from '@/lib/save-order';
+import { uploadTitle, useUpload } from '@/lib/use-upload';
 import { destroy, reorder, store } from '@/routes/projects/photos';
 import type { ProjectPhoto } from '@/types';
 
@@ -79,57 +80,27 @@ export function ProjectPhotos({ projectId, photos }: Props) {
 }
 
 function PhotoUpload({ projectId }: { projectId: number }) {
-    const [progress, setProgress] = useState<number | null>(null);
-    const [messages, setMessages] = useState<string[]>([]);
+    const { progress, errors, upload } = useUpload(store.url(projectId));
 
-    const upload = (event: ChangeEvent<HTMLInputElement>) => {
+    const pick = (event: ChangeEvent<HTMLInputElement>) => {
         const photos = [...(event.target.files ?? [])];
         // Dikosongkan supaya file yang sama bisa dipilih lagi setelah gagal.
         event.target.value = '';
 
-        if (photos.length === 0) {
-            return;
+        if (photos.length > 0) {
+            upload({ photos });
         }
-
-        router.post(
-            store.url(projectId),
-            { photos },
-            {
-                preserveScroll: true,
-                onStart: () => {
-                    setMessages([]);
-                    setProgress(0);
-                },
-                onProgress: (event) => setProgress(event?.percentage ?? 0),
-                onError: (errors) =>
-                    setMessages([...new Set(Object.values(errors))]),
-                onHttpException: () => {
-                    setMessages([
-                        'Server menolak unggahan ini. Coba unggah satu per satu, atau perkecil fotonya.',
-                    ]);
-
-                    return false;
-                },
-                onFinish: () => setProgress(null),
-            },
-        );
     };
 
     return (
         <UploadBox
-            title={
-                progress === null
-                    ? 'Pilih foto, atau seret ke sini'
-                    : progress < 100
-                      ? `Mengunggah ${Math.round(progress)}%`
-                      : 'Mengecilkan foto…'
-            }
+            title={uploadTitle(progress, 'Pilih foto, atau seret ke sini')}
             hint="JPG, PNG, atau WebP, paling besar 15 MB per foto. Foto pertama menjadi sampul."
             multiple
             accept="image/jpeg,image/png,image/webp"
             disabled={progress !== null}
-            errors={messages}
-            onChange={upload}
+            errors={errors}
+            onChange={pick}
         />
     );
 }
