@@ -5,13 +5,24 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+/* Situs ini hanya punya satu tema. Varian ini menahan kelas `dark:` bawaan shadcn supaya tidak mengikuti setelan perangkat. */
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+    --color-krem: #fafaeb;
+    --color-tinta: #222222;
+    --color-bara: #b0381c;
+    --color-bara-muda: #ffd79a;
+}
+
+@theme inline {
+    /* Huruf Jepang tidak ada di JetBrains Mono, jadi jatuh ke M PLUS 1 Code. */
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
-        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
-        'Noto Color Emoji';
+        var(--font-jetbrains-mono), var(--font-m-plus-1-code, ui-monospace),
+        ui-monospace, monospace;
+
+    --color-aksen: var(--aksen);
+    --color-aksen-muda: var(--aksen-muda);
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -45,12 +56,6 @@
     --color-input: var(--input);
     --color-ring: var(--ring);
 
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-
     --color-sidebar: var(--sidebar);
     --color-sidebar-foreground: var(--sidebar-foreground);
     --color-sidebar-primary: var(--sidebar-primary);
@@ -62,74 +67,58 @@
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
-    --chart-1: oklch(0.646 0.222 41.116);
-    --chart-2: oklch(0.6 0.118 184.704);
-    --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
+    --background: #fafaeb;
+    --foreground: #222222;
+    --card: #ffffff;
+    --card-foreground: #222222;
+    --popover: #ffffff;
+    --popover-foreground: #222222;
+    /* Tombol utama hitam supaya merah di panel admin hanya berarti hapus. */
+    --primary: #222222;
+    --primary-foreground: #fafaeb;
+    --secondary: #f0efda;
+    --secondary-foreground: #222222;
+    --muted: #f0efda;
+    --muted-foreground: #5f5a4d;
+    --accent: #f0efda;
+    --accent-foreground: #222222;
+    --destructive: #b3261e;
+    --destructive-foreground: #ffffff;
+    --border: #dddbc4;
+    --input: #8c8772;
+    --ring: #b0381c;
     --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.87 0 0);
+    --sidebar: #f5f4e2;
+    --sidebar-foreground: #222222;
+    --sidebar-primary: #222222;
+    --sidebar-primary-foreground: #fafaeb;
+    --sidebar-accent: #e9e7cf;
+    --sidebar-accent-foreground: #222222;
+    --sidebar-border: #dddbc4;
+    --sidebar-ring: #b0381c;
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
+/* Aksen tiap Bagian, diambil dari suasana di gambar dunia. Kontras teksnya di atas krem minimal 4,5:1. */
+:root,
+[data-aksen='bara'] {
+    --aksen: #b0381c;
+    --aksen-muda: #ffd79a;
+}
+[data-aksen='salju'] {
+    --aksen: #3c566e;
+    --aksen-muda: #d3dfe8;
+}
+[data-aksen='kuningan'] {
+    --aksen: #a3222b;
+    --aksen-muda: #f0c36a;
+}
+[data-aksen='bata'] {
+    --aksen: #9a4327;
+    --aksen-muda: #9ed6d2;
+}
+[data-aksen='daun'] {
+    --aksen: #2f6b3f;
+    --aksen-muda: #f7b2cc;
 }
 
 @layer base {

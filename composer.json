@@ -1,12 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/react-starter-kit",
+    "name": "mathqnadev/portofolio",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": [
-        "laravel",
-        "framework"
-    ],
+    "description": "Situs portofolio pribadi Shaquille Rashaun Sahl Tamrin.",
     "license": "MIT",
     "require": {
         "php": "^8.3",
