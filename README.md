@@ -63,6 +63,7 @@ npm run check:fix
 | ---------------------------------------- | ------------------------------------------- |
 | `resources/js/pages`                     | Halaman, satu file per alamat               |
 | `resources/js/components`                | Komponen, termasuk logo                     |
+| `lang/{id,en,ja}`                        | Teks tetap di situs, satu folder per bahasa |
 | `resources/css/app.css`                  | Warna situs dan aksen tiap bagian           |
 | `vite.config.ts`                         | Daftar font yang diunduh saat build         |
 | [GLOSSARY.md](GLOSSARY.md)               | Arti istilah yang dipakai di kode dan issue |

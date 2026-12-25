@@ -111,7 +111,13 @@ Memakai kepala halaman mono: menu mendatar, nomor halaman, judul besar, dan judu
 
 ### 5.3 Bahasa
 
-Indonesia, Inggris, dan Jepang, masing-masing dengan alamat sendiri. Kunjungan pertama mengikuti bahasa browser, dan bahasa Inggris bila tidak dikenali. Judul besar tetap berbahasa Inggris di semua bahasa. Bila terjemahan sebuah isi kosong, yang tampil adalah versi Indonesia.
+Indonesia, Inggris, dan Jepang, masing-masing dengan alamat sendiri: `/id`, `/en`, dan `/ja`. Judul besar tetap berbahasa Inggris di semua bahasa.
+
+- Alamat `/` hanya mengarahkan. Urutannya: bahasa yang terakhir dipilih dengan tombol, bahasa browser, lalu bahasa Inggris.
+- Membuka tautan kiriman orang tidak mengubah pilihan. Yang diingat hanya klik di tombol ID, EN, atau JP.
+- Tombol bahasa membuka halaman yang sama dan memuatnya penuh, karena font Jepang dan tanda bahasa ditulis server.
+- Halaman galat mengikuti bahasa pengunjung. Panel admin selalu berbahasa Indonesia.
+- Bila terjemahan sebuah isi kosong, yang tampil adalah versi Indonesia.
 
 ## 6. Panel admin
 
@@ -147,6 +153,9 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 - Font diunduh saat build dan disajikan dari server sendiri.
 - Gambar unggahan diperkecil dan diubah ke WebP. File yang bukan gambar ditolak.
 - Judul, deskripsi, dan gambar pratinjau tautan ditulis dari server.
+- Halaman publik didaftarkan di grup `{locale}` di `routes/web.php`, dan komponennya di `pages/site`.
+- Teks tetap ditulis di `lang/{id,en,ja}/site.php` dan dipanggil dengan `t('kunci')`. Tes gagal bila satu bahasa terlewat.
+- Isi yang diterjemahkan disimpan di satu kolom JSON dengan `App\Support\TranslatedText`.
 - Nama di kode berbahasa Inggris, kecuali istilah di GLOSSARY. Teks layar dan komentar berbahasa Indonesia.
 
 **Pola server yang dipakai ulang dari Sipakainge**
