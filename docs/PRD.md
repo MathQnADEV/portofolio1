@@ -97,7 +97,15 @@ Dunia ada di belakang semua layar dan berputar 72° setiap pindah Bagian.
 | 03 Awards   | Tumpukan kartu | Story           | LKS Nasional, IDSECCONF, Sipakainge, BNSP                       |
 | 04 Projects | Pita poster    | Character       | Jennae River Land, X-Property, EksporIn, Perpustakaan HMS FT-UH |
 
-**Penutup:** logo dengan tulisan melingkar yang berputar, serta tautan email, LinkedIn, dan GitHub. Tidak ada formulir kontak.
+**Penutup:** logo dengan tulisan melingkar yang berputar, serta tautan email, LinkedIn, dan GitHub. Tidak ada formulir kontak. Tautan yang belum diisi di Profil tidak tampil.
+
+**Isi Bagian**
+
+- Semua sumber isi bisa tampil di semua Tata letak.
+- Tautannya menuju situs, repo, bukti, atau Kredensial di luar, sampai halaman lanjutannya ada.
+- Tumpukan kartu digeser dengan tetikus, jari, tombol di bawahnya, atau tombol panah selama Bagiannya dilihat.
+- Kartu dan poster tanpa gambar berisi tulisan besar di atas warna aksen.
+- Teks About boleh memakai tanda `*` untuk stabilo.
 
 Shaquille bisa menambah, mengurutkan, dan menyembunyikan Bagian, jadi angka dan jumlah Bagian dihitung dari data. Bagian Game memakai salah satu dari empat Tata letak itu.
 
@@ -169,6 +177,10 @@ Aturan layar pertama:
 - Prestasi dan Sertifikat bisa disematkan sebagai Kabar. Proyek memakai tanda unggulan, dan yang tampil hanya unggulan teratas.
 - Isi yang masih Draf tidak tampil, walau disematkan atau ditandai unggulan.
 
+Aturan gambar Prestasi:
+
+- Prestasi bisa punya gambar sendiri. Bila kosong, dipakai gambar Sertifikatnya yang sudah Terbit.
+
 Aturan Bagian:
 
 - Empat Bagian bawaan sudah ada sejak situs dipasang. Semuanya bisa diubah dan disembunyikan, tetapi tidak bisa dihapus. Sumber isinya tetap, dan About selalu memakai Cerita.
@@ -202,7 +214,7 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 - Tindakan yang melanggar aturan isi ditolak dengan `App\Exceptions\ActionRefused`, dan pesannya tampil di halaman asal.
 - Isi yang punya status memakai `App\Concerns\Publishable`, dan yang punya urutan memakai `App\Concerns\Sortable`. Halaman publik wajib mengambil isinya lewat `published()`.
 - Isi yang punya satu gambar memakai `App\Concerns\HasImage`. Gambarnya diganti lewat `WebImages::replace()`, dan Bagian dihapus lewat `App\Services\Sections`.
-- Bagian yang muncul di situs harus lolos `published()` dan `App\Services\SectionContent::exists()`.
+- Isi sebuah Bagian disusun `App\Services\SectionContent::entries()`, dan tiap isinya berbentuk `App\Support\Entry`. Bagian yang isinya kosong tidak muncul di situs.
 - Semua data halaman depan disusun `App\Services\HomePage`, dan Kabar disusun `App\Services\News`.
 - Lingkaran warna saat pindah halaman berlaku untuk semua tautan antarhalaman publik, tanpa perlu ditulis di tiap tautan. Lihat `components/site/page-transition.tsx`.
 - Judul, deskripsi, dan gambar pratinjau tautan ditulis dari server.
@@ -267,6 +279,7 @@ Semua tanggal di bawah adalah 25 Desember 2026.
 | 11  | Acuan harus dibaca total, dan hasilnya ditulis di PRD                        | Dokumen ini dan kedua lampirannya                  |
 | 12  | Pustaka `intervention/image` boleh dipasang untuk mengolah foto              | Dipakai semua unggahan gambar                      |
 | 13  | Pustaka `pdfjs-dist` boleh dipasang untuk membuat gambar dari PDF Sertifikat | Cukup memilih PDF, gambarnya jadi sendiri          |
+| 14  | Prestasi yang buktinya hanya tautan memakai gambar yang diunggah sendiri     | Prestasi punya tempat unggah gambar di panel       |
 
 ## 12. Belum diputuskan
 
@@ -274,7 +287,6 @@ Semua tanggal di bawah adalah 25 Desember 2026.
 | ---------------------------------------------------------------------------------------------- | ---------------- |
 | Gambar Dunia untuk versi publik, karena gambar sekarang memuat karakter anime milik pihak lain | Issue 14         |
 | Empat gambar Tokoh versi anime                                                                 | Issue 9          |
-| Gambar kartu untuk Prestasi yang buktinya hanya tautan, seperti Sipakainge                     | Issue 9          |
 | Apakah pengunjung boleh mengunduh PDF asli Sertifikat. Sementara ini tidak                     | Issue 11         |
 | File CV tanpa nomor telepon, untuk bahasa Indonesia dan Inggris                                | Issue 12         |
 | File sertifikat BNSP dan IDSECCONF                                                             | Issue 12         |

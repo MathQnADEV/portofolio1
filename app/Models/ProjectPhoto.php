@@ -35,6 +35,14 @@ class ProjectPhoto extends Model
         return $this->belongsTo(Project::class);
     }
 
+    /**
+     * @return array{url: string, width: int, height: int}
+     */
+    public function details(): array
+    {
+        return ['url' => $this->url(), 'width' => $this->width, 'height' => $this->height];
+    }
+
     public function url(): string
     {
         return Storage::disk(WebImages::Disk)->url($this->path);

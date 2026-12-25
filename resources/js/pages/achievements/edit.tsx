@@ -1,15 +1,28 @@
 import { Form, Head } from '@inertiajs/react';
 import { AchievementForm } from '@/components/achievement-form';
 import { ConfirmDialog } from '@/components/panel/confirm-dialog';
+import { ImageSlot } from '@/components/panel/image-slot';
 import { PageHeader } from '@/components/panel/page-header';
 import { PublicationButton } from '@/components/panel/publication-button';
 import { StatusBadge } from '@/components/panel/status-badge';
 import { destroy, index, publish, unpublish } from '@/routes/achievements';
-import type { AchievementDetails, ProofOption } from '@/types';
+import {
+    destroy as destroyImage,
+    update as updateImage,
+} from '@/routes/achievements/image';
+import type { AchievementDetails, ProofOption, StoredImage } from '@/types';
 
-type Props = { achievement: AchievementDetails; certificates: ProofOption[] };
+type Props = {
+    achievement: AchievementDetails;
+    image: StoredImage | null;
+    certificates: ProofOption[];
+};
 
-export default function AchievementEdit({ achievement, certificates }: Props) {
+export default function AchievementEdit({
+    achievement,
+    image,
+    certificates,
+}: Props) {
     const name = achievement.name.id;
 
     return (
@@ -33,6 +46,21 @@ export default function AchievementEdit({ achievement, certificates }: Props) {
                 />
             </section>
             <section className="panel-section">
+                <h2>Gambar</h2>
+                <p>
+                    Tampil di kartunya. Bila kosong, dipakai gambar Sertifikat
+                    yang menjadi buktinya.
+                </p>
+                <ImageSlot
+                    name="gambar"
+                    hint="JPG, PNG, atau WebP, paling besar 15 MB."
+                    accept="image/jpeg,image/png,image/webp"
+                    image={image}
+                    uploadUrl={updateImage.url(achievement.id)}
+                    remove={destroyImage.form(achievement.id)}
+                />
+            </section>
+            <section className="panel-section is-putih">
                 <h2>Hapus prestasi</h2>
                 <p>Untuk menyembunyikannya sementara, cukup jadikan draf.</p>
                 <ConfirmDialog

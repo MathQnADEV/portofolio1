@@ -20,7 +20,21 @@ return [
     ],
     'news' => [
         'title' => 'News',
+    ],
+    'types' => [
+        'project' => 'Project',
         'achievement' => 'Award',
         'certificate' => 'Certificate',
+    ],
+    'link' => [
+        'new_tab' => 'opens in a new tab',
+    ],
+    'cards' => [
+        'previous' => 'Previous card',
+        'next' => 'Next card',
+        'position' => 'Card :current of :total',
+    ],
+    'closing' => [
+        'title' => 'Contact',
     ],
 ];

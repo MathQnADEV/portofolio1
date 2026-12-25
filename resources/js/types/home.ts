@@ -1,10 +1,18 @@
-import type { StoredImage } from './section';
+import type { Accent, SectionLayout, StoredImage } from './section';
 
-export type NewsEntry = {
+/** Bentuknya sama dari sumber mana pun, lihat App\Support\Entry. */
+export type Entry = {
     key: string;
-    type: 'achievement' | 'certificate';
-    title: string;
-    text: string;
+    type: 'project' | 'achievement' | 'certificate' | 'item' | 'about';
+    /** YYYY-MM-DD, saat isinya Terbit. */
+    date: string | null;
+    title: string | null;
+    text: string | null;
+    detail: string | null;
+    image: StoredImage | null;
+    /** Warna poster. */
+    color: string | null;
+    url: string | null;
 };
 
 export type HomeSection = {
@@ -12,8 +20,11 @@ export type HomeSection = {
     anchor: string;
     title: string;
     subtitle: string;
-    /** Alamat gambar Tokoh. */
-    figure: string | null;
+    layout: SectionLayout;
+    accent: Accent;
+    /** Tokoh. */
+    figure: StoredImage | null;
+    entries: Entry[];
 };
 
 export type HomeProps = {
@@ -21,7 +32,15 @@ export type HomeProps = {
     photo: StoredImage | null;
     world: { large: string; small: string } | null;
     hasCv: boolean;
-    news: { pinned: NewsEntry[]; anchor: string | null };
+    contact: {
+        email: string | null;
+        linkedin: string | null;
+        github: string | null;
+    };
+    news: {
+        pinned: Pick<Entry, 'key' | 'type' | 'title' | 'text'>[];
+        anchor: string | null;
+    };
     featured: {
         name: string;
         role: string;

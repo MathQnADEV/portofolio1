@@ -4,10 +4,11 @@ import { LocaleSwitcher } from '@/components/locale-switcher';
 import { Logo } from '@/components/logo';
 import { Emphasis } from '@/components/site/emphasis';
 import { useTranslations } from '@/hooks/use-translations';
+import { useTypeLabel } from '@/hooks/use-type-label';
 import { cv } from '@/routes/site';
 import type { HomeProps, LocaleCode } from '@/types';
 
-type Props = Omit<HomeProps, 'world'> & { locale: LocaleCode };
+type Props = Omit<HomeProps, 'world' | 'contact'> & { locale: LocaleCode };
 
 /** Layar pertama. Susunannya mengikuti mono, lihat PRD bagian 5.1. */
 export function FirstScreen({
@@ -20,9 +21,10 @@ export function FirstScreen({
     locale,
 }: Props) {
     const t = useTranslations();
+    const labelOf = useTypeLabel();
 
     return (
-        <section id="top" className="first" data-scene>
+        <section id="top" className="first" tabIndex={-1} data-scene>
             {photo && (
                 <img
                     src={photo.url}
@@ -83,11 +85,7 @@ export function FirstScreen({
                             {news.pinned.map(({ key, type, title, text }) => (
                                 <li key={key}>
                                     <Jump anchor={news.anchor}>
-                                        <small>
-                                            {type === 'achievement'
-                                                ? t('news.achievement')
-                                                : t('news.certificate')}
-                                        </small>
+                                        <small>{labelOf(type)}</small>
                                         <b>{title}</b>
                                         <span>{text}</span>
                                     </Jump>

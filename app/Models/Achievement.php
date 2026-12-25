@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\HasImage;
 use App\Concerns\Publishable;
 use App\Concerns\Sortable;
 use App\Exceptions\ActionRefused;
@@ -30,7 +31,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Achievement extends Model
 {
     /** @use HasFactory<AchievementFactory> */
-    use HasFactory, Publishable, Sortable;
+    use HasFactory, HasImage, Publishable, Sortable;
 
     /**
      * @return array<string, string>
@@ -53,6 +54,17 @@ class Achievement extends Model
     public function certificate(): BelongsTo
     {
         return $this->belongsTo(Certificate::class);
+    }
+
+    /**
+     * Gambar untuk pengunjung: miliknya sendiri, atau gambar Sertifikatnya bila sudah Terbit.
+     *
+     * @return array{url: string, width: int|null, height: int|null}|null
+     */
+    public function cardImage(): ?array
+    {
+        return $this->imageDetails()
+            ?? ($this->certificate?->isPublished() === true ? $this->certificate->imageDetails() : null);
     }
 
     /** Sertifikat yang masih Draf bukan bukti, karena pengunjung tidak bisa melihatnya. */

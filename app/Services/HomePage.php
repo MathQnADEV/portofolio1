@@ -7,6 +7,8 @@ use App\Enums\SectionSource;
 use App\Models\Project;
 use App\Models\Section;
 use App\Models\SiteProfile;
+use App\Support\Entry;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -36,16 +38,27 @@ class HomePage
             'photo' => $profile->imageDetails(),
             'world' => $profile->worldUrls(),
             'hasCv' => $profile->cvFor($locale) !== null,
+            'contact' => [
+                'email' => $profile->email,
+                'linkedin' => $profile->linkedin_url,
+                'github' => $profile->github_url,
+            ],
             'news' => [
-                'pinned' => $this->news->pinned(self::PinnedNews),
+                'pinned' => array_map(
+                    fn (Entry $entry): array => Arr::only($entry->toArray(), ['key', 'type', 'title', 'text']),
+                    $this->news->pinned(self::PinnedNews),
+                ),
                 'anchor' => $this->anchorOf(SectionSource::News, $sections),
             ],
             'featured' => $this->featured($this->anchorOf(SectionSource::Projects, $sections)),
-            'sections' => $sections->map(fn (Section $section): array => [
-                'anchor' => $this->anchor($section),
-                'title' => $section->title,
-                'subtitle' => (string) $section->subtitle,
-                'figure' => $section->imageDetails()['url'] ?? null,
+            'sections' => $sections->map(fn (array $shown): array => [
+                'anchor' => $this->anchor($shown['section']),
+                'title' => $shown['section']->title,
+                'subtitle' => (string) $shown['section']->subtitle,
+                'layout' => $shown['section']->layout->value,
+                'accent' => $shown['section']->accent->value,
+                'figure' => $shown['section']->imageDetails(),
+                'entries' => array_map(fn (Entry $entry): array => $entry->toArray(), $shown['entries']),
             ]),
         ];
     }
@@ -68,14 +81,15 @@ class HomePage
     }
 
     /**
-     * Bagian yang mendapat nomor, dari atas ke bawah.
+     * Bagian yang mendapat nomor beserta isinya, dari atas ke bawah.
      *
-     * @return Collection<int, Section>
+     * @return Collection<int, array{section: Section, entries: non-empty-list<Entry>}>
      */
     private function sections(): Collection
     {
         return Section::query()->published()->inOrder()->get()->toBase()
-            ->filter($this->content->exists(...))
+            ->map(fn (Section $section): array => ['section' => $section, 'entries' => $this->content->entries($section)])
+            ->filter(fn (array $shown): bool => $shown['entries'] !== [])
             ->values();
     }
 
@@ -88,12 +102,12 @@ class HomePage
     /**
      * Bagian pertama yang isinya dari sumber ini.
      *
-     * @param  Collection<int, Section>  $sections
+     * @param  Collection<int, array{section: Section, entries: non-empty-list<Entry>}>  $sections
      */
     private function anchorOf(SectionSource $source, Collection $sections): ?string
     {
-        $section = $sections->first(fn (Section $section): bool => $section->source === $source);
+        $shown = $sections->first(fn (array $shown): bool => $shown['section']->source === $source);
 
-        return $section === null ? null : $this->anchor($section);
+        return $shown === null ? null : $this->anchor($shown['section']);
     }
 }

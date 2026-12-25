@@ -6,6 +6,7 @@ use App\Http\Requests\AchievementRequest;
 use App\Http\Requests\OrderRequest;
 use App\Models\Achievement;
 use App\Models\Certificate;
+use App\Services\WebImages;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Collection;
 use Inertia\Inertia;
@@ -64,6 +65,7 @@ class AchievementController extends Controller
                 'isPinned' => $achievement->is_pinned,
                 'isPublished' => $achievement->isPublished(),
             ],
+            'image' => $achievement->imageDetails(),
             'certificates' => $this->certificates(),
         ]);
     }
@@ -77,9 +79,10 @@ class AchievementController extends Controller
         return to_route('achievements.edit', $achievement);
     }
 
-    public function destroy(Achievement $achievement): RedirectResponse
+    public function destroy(Achievement $achievement, WebImages $images): RedirectResponse
     {
         $achievement->delete();
+        $images->delete([$achievement->image_path]);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => 'Prestasi dihapus.']);
 

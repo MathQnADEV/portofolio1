@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Achievement;
 use App\Models\Section;
 use App\Models\SectionItem;
 use App\Models\SiteProfile;
@@ -69,7 +70,7 @@ class WebImages
      *
      * @throws ValidationException
      */
-    public function replace(Section|SectionItem|SiteProfile $owner, UploadedFile $upload, string $folder): void
+    public function replace(Achievement|Section|SectionItem|SiteProfile $owner, UploadedFile $upload, string $folder): void
     {
         $old = $owner->image_path;
         $image = $this->store($upload, $folder, 'image');
@@ -89,7 +90,7 @@ class WebImages
         $this->delete([$old]);
     }
 
-    public function remove(Section|SectionItem|SiteProfile $owner): void
+    public function remove(Achievement|Section|SectionItem|SiteProfile $owner): void
     {
         $old = $owner->image_path;
 

@@ -20,7 +20,21 @@ return [
     ],
     'news' => [
         'title' => 'お知らせ',
+    ],
+    'types' => [
+        'project' => 'プロジェクト',
         'achievement' => '受賞',
         'certificate' => '資格',
+    ],
+    'link' => [
+        'new_tab' => '新しいタブで開きます',
+    ],
+    'cards' => [
+        'previous' => '前のカード',
+        'next' => '次のカード',
+        'position' => ':total枚中:current枚目のカード',
+    ],
+    'closing' => [
+        'title' => '連絡先',
     ],
 ];
