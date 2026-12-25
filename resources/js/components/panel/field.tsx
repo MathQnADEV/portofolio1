@@ -9,12 +9,14 @@ type Control = {
 type Props = {
     label: string;
     error?: string;
+    /** Petunjuk singkat. Diganti pesan galat bila isiannya salah. */
+    hint?: string;
     /** Menerima atribut yang menghubungkan isian dengan label dan galatnya. */
     children: (control: Control) => ReactNode;
 };
 
 /** Label, isian, dan pesan galat. */
-export function Field({ label, error, children }: Props) {
+export function Field({ label, error, hint, children }: Props) {
     const id = useId();
     const messageId = `${id}-message`;
 
@@ -24,12 +26,14 @@ export function Field({ label, error, children }: Props) {
             {children({
                 id,
                 'aria-invalid': error !== undefined,
-                'aria-describedby': error ? messageId : undefined,
+                'aria-describedby': (error ?? hint) ? messageId : undefined,
             })}
-            {error && (
+            {error ? (
                 <p id={messageId} role="alert" className="panel-field__error">
                     {error}
                 </p>
+            ) : (
+                hint && <small id={messageId}>{hint}</small>
             )}
         </div>
     );

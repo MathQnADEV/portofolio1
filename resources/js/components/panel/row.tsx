@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import type { ReactNode } from 'react';
 
 type Props = {
@@ -6,12 +7,14 @@ type Props = {
     value: string;
     title: string;
     text?: string;
+    /** Halaman yang dibuka saat judulnya diklik. */
+    href?: string;
     /** Status atau tombol di sisi kanan. */
     children?: ReactNode;
 };
 
 /** Satu baris daftar. Dipakai di dalam `<ul className="panel-rows">`. */
-export function Row({ label, value, title, text, children }: Props) {
+export function Row({ label, value, title, text, href, children }: Props) {
     return (
         <li className="panel-row">
             <div className="panel-row__lead">
@@ -19,7 +22,7 @@ export function Row({ label, value, title, text, children }: Props) {
                 <b>{value}</b>
             </div>
             <div className="panel-row__body">
-                <h3>{title}</h3>
+                <h3>{href ? <Link href={href}>{title}</Link> : title}</h3>
                 {text && <p>{text}</p>}
             </div>
             {children && <div className="panel-actions">{children}</div>}

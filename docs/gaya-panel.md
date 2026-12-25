@@ -41,6 +41,9 @@ Lampiran [PRD](PRD.md). Polanya diambil dari panel petugas Sipakainge, dengan wa
 | Komponen       | Bentuk                                                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------ |
 | Baris daftar   | Kolom kiri 210 px berisi label kecil dan nilai tebal, tengah berisi judul dan keterangan, kanan berisi status dan tombol |
+| Urutan         | Dua tombol panah 44 px. Layar langsung berubah, fokus tetap di tombolnya, dan posisi barunya dibacakan                   |
+| Terjemahan     | Isian Inggris dan Jepang berdampingan di dalam lipatan, dengan hitungan yang sudah terisi                                |
+| Unggah foto    | Satu kotak putus-putus yang bisa diklik atau dijatuhi file. Pesan salah menyebut nama filenya                            |
 | Status         | Kotak kecil bergaris. Draf putih, Terbit hitam, selalu dengan tulisan                                                    |
 | Daftar kosong  | Kotak putus-putus dengan satu kalimat dan langkah berikutnya                                                             |
 | Catatan        | Garis kiri 6 px                                                                                                          |
@@ -67,5 +70,6 @@ Lampiran [PRD](PRD.md). Polanya diambil dari panel petugas Sipakainge, dengan wa
 - Menghapus selalu meminta konfirmasi dan menyebut nama yang dihapus.
 - Kolom status tidak bisa diselipkan lewat formulir lain.
 - Isian yang rusak menghasilkan pesan, bukan halaman galat.
+- Meninggalkan formulir yang belum disimpan selalu ditanyakan dulu.
 - Alamat yang tidak masuk akal menghasilkan 404.
 - Mengganti kata sandi mengeluarkan perangkat lain.

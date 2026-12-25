@@ -8,6 +8,10 @@ Situs pribadi Shaquille Rashaun Sahl Tamrin. Pengunjung melihat karya dan buktin
 Karya yang pernah dibuat Shaquille, baik pribadi, kuliah, lomba, maupun untuk klien **Kaladipa**.
 _Avoid_: Produk, jasa, portofolio
 
+**Unggulan**:
+Tanda pada **Proyek** yang boleh tampil di layar pertama halaman depan.
+_Avoid_: Favorit, sematan, terbaik
+
 **Prestasi**:
 Hasil lomba atau pengakuan yang diraih Shaquille, sendiri atau bersama tim. Buktinya bisa berupa **Sertifikat** atau tautan pengumuman.
 _Avoid_: Penghargaan, juara, sertifikat
