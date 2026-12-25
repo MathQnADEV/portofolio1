@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AchievementController;
+use App\Http\Controllers\AchievementImageController;
 use App\Http\Controllers\AchievementPublicationController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CertificatePdfController;
@@ -50,6 +51,11 @@ Route::put('achievements/{achievement}/publication', [AchievementPublicationCont
     ->whereNumber('achievement')->name('achievements.publish');
 Route::delete('achievements/{achievement}/publication', [AchievementPublicationController::class, 'destroy'])
     ->whereNumber('achievement')->name('achievements.unpublish');
+
+Route::post('achievements/{achievement}/image', [AchievementImageController::class, 'update'])
+    ->whereNumber('achievement')->name('achievements.image.update');
+Route::delete('achievements/{achievement}/image', [AchievementImageController::class, 'destroy'])
+    ->whereNumber('achievement')->name('achievements.image.destroy');
 
 Route::resource('certificates', CertificateController::class)->except('show')->whereNumber('certificate');
 Route::get('certificates/{certificate}/pdf', CertificatePdfController::class)

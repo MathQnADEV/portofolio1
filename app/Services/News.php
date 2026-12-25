@@ -4,36 +4,56 @@ namespace App\Services;
 
 use App\Models\Achievement;
 use App\Models\Certificate;
+use App\Models\Project;
+use App\Support\Entry;
 
 /**
- * Menyusun Kabar dari isi yang sudah Terbit.
- *
- * @phpstan-type Entry array{key: string, type: string, title: string, text: string}
+ * Menyusun Kabar dari isi yang sudah Terbit, dari yang paling baru.
  */
 class News
 {
     /**
-     * Kabar yang disematkan, dari yang paling baru Terbit.
+     * @return list<Entry>
+     */
+    public function latest(int $limit): array
+    {
+        $projects = Project::query()->published()->latest('published_at')->with('photos')->limit($limit)->get();
+        $achievements = Achievement::query()->published()->latest('published_at')->with('certificate')->limit($limit)->get();
+        $certificates = Certificate::query()->published()->latest('published_at')->limit($limit)->get();
+
+        return $this->newest($limit, [
+            ...$projects->map(Entry::project(...)),
+            ...$achievements->map(Entry::achievement(...)),
+            ...$certificates->map(Entry::certificate(...)),
+        ]);
+    }
+
+    /**
+     * Hanya yang disematkan. Proyek punya tanda unggulannya sendiri.
      *
      * @return list<Entry>
      */
     public function pinned(int $limit): array
     {
-        $achievements = Achievement::query()->published()->where('is_pinned', true)->latest('published_at')->limit($limit)->get();
-        $certificates = Certificate::query()->published()->where('is_pinned', true)->latest('published_at')->limit($limit)->get();
+        $achievements = Achievement::query()->published()->where('is_pinned', true)
+            ->latest('published_at')->with('certificate')->limit($limit)->get();
+        $certificates = Certificate::query()->published()->where('is_pinned', true)
+            ->latest('published_at')->limit($limit)->get();
 
-        $newest = $achievements->toBase()->concat($certificates)->sortByDesc('published_at')->take($limit)->all();
-
-        return array_map($this->entry(...), array_values($newest));
+        return $this->newest($limit, [
+            ...$achievements->map(Entry::achievement(...)),
+            ...$certificates->map(Entry::certificate(...)),
+        ]);
     }
 
     /**
-     * @return Entry
+     * @param  array<int, Entry>  $entries
+     * @return list<Entry>
      */
-    private function entry(Achievement|Certificate $item): array
+    private function newest(int $limit, array $entries): array
     {
-        return $item instanceof Achievement
-            ? ['key' => "achievement-{$item->id}", 'type' => 'achievement', 'title' => (string) $item->name, 'text' => (string) $item->result]
-            : ['key' => "certificate-{$item->id}", 'type' => 'certificate', 'title' => (string) $item->name, 'text' => $item->issuer];
+        usort($entries, fn (Entry $a, Entry $b): int => $b->publishedAt <=> $a->publishedAt);
+
+        return array_slice($entries, 0, $limit);
     }
 }

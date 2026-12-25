@@ -346,12 +346,6 @@ html:has(.menu[open]) {
     letter-spacing: -0.03em;
 }
 
-/* ---------- Bagian ---------- */
-.part {
-    position: relative;
-    min-height: 100vh;
-}
-
 /* ---------- Nomor dan judul Bagian ---------- */
 .marker {
     position: fixed;
@@ -359,7 +353,9 @@ html:has(.menu[open]) {
     bottom: var(--edge);
     left: var(--edge);
     font-weight: 800;
-    text-shadow: 0 2px 14px rgb(var(--night) / 0.7);
+    /* Garis tepi gelap, karena isi Bagian yang putih lewat di belakangnya. */
+    paint-order: stroke fill;
+    -webkit-text-stroke: 6px var(--color-tinta);
     pointer-events: none;
     animation: appear 0.3s;
 }
@@ -371,6 +367,10 @@ html:has(.menu[open]) {
 .marker b {
     display: flex;
     overflow: hidden;
+    /* Ruang untuk garis tepi hurufnya. */
+    margin: -4px;
+    padding: 4px;
+    color: var(--aksen-muda);
     font-size: max(30px, 44 * var(--u));
     font-weight: 400;
     line-height: 1;
@@ -378,9 +378,10 @@ html:has(.menu[open]) {
 .marker p > span {
     position: relative;
     padding-left: 14px;
-    border-left: 1.5px solid rgb(255 255 255 / 0.6);
+    border-left: 1.5px solid var(--aksen-muda);
     font-size: 20px;
     line-height: 1;
+    transition: border-color 0.6s;
 }
 .marker small {
     position: absolute;
@@ -397,6 +398,8 @@ html:has(.menu[open]) {
 .marker strong {
     display: flex;
     overflow: hidden;
+    margin: -4px;
+    padding: 4px;
     font-size: max(35px, 58 * var(--u));
     line-height: 1.2;
     letter-spacing: -0.04em;
@@ -425,8 +428,9 @@ html:has(.menu[open]) {
     font-weight: 800;
     line-height: 1.1;
     text-align: center;
+    cursor: pointer;
     text-transform: uppercase;
-    background: rgb(var(--night) / 0.5);
+    background: rgb(var(--night) / 0.72);
     box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45);
 }
 .scroll-button svg {
@@ -452,16 +456,16 @@ html:has(.menu[open]) {
     content: '';
     position: absolute;
     inset: 0 0 0 -100%;
-    border: 2px solid var(--color-bara-muda);
+    border: 2px solid var(--aksen-muda);
     border-right-color: transparent;
     border-bottom-color: transparent;
     border-radius: 50%;
+    transition: border-color 0.6s;
     animation: ring-right 4s linear infinite;
 }
 .scroll-ring i + i::before {
     inset: 0 -100% 0 0;
-    border-color: transparent var(--color-bara-muda) var(--color-bara-muda)
-        transparent;
+    border-color: transparent var(--aksen-muda) var(--aksen-muda) transparent;
     animation-name: ring-left;
 }
 /* -45 derajat membuat garisnya tersembunyi di separuh yang lain, 135 derajat memperlihatkan semuanya. */

@@ -20,7 +20,21 @@ return [
     ],
     'news' => [
         'title' => 'Kabar',
+    ],
+    'types' => [
+        'project' => 'Proyek',
         'achievement' => 'Prestasi',
         'certificate' => 'Sertifikat',
+    ],
+    'link' => [
+        'new_tab' => 'terbuka di tab baru',
+    ],
+    'cards' => [
+        'previous' => 'Kartu sebelumnya',
+        'next' => 'Kartu berikutnya',
+        'position' => 'Kartu :current dari :total',
+    ],
+    'closing' => [
+        'title' => 'Kontak',
     ],
 ];

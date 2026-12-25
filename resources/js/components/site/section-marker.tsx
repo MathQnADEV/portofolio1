@@ -16,7 +16,7 @@ export function SectionMarker({ sections, active }: Props) {
     }
 
     return (
-        <div className="marker" aria-hidden="true">
+        <div className="marker" data-aksen={section.accent} aria-hidden="true">
             <p>
                 <b key={active}>
                     <Letters text={twoDigits(active)} />

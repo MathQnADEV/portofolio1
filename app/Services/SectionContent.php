@@ -8,30 +8,48 @@ use App\Models\Certificate;
 use App\Models\Project;
 use App\Models\Section;
 use App\Models\SiteProfile;
+use App\Support\Entry;
 
 /**
  * Isi sebuah Bagian yang boleh dilihat pengunjung.
  */
 class SectionContent
 {
-    /** Bagian tanpa isi dilewati di situs dan tidak ikut dinomori, walau ditampilkan. */
-    public function exists(Section $section): bool
+    public function __construct(private readonly News $news) {}
+
+    /**
+     * @return list<Entry>
+     */
+    public function entries(Section $section): array
     {
+        $limit = $section->item_limit;
+
         return match ($section->source) {
-            SectionSource::News => $this->hasNews(),
-            SectionSource::Projects => Project::query()->published()->exists(),
-            SectionSource::Achievements => Achievement::query()->published()->exists(),
-            SectionSource::Certificates => Certificate::query()->published()->exists(),
-            SectionSource::About => SiteProfile::current()->about !== null,
-            SectionSource::Custom => $section->items()->exists(),
+            SectionSource::News => $this->news->latest($limit),
+            SectionSource::Projects => array_values(Project::query()->published()->inOrder()->with('photos')->limit($limit)->get()
+                ->map(Entry::project(...))->all()),
+            SectionSource::Achievements => array_values(Achievement::query()->published()->inOrder()->with('certificate')->limit($limit)->get()
+                ->map(Entry::achievement(...))->all()),
+            SectionSource::Certificates => array_values(Certificate::query()->published()->newestFirst()->limit($limit)->get()
+                ->map(Entry::certificate(...))->all()),
+            SectionSource::About => $this->about(),
+            SectionSource::Custom => array_values($section->items()->get()->map(Entry::item(...))->all()),
         };
     }
 
-    /** Kabar tersusun dari ketiga isi ini. */
-    private function hasNews(): bool
+    /** Bagian tanpa isi dilewati di situs dan tidak ikut dinomori, walau ditampilkan. */
+    public function exists(Section $section): bool
     {
-        return Project::query()->published()->exists()
-            || Achievement::query()->published()->exists()
-            || Certificate::query()->published()->exists();
+        return $this->entries($section) !== [];
+    }
+
+    /**
+     * @return list<Entry>
+     */
+    private function about(): array
+    {
+        $about = SiteProfile::current()->about;
+
+        return $about === null ? [] : [Entry::about($about)];
     }
 }

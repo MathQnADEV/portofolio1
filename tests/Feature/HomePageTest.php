@@ -38,6 +38,7 @@ test('an empty site still opens', function () {
         ->where('photo', null)
         ->where('world', null)
         ->where('hasCv', false)
+        ->where('contact', ['email' => null, 'linkedin' => null, 'github' => null])
         ->where('news', ['pinned' => [], 'anchor' => null])
         ->where('featured', null)
         ->where('sections', []));
@@ -61,13 +62,9 @@ test('nothing a visitor may not see is sent to the browser', function () {
     Achievement::factory()->create(['name' => ['id' => 'RAHASIA-PRESTASI'], 'is_pinned' => true]);
     Certificate::factory()->create(['name' => ['id' => 'RAHASIA-SERTIFIKAT'], 'is_pinned' => true]);
     SectionItem::factory()->for(Section::factory()->create(['title' => 'RAHASIA-BAGIAN']))->create();
-    SiteProfile::current()->forceFill(['email' => 'rahasia@example.com', 'world_original' => 'world/RAHASIA.png'])->save();
+    SiteProfile::current()->forceFill(['world_original' => 'world/RAHASIA.png'])->save();
 
-    // Published but not chosen for the first screen, so there is no reason to send them either.
-    Project::factory()->published()->create(['name' => 'BIASA-PROYEK', 'is_featured' => false]);
-    Achievement::factory()->published()->create(['name' => ['id' => 'BIASA-PRESTASI']]);
-
-    $this->get('/id')->assertOk()->assertDontSee('RAHASIA')->assertDontSee('rahasia@')->assertDontSee('BIASA');
+    $this->get('/id')->assertOk()->assertDontSee('RAHASIA');
 });
 
 test('the two news published last are pinned, whatever their kind', function () {
@@ -142,4 +139,22 @@ test('the photo on the first screen is managed from the panel', function () {
 
     expect(SiteProfile::current()->image_path)->toBeNull()
         ->and(Storage::disk('public')->allFiles())->toBe([]);
+});
+
+test('the first screen only shows what was chosen for it', function () {
+    Project::factory()->published()->create(['is_featured' => false]);
+    Achievement::factory()->published()->create();
+    Certificate::factory()->published()->create();
+
+    $this->get('/id')->assertInertia(fn (Assert $page) => $page->where('featured', null)->where('news.pinned', []));
+});
+
+test('the closing links to the ways to reach Shaquille', function () {
+    SiteProfile::current()->fill(['email' => 'halo@example.com', 'linkedin_url' => 'https://www.linkedin.com/in/x', 'github_url' => 'https://github.com/x'])->save();
+
+    $this->get('/id')->assertInertia(fn (Assert $page) => $page->where('contact', [
+        'email' => 'halo@example.com',
+        'linkedin' => 'https://www.linkedin.com/in/x',
+        'github' => 'https://github.com/x',
+    ]));
 });

@@ -1,23 +1,28 @@
 import '../../../css/home.css';
+import '../../../css/home-parts.css';
 import { Head, usePage } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 import { Logo } from '@/components/logo';
+import { Closing } from '@/components/site/closing';
 import { FirstScreen } from '@/components/site/first-screen';
+import { HomePart } from '@/components/site/home-part';
 import { Opening } from '@/components/site/opening';
 import { ScrollButton } from '@/components/site/scroll-button';
 import { SectionMarker } from '@/components/site/section-marker';
 import { SiteMenu } from '@/components/site/site-menu';
-import { WorldStage } from '@/components/site/world-stage';
+import { WorldCurtain, WorldStage } from '@/components/site/world-stage';
 import { useActiveScene } from '@/hooks/use-active-scene';
 import { useReducedMotion } from '@/hooks/use-reduced-motion';
 import { useTranslations } from '@/hooks/use-translations';
+import { goToTop } from '@/lib/go-to-top';
 import type { HomeProps, LocaleProps } from '@/types';
 
-export default function Home({ world, ...content }: HomeProps) {
+export default function Home({ world, contact, ...content }: HomeProps) {
     const t = useTranslations();
     const { locale } = usePage<{ locale: LocaleProps }>().props;
     const { sections } = content;
     const root = useRef<HTMLDivElement>(null);
+    const curtain = useRef<HTMLDivElement>(null);
     const active = useActiveScene(root);
     const isStill = useReducedMotion();
 
@@ -57,22 +62,22 @@ export default function Home({ world, ...content }: HomeProps) {
             </header>
             <main>
                 <FirstScreen {...content} locale={locale.current} />
-                {sections.map(({ anchor, title, subtitle }) => (
-                    <section
-                        key={anchor}
-                        id={anchor}
-                        className="part"
-                        aria-labelledby={`${anchor}-title`}
-                        data-scene
-                    >
-                        <h2 id={`${anchor}-title`} className="sr-only">
-                            {title}: {subtitle}
-                        </h2>
-                    </section>
+                {sections.map((section, index) => (
+                    <HomePart
+                        key={section.anchor}
+                        section={section}
+                        isActive={active === index + 1}
+                    />
                 ))}
             </main>
+            <Closing contact={contact} />
             <SectionMarker sections={sections} active={active} />
-            <ScrollButton sections={sections} active={active} />
+            <ScrollButton
+                sections={sections}
+                active={active}
+                onTop={() => void goToTop(isStill ? null : curtain.current)}
+            />
+            <WorldCurtain ref={curtain} world={world} />
             <Opening />
         </div>
     );

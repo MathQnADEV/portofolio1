@@ -1,33 +1,65 @@
 import { ArrowDown, ArrowUp } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { CLOSING } from '@/components/site/closing';
 import { useTranslations } from '@/hooks/use-translations';
 import type { HomeSection } from '@/types';
 
-type Props = { sections: HomeSection[]; active: number };
+type Props = {
+    sections: HomeSection[];
+    active: number;
+    onTop: () => void;
+};
 
 /** Tombol bulat di kanan bawah: ke layar berikutnya, lalu kembali ke atas. */
-export function ScrollButton({ sections, active }: Props) {
+export function ScrollButton({ sections, active, onTop }: Props) {
     const t = useTranslations();
-    const next = sections[active];
+    const anchors = [...sections.map(({ anchor }) => anchor), CLOSING];
+    const next = anchors[active];
+    // Warnanya mengikuti Bagian yang sedang dilihat.
+    const accent = sections[active - 1]?.accent ?? 'bara';
 
-    if (sections.length === 0) {
-        return null;
+    if (next) {
+        return (
+            <a href={`#${next}`} className="scroll-button" data-aksen={accent}>
+                <Face text="Scroll Down" label={t('home.next')}>
+                    <ArrowDown aria-hidden="true" />
+                </Face>
+            </a>
+        );
     }
 
     return (
-        <a href={next ? `#${next.anchor}` : '#top'} className="scroll-button">
+        <button
+            type="button"
+            className="scroll-button"
+            data-aksen={accent}
+            onClick={onTop}
+        >
+            <Face text="To Top" label={t('home.top')}>
+                <ArrowUp aria-hidden="true" />
+            </Face>
+        </button>
+    );
+}
+
+function Face({
+    text,
+    label,
+    children,
+}: {
+    text: string;
+    label: string;
+    children: ReactNode;
+}) {
+    return (
+        <>
             <span className="scroll-ring">
                 <i />
                 <i />
             </span>
-            <span aria-hidden="true">{next ? 'Scroll Down' : 'To Top'}</span>
-            <span className="sr-only">
-                {next ? t('home.next') : t('home.top')}
-            </span>
-            {next ? (
-                <ArrowDown aria-hidden="true" />
-            ) : (
-                <ArrowUp aria-hidden="true" />
-            )}
-        </a>
+            <span aria-hidden="true">{text}</span>
+            <span className="sr-only">{label}</span>
+            {children}
+        </>
     );
 }

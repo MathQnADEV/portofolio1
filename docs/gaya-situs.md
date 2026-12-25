@@ -76,6 +76,8 @@ Setiap Bagian setinggi minimal satu layar, berjarak 160 px di atas dan bawah (21
 | Tumpukan kartu | Kartu 480 px putih bersudut 24 px di tengah. Isinya gambar 16:9, nomor 44 px, garis tegak, dan judul 20 px. Kartu lain mengintip miring 2° di belakang, digeser dengan jari atau tetikus | Seluruh tumpukan membesar dari 60%                 |
 | Pita poster    | Kolom 400 px berwarna poster, setinggi 320 px, bergeser mendatar selama digulir. Nomor dan nama ditulis tegak di kiri, poster 240 px miring ke belakang. Saat disorot, poster naik 80 px | Kolom naik 25% bergiliran tiap 0,1 dtk             |
 
+Yang dipakai di sini: Tokoh berdiri di sisi yang tidak dipakai isinya, yaitu kiri untuk daftar dan kartu, kanan untuk cerita dan poster. Nomor dan judul Bagian diberi garis tepi gelap, karena isi yang putih lewat di belakangnya. Warna aksen dipasang di unsur yang memakainya, bukan di seluruh halaman, supaya gulirnya tetap lancar.
+
 Di HP, pita poster menjadi tangga: tiap poster selebar 614 u dan bergantian rata kiri dan kanan, masuk dari sisinya masing-masing. Daftar menempel ke tepi kanan layar.
 
 ## 8. Penutup

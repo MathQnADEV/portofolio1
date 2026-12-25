@@ -26,7 +26,7 @@ export function SiteMenu({
     const latest = news.pinned[0];
 
     const open = () => {
-        const figures = sections.flatMap(({ figure }) => figure ?? []);
+        const figures = sections.flatMap(({ figure }) => figure?.url ?? []);
 
         setFigure(
             figures[Math.floor(Math.random() * figures.length)] ??
