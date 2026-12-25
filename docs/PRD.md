@@ -133,6 +133,13 @@ Satu akun di `/admin`, tanpa pendaftaran, dengan verifikasi dua langkah. Akun di
 | Bagian        | Judul, Tata letak, isi, urutan, tampil atau tersembunyi, gambar Tokoh                |
 | Umum          | Kalimat pembuka, teks About, kontak, file CV, gambar Dunia, anime favorit            |
 
+Aturan yang berlaku untuk semua isi:
+
+- Isi baru selalu Draf. Status diubah dengan tombol sendiri, tidak lewat formulir isi, dan waktu terbitnya disimpan untuk Kabar.
+- Isi baru tampil paling atas sampai urutannya diubah. Urutan diubah dengan tombol yang bisa dipakai dari keyboard.
+- Foto diunggah sesudah isinya tersimpan. Foto pertama menjadi sampul.
+- Foto disimpan sebagai WebP dengan sisi terpanjang 1920 piksel. File aslinya, termasuk data lokasi pemotretan, tidak disimpan.
+
 Semua isi berstatus Draf atau Terbit, dengan kolom terpisah untuk ID, EN, dan JP. Hanya ID yang wajib. Tombol Terjemahkan ditunda (issue 15).
 
 ## 7. Peran di proyek awal
@@ -151,7 +158,8 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 - Laravel 13, Fortify, Inertia 3, React 19, TypeScript, Tailwind 4. SQLite di laptop, MySQL di Hostinger.
 - GSAP dan Lenis dipakai untuk gerak halaman depan. Pustaka baru selalu ditanyakan dulu ke Shaquille.
 - Font diunduh saat build dan disajikan dari server sendiri.
-- Gambar unggahan diperkecil dan diubah ke WebP. File yang bukan gambar ditolak.
+- Foto diolah dengan `Image` bawaan Laravel dan pustaka `intervention/image`. Yang diterima JPG, PNG, dan WebP, paling besar 15 MB dan 6000 piksel per sisi.
+- Isi yang punya status memakai `App\Concerns\Publishable`, dan yang punya urutan memakai `App\Concerns\Sortable`. Halaman publik wajib mengambil isinya lewat `published()`.
 - Judul, deskripsi, dan gambar pratinjau tautan ditulis dari server.
 - Halaman publik didaftarkan di grup `{locale}` di `routes/web.php`, dan komponennya di `pages/site`.
 - Teks tetap ditulis di `lang/{id,en,ja}/site.php` dan dipanggil dengan `t('kunci')`. Tes gagal bila satu bahasa terlewat.
@@ -212,6 +220,7 @@ Semua tanggal di bawah adalah 25 Desember 2026.
 | 9   | Ada tempat untuk game, dari Enka.Network atau diisi sendiri                | Issue 17 dan 18                                    |
 | 10  | Panel admin bawaan starter kit ditolak, harus seperti Sipakainge           | Issue 20 dan [gaya-panel.md](gaya-panel.md)        |
 | 11  | Acuan harus dibaca total, dan hasilnya ditulis di PRD                      | Dokumen ini dan kedua lampirannya                  |
+| 12  | Pustaka `intervention/image` boleh dipasang untuk mengolah foto            | Dipakai semua unggahan gambar                      |
 
 ## 12. Belum diputuskan
 

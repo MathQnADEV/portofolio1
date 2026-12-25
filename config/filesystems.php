@@ -41,7 +41,8 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => rtrim((string) env('APP_URL', 'http://localhost'), '/').'/storage',
+            // Tanpa nama domain, supaya gambar tetap tampil di alamat mana pun situs ini dibuka.
+            'url' => '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,

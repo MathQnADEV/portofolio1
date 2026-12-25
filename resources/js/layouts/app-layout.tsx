@@ -4,8 +4,19 @@ import type { MouseEvent, ReactNode } from 'react';
 import { Logo } from '@/components/logo';
 import { dashboard, home, logout } from '@/routes';
 import { edit as editProfile } from '@/routes/profile';
+import { index as projects } from '@/routes/projects';
 
-const MENU = [{ text: 'Ringkasan', href: dashboard.url() }];
+const HOME = dashboard.url();
+
+const MENU = [
+    { text: 'Ringkasan', href: HOME },
+    { text: 'Proyek', href: projects.url() },
+];
+
+/** Halaman di dalam sebuah menu ikut menandai menunya. */
+function isCurrent(path: string, href: string): boolean {
+    return path === href || (href !== HOME && path.startsWith(`${href}/`));
+}
 
 function closePopover(event: MouseEvent): void {
     event.currentTarget.closest<HTMLElement>('[popover]')?.hidePopover();
@@ -33,7 +44,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                             <Link
                                 href={href}
                                 aria-current={
-                                    path === href ? 'page' : undefined
+                                    isCurrent(path, href) ? 'page' : undefined
                                 }
                             >
                                 {text}

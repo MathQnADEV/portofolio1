@@ -3,6 +3,8 @@ import { useId, useRef, type ReactNode } from 'react';
 type Props = {
     /** Tulisan tombol yang membuka dialog. */
     action: string;
+    /** Nama lengkap tombol itu, bila tulisannya sama dengan tombol lain di layar. */
+    label?: string;
     /** Pertanyaan yang menyebut apa yang akan terjadi. */
     title: string;
     text: string;
@@ -11,7 +13,7 @@ type Props = {
 };
 
 /** Meminta kepastian sebelum tindakan yang sulit dibatalkan. */
-export function ConfirmDialog({ action, title, text, children }: Props) {
+export function ConfirmDialog({ action, label, title, text, children }: Props) {
     const dialog = useRef<HTMLDialogElement>(null);
     const cancel = useRef<HTMLButtonElement>(null);
     const titleId = useId();
@@ -27,6 +29,7 @@ export function ConfirmDialog({ action, title, text, children }: Props) {
             <button
                 type="button"
                 className="panel-button is-bahaya"
+                aria-label={label}
                 onClick={open}
             >
                 {action}
