@@ -28,13 +28,13 @@ Lampiran [PRD](PRD.md). Polanya diambil dari panel petugas Sipakainge, dengan wa
 
 ## 3. Kerangka halaman
 
-| Urutan | Bagian     | Isi                                                                                                     |
-| ------ | ---------- | ------------------------------------------------------------------------------------------------------- |
-| 1      | Menu       | Menempel di atas, 88 px, putih. Logo, tautan 18 px dengan stabilo di halaman aktif, kotak akun di kanan |
-| 2      | Kepala     | Satu angka penting atau tautan kembali, judul besar, lalu tombol utama di kanan                         |
-| 3      | Saringan   | Pita putih 56 px: tab, pilihan, dan pencarian. Hanya di daftar yang bisa panjang, seperti Sertifikat    |
-| 4      | Bagian isi | Berselang-seling krem dan putih, dipisah garis                                                          |
-| 5      | Kaki       | Satu baris kecil                                                                                        |
+| Urutan | Bagian     | Isi                                                                                                               |
+| ------ | ---------- | ----------------------------------------------------------------------------------------------------------------- |
+| 1      | Menu       | Menempel di atas, 88 px, putih. Logo, tautan 18 px dengan stabilo di halaman aktif, kotak akun di kanan           |
+| 2      | Kepala     | Satu angka penting atau tautan kembali, judul besar, lalu tombol utama di kanan                                   |
+| 3      | Saringan   | Pita putih 56 px: tab, pilihan, dan pencarian. Hanya di daftar yang bisa panjang, seperti Sertifikat, dan di Umum |
+| 4      | Bagian isi | Berselang-seling krem dan putih, dipisah garis                                                                    |
+| 5      | Kaki       | Satu baris kecil                                                                                                  |
 
 ## 4. Komponen
 
@@ -44,6 +44,8 @@ Lampiran [PRD](PRD.md). Polanya diambil dari panel petugas Sipakainge, dengan wa
 | Urutan         | Dua tombol panah 44 px. Layar langsung berubah, fokus tetap di tombolnya, dan posisi barunya dibacakan                     |
 | Terjemahan     | Isian Inggris dan Jepang berdampingan di dalam lipatan, dengan hitungan yang sudah terisi                                  |
 | Unggah foto    | Satu kotak putus-putus yang bisa diklik atau dijatuhi file. Pesan salah menyebut nama filenya                              |
+| Kolom sejajar  | Satu kolom untuk tiap bahasa, bergaris di atasnya, misalnya di CV. Di HP bertumpuk                                         |
+| Ukuran daratan | Lingkaran merah di atas gambar asli Dunia, diatur dengan penggeser                                                         |
 | Status         | Kotak kecil bergaris. Draf putih, Terbit hitam, selalu dengan tulisan                                                      |
 | Daftar kosong  | Kotak putus-putus dengan satu kalimat dan langkah berikutnya                                                               |
 | Catatan        | Garis kiri 6 px                                                                                                            |

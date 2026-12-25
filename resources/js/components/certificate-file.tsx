@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { UploadBox } from '@/components/panel/upload-box';
-import { renderPdfPreview } from '@/lib/pdf-preview';
+import { renderPdfPreview } from '@/lib/pdf';
 import { pdf } from '@/routes/certificates';
 import type { CertificateDetails } from '@/types';
 

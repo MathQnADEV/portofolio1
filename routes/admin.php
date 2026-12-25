@@ -6,6 +6,13 @@ use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\CertificatePdfController;
 use App\Http\Controllers\CertificatePublicationController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExperienceController;
+use App\Http\Controllers\ExperiencePublicationController;
+use App\Http\Controllers\General\CvController;
+use App\Http\Controllers\General\FavoriteAnimeController;
+use App\Http\Controllers\General\FavoriteAnimePublicationController;
+use App\Http\Controllers\General\ProfileController as SiteProfileController;
+use App\Http\Controllers\General\WorldController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectPhotoController;
 use App\Http\Controllers\ProjectPublicationController;
@@ -45,6 +52,34 @@ Route::put('certificates/{certificate}/publication', [CertificatePublicationCont
     ->whereNumber('certificate')->name('certificates.publish');
 Route::delete('certificates/{certificate}/publication', [CertificatePublicationController::class, 'destroy'])
     ->whereNumber('certificate')->name('certificates.unpublish');
+
+Route::resource('experiences', ExperienceController::class)->except('show')->whereNumber('experience');
+Route::put('experiences/{experience}/publication', [ExperiencePublicationController::class, 'store'])
+    ->whereNumber('experience')->name('experiences.publish');
+Route::delete('experiences/{experience}/publication', [ExperiencePublicationController::class, 'destroy'])
+    ->whereNumber('experience')->name('experiences.unpublish');
+
+Route::redirect('general', '/admin/general/profile');
+Route::prefix('general')->name('general.')->group(function () {
+    Route::get('profile', [SiteProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('profile', [SiteProfileController::class, 'update'])->name('profile.update');
+
+    // Bukan `{locale}`, supaya tidak tercampur dengan bahasa halaman publik.
+    Route::get('cv', [CvController::class, 'edit'])->name('cv.edit');
+    Route::post('cv/{cvLocale}', [CvController::class, 'update'])->name('cv.update');
+    Route::delete('cv/{cvLocale}', [CvController::class, 'destroy'])->name('cv.destroy');
+
+    Route::get('world', [WorldController::class, 'edit'])->name('world.edit');
+    Route::post('world', [WorldController::class, 'update'])->name('world.update');
+    Route::get('world/original', [WorldController::class, 'original'])->name('world.original');
+
+    Route::put('animes/order', [FavoriteAnimeController::class, 'reorder'])->name('animes.reorder');
+    Route::resource('animes', FavoriteAnimeController::class)->except('show')->whereNumber('anime');
+    Route::put('animes/{anime}/publication', [FavoriteAnimePublicationController::class, 'store'])
+        ->whereNumber('anime')->name('animes.publish');
+    Route::delete('animes/{anime}/publication', [FavoriteAnimePublicationController::class, 'destroy'])
+        ->whereNumber('anime')->name('animes.unpublish');
+});
 
 Route::redirect('settings', '/admin/settings/profile');
 

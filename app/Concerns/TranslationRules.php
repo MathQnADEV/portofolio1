@@ -3,13 +3,16 @@
 namespace App\Concerns;
 
 use App\Enums\Locale;
+use App\Rules\WithoutPhoneNumber;
 
 trait TranslationRules
 {
     /**
      * Aturan untuk satu isian tiga bahasa. Hanya versi Indonesia yang wajib.
      *
-     * @return array<string, list<string>>
+     * Semua isian ini tampil ke umum, jadi tidak boleh memuat nomor telepon.
+     *
+     * @return array<string, list<string|WithoutPhoneNumber>>
      */
     protected function translationRules(string $field, int $max): array
     {
@@ -20,6 +23,7 @@ trait TranslationRules
                 $locale === Locale::Source ? 'required' : 'nullable',
                 'string',
                 "max:{$max}",
+                new WithoutPhoneNumber,
             ];
         }
 

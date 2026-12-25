@@ -148,7 +148,17 @@ Aturan Sertifikat dan Prestasi:
 - Sertifikat yang menjadi satu-satunya bukti Prestasi yang Terbit tidak bisa dihapus atau dijadikan Draf.
 - Sertifikat ditandai Kedaluwarsa sesudah hari terakhirnya lewat, menurut waktu Makassar.
 
-Semua isi berstatus Draf atau Terbit, dengan kolom terpisah untuk ID, EN, dan JP. Hanya ID yang wajib. Tombol Terjemahkan ditunda (issue 15).
+Aturan Pengalaman dan menu Umum:
+
+- Pengalaman selalu urut sendiri: yang masih berjalan paling atas, lalu yang paling baru selesai. Masa kerjanya dicatat per bulan.
+- CV berupa PDF, satu untuk tiap bahasa, dengan alamat tetap `/{bahasa}/cv`. Bahasa yang belum punya CV memakai versi Inggris, lalu versi lain yang ada.
+- CV yang memuat nomor telepon ditolak di browser admin sebelum diunggah. Bila PDF-nya hanya berisi gambar, Shaquille diminta memastikannya sendiri.
+- Teks yang memuat nomor ponsel Indonesia ditolak di semua isi yang diterjemahkan.
+- Gambar Dunia minimal 1200 piksel. Shaquille menandai ukuran daratannya dengan lingkaran, lalu sistem membuat versi 2800 piksel (paling besar 600 KB) dan 1400 piksel (paling besar 250 KB) dengan tepi yang diperluas.
+- Gambar asli Dunia disimpan tertutup, supaya ukuran daratannya bisa diubah tanpa mengunggah ulang.
+- Anime favorit tidak memakai gambar.
+
+Profil, CV, dan Dunia langsung berlaku begitu disimpan. Isi lainnya berstatus Draf atau Terbit. Semua teks punya kolom terpisah untuk ID, EN, dan JP, dan hanya ID yang wajib. Tombol Terjemahkan ditunda (issue 15).
 
 ## 7. Peran di proyek awal
 
@@ -167,6 +177,7 @@ Sipakainge ditampilkan sebagai Prestasi: Peringkat 9, Top 10 finalis Makassar Ha
 - GSAP dan Lenis dipakai untuk gerak halaman depan. Pustaka baru selalu ditanyakan dulu ke Shaquille.
 - Font diunduh saat build dan disajikan dari server sendiri.
 - Semua gambar disimpan lewat `App\Services\WebImages`, memakai `Image` bawaan Laravel dan pustaka `intervention/image`. Yang diterima JPG, PNG, dan WebP, paling besar 15 MB dan 6000 piksel per sisi.
+- Gambar Dunia diolah `App\Services\WorldImage`, dan CV disimpan `App\Services\CvFiles`. Keduanya, beserta Profil, ada di satu baris yang diambil lewat `SiteProfile::current()`.
 - `pdfjs-dist` hanya dimuat saat admin memilih PDF, tidak pernah di halaman pengunjung.
 - Tindakan yang melanggar aturan isi ditolak dengan `App\Exceptions\ActionRefused`, dan pesannya tampil di halaman asal.
 - Isi yang punya status memakai `App\Concerns\Publishable`, dan yang punya urutan memakai `App\Concerns\Sortable`. Halaman publik wajib mengambil isinya lewat `published()`.
@@ -241,5 +252,6 @@ Semua tanggal di bawah adalah 25 Desember 2026.
 | Empat gambar Tokoh versi anime                                                                 | Issue 9          |
 | Gambar kartu untuk Prestasi yang buktinya hanya tautan, seperti Sipakainge                     | Issue 9          |
 | Apakah pengunjung boleh mengunduh PDF asli Sertifikat. Sementara ini tidak                     | Issue 11         |
+| File CV tanpa nomor telepon, untuk bahasa Indonesia dan Inggris                                | Issue 12         |
 | File sertifikat BNSP dan IDSECCONF                                                             | Issue 12         |
 | UID Genshin Impact                                                                             | Issue 17         |

@@ -24,6 +24,14 @@ _Avoid_: Credential, piagam
 Nomor atau tautan resmi untuk memeriksa keaslian sebuah **Sertifikat**.
 _Avoid_: Akun, kata sandi, sertifikat
 
+**Pengalaman**:
+Masa kerja atau kegiatan Shaquille di satu tempat, beserta peran dan ceritanya.
+_Avoid_: Pekerjaan, riwayat, karier
+
+**Profil**:
+Kalimat pembuka, teks About, dan kontak yang dibaca pengunjung.
+_Avoid_: Akun, biodata
+
 **Build game**:
 Susunan satu karakter game milik Shaquille: level, senjata, artefak, talenta, dan stat, beserta catatannya.
 _Avoid_: Karakter, akun, build (tanpa "game", karena rancu dengan proses build kode)

@@ -2,6 +2,7 @@ import { createInertiaApp } from '@inertiajs/react';
 import { Toaster } from '@/components/toaster';
 import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
+import GeneralLayout from '@/layouts/general-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import SiteLayout from '@/layouts/site-layout';
 
@@ -17,6 +18,9 @@ void createInertiaApp({
                 return SiteLayout;
             case name.startsWith('auth/'):
                 return AuthLayout;
+            // Formulir anime punya judulnya sendiri, jadi tidak memakai tab.
+            case /^general\/(?!animes\/(create|edit))/.test(name):
+                return [AppLayout, GeneralLayout];
             case name.startsWith('settings/'):
                 return [AppLayout, SettingsLayout];
             default:

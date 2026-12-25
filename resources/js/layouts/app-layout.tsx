@@ -5,21 +5,28 @@ import { Logo } from '@/components/logo';
 import { dashboard, home, logout } from '@/routes';
 import { index as achievements } from '@/routes/achievements';
 import { index as certificates } from '@/routes/certificates';
+import { index as experiences } from '@/routes/experiences';
+import { edit as general } from '@/routes/general/profile';
 import { edit as editProfile } from '@/routes/profile';
 import { index as projects } from '@/routes/projects';
 
 const HOME = dashboard.url();
 
-const MENU = [
+/** `section` diisi bila halaman pertamanya bukan induk dari halaman lainnya. */
+const MENU: { text: string; href: string; section?: string }[] = [
     { text: 'Ringkasan', href: HOME },
     { text: 'Proyek', href: projects.url() },
     { text: 'Prestasi', href: achievements.url() },
     { text: 'Sertifikat', href: certificates.url() },
+    { text: 'Pengalaman', href: experiences.url() },
+    { text: 'Umum', href: general.url(), section: `${HOME}/general` },
 ];
 
 /** Halaman di dalam sebuah menu ikut menandai menunya. */
-function isCurrent(path: string, href: string): boolean {
-    return path === href || (href !== HOME && path.startsWith(`${href}/`));
+function isCurrent(path: string, section: string): boolean {
+    return (
+        path === section || (section !== HOME && path.startsWith(`${section}/`))
+    );
 }
 
 function closePopover(event: MouseEvent): void {
@@ -51,12 +58,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                     <Logo />
                 </Link>
                 <ul ref={menu}>
-                    {MENU.map(({ text, href }) => (
+                    {MENU.map(({ text, href, section = href }) => (
                         <li key={href}>
                             <Link
                                 href={href}
                                 aria-current={
-                                    isCurrent(path, href) ? 'page' : undefined
+                                    isCurrent(path, section)
+                                        ? 'page'
+                                        : undefined
                                 }
                             >
                                 {text}
