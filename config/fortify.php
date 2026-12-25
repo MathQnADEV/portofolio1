@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\PreventIndexing;
 use Laravel\Fortify\Features;
 
 return [
@@ -73,7 +74,7 @@ return [
     |
     */
 
-    'home' => '/dashboard',
+    'home' => '/admin',
 
     /*
     |--------------------------------------------------------------------------
@@ -86,7 +87,7 @@ return [
     |
     */
 
-    'prefix' => '',
+    'prefix' => 'admin',
 
     'domain' => null,
 
@@ -101,7 +102,7 @@ return [
     |
     */
 
-    'middleware' => ['web'],
+    'middleware' => ['web', PreventIndexing::class],
 
     /*
     |--------------------------------------------------------------------------
@@ -116,6 +117,7 @@ return [
 
     'limiters' => [
         'login' => 'login',
+        'two-factor' => 'two-factor',
     ],
 
     /*
@@ -143,7 +145,12 @@ return [
     */
 
     'features' => [
-        Features::resetPasswords(),
+        // Lupa sandi diatasi lewat `php artisan admin:recover`, jadi tidak ada formulir publik
+        // yang bisa dipakai untuk menebak email admin.
+        Features::twoFactorAuthentication([
+            'confirm' => true,
+            'confirmPassword' => true,
+        ]),
     ],
 
 ];

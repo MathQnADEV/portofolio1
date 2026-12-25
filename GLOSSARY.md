@@ -20,6 +20,10 @@ _Avoid_: Credential, piagam
 Nomor atau tautan resmi untuk memeriksa keaslian sebuah **Sertifikat**.
 _Avoid_: Akun, kata sandi, sertifikat
 
+**Build game**:
+Susunan satu karakter game milik Shaquille: level, senjata, artefak, talenta, dan stat, beserta catatannya.
+_Avoid_: Karakter, akun, build (tanpa "game", karena rancu dengan proses build kode)
+
 **Kabar**:
 Entri terbaru yang tersusun sendiri dari **Proyek**, **Prestasi**, dan **Sertifikat** yang sudah **Terbit**.
 _Avoid_: Berita, blog, artikel

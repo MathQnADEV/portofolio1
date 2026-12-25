@@ -28,6 +28,22 @@ composer dev
 
 Pengguna Laravel Herd cukup menjalankan `npm run dev`, lalu membuka alamat `.test` miliknya.
 
+## Akun admin
+
+Situs ini hanya punya satu akun, dan tidak ada halaman pendaftaran. Akunnya dibuat dari terminal:
+
+```bash
+php artisan admin:create
+```
+
+Panel admin ada di `/admin`. Setelah masuk, nyalakan verifikasi dua langkah di **Pengaturan → Keamanan**.
+
+Lupa sandi atau kehilangan ponsel? Jalankan perintah ini di server. Sandinya diganti dan verifikasi dua langkah dimatikan:
+
+```bash
+php artisan admin:recover
+```
+
 ## Pemeriksaan
 
 ```bash

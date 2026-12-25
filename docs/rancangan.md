@@ -40,6 +40,7 @@ Gambar, logo, dan kode mono tidak disalin. Yang diikuti adalah ukuran, susunan, 
 - Daftar prestasi dan sertifikat, dengan tanggal terbit, masa berlaku, dan kredensial.
 - Pengalaman: Kaladipa, Telkom AI Center of Excellence, Multitech, dan GDGoC UNM.
 - Anime favorit: judul, alasan, dan tautan ke situs resminya.
+- Game: Build game dari Genshin Impact dan game lain, bisa juga dipakai sebagai Bagian di halaman depan.
 
 ## Bahasa
 
@@ -47,16 +48,17 @@ Indonesia, Inggris, dan Jepang, masing-masing dengan alamat sendiri. Kunjungan p
 
 ## Panel admin
 
-Satu akun, tanpa pendaftaran, dengan verifikasi dua langkah. Halaman login tidak ditautkan dari situs.
+Satu akun di `/admin`, tanpa pendaftaran, dengan verifikasi dua langkah. Halaman login tidak ditautkan dari situs. Akun dibuat dan dipulihkan lewat terminal, jadi tidak ada formulir lupa sandi.
 
-| Yang dikelola | Isian                                                                              |
-| ------------- | ---------------------------------------------------------------------------------- |
-| Proyek        | Nama, peran, tahun, cerita, foto, teknologi, tautan situs dan repo, tanda unggulan |
-| Sertifikat    | Nama, penerbit, tanggal, masa berlaku, kredensial, gambar atau PDF                 |
-| Prestasi      | Nama, hasil, penyelenggara, tahun, tim atau sendiri, bukti                         |
-| Pengalaman    | Tempat, peran, masa kerja, cerita                                                  |
-| Bagian        | Judul, tata letak, isi, urutan, tampil atau tersembunyi, gambar tokoh              |
-| Umum          | Kalimat pembuka, teks About, kontak, file CV, gambar dunia, anime favorit          |
+| Yang dikelola | Isian                                                                                |
+| ------------- | ------------------------------------------------------------------------------------ |
+| Proyek        | Nama, peran, tahun, cerita, foto, teknologi, tautan situs dan repo, tanda unggulan   |
+| Sertifikat    | Nama, penerbit, tanggal, masa berlaku, kredensial, gambar atau PDF                   |
+| Prestasi      | Nama, hasil, penyelenggara, tahun, tim atau sendiri, bukti                           |
+| Pengalaman    | Tempat, peran, masa kerja, cerita                                                    |
+| Build game    | Disalin dari Enka.Network untuk Genshin Impact, atau diisi manual untuk game apa pun |
+| Bagian        | Judul, tata letak, isi, urutan, tampil atau tersembunyi, gambar tokoh                |
+| Umum          | Kalimat pembuka, teks About, kontak, file CV, gambar dunia, anime favorit            |
 
 Semua isi punya status Draf atau Terbit, dan kolom terpisah untuk versi Indonesia, Inggris, dan Jepang. Isi awal diterjemahkan langsung saat pembangunan. Tombol Terjemahkan menyusul.
 
