@@ -1,4 +1,5 @@
 import '../../css/site.css';
+import '../../css/frame.css';
 import type { ReactNode } from 'react';
 import { Cursor } from '@/components/site/cursor';
 import { PageTransition } from '@/components/site/page-transition';

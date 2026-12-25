@@ -1,3 +1,4 @@
+import { Letters } from '@/components/site/letters';
 import type { HomeSection } from '@/types';
 
 type Props = { sections: HomeSection[]; active: number };
@@ -32,13 +33,4 @@ export function SectionMarker({ sections, active }: Props) {
             </strong>
         </div>
     );
-}
-
-/** Huruf naik satu per satu dari bawah garis. */
-function Letters({ text }: { text: string }) {
-    return [...new Intl.Segmenter().segment(text)].map(({ segment }, index) => (
-        <span key={index} style={{ animationDelay: `${index * 0.05}s` }}>
-            {segment}
-        </span>
-    ));
 }

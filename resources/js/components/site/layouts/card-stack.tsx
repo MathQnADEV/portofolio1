@@ -1,11 +1,5 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import {
-    useEffect,
-    useRef,
-    useState,
-    type MouseEvent,
-    type PointerEvent,
-} from 'react';
+import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { EntryImage } from '@/components/site/entry-image';
 import { EntryLink } from '@/components/site/entry-link';
 import { useTranslations } from '@/hooks/use-translations';
@@ -16,6 +10,23 @@ const SWIPE = 80;
 
 /** Di bawah jarak ini masih dianggap klik. */
 const CLICK = 6;
+
+/**
+ * Melepas geseran di atas tautan tidak ikut membukanya. Didengarkan di `window`
+ * supaya lebih dulu dari PageTransition, yang membuka tautan ke halaman lain.
+ */
+function ignoreNextClick(): void {
+    const ignore = (event: MouseEvent) => {
+        event.preventDefault();
+        event.stopPropagation();
+    };
+
+    window.addEventListener('click', ignore, { capture: true, once: true });
+    // Kliknya langsung menyusul lepasnya tombol, atau tidak ada sama sekali.
+    setTimeout(() =>
+        window.removeEventListener('click', ignore, { capture: true }),
+    );
+}
 
 /** Satu kartu di depan, sisanya mengintip di belakang. */
 export function CardStack({
@@ -96,18 +107,17 @@ export function CardStack({
         delete card.dataset.dragging;
         card.style.transform = '';
 
-        if (event.type === 'pointerup' && Math.abs(distance) > SWIPE) {
+        if (event.type !== 'pointerup') {
+            return;
+        }
+
+        if (Math.abs(distance) > CLICK) {
+            ignoreNextClick();
+        }
+
+        if (Math.abs(distance) > SWIPE) {
             go(distance < 0 ? 1 : -1);
         }
-    };
-
-    /** Melepas geseran di atas tautan tidak ikut membukanya. */
-    const ignoreAfterDrag = (event: MouseEvent) => {
-        if (Math.abs(drag.current.distance) > CLICK) {
-            event.preventDefault();
-        }
-
-        drag.current.distance = 0;
     };
 
     return (
@@ -133,7 +143,6 @@ export function CardStack({
                                 onPointerMove={move}
                                 onPointerUp={release}
                                 onPointerCancel={release}
-                                onClickCapture={ignoreAfterDrag}
                             >
                                 {image ? (
                                     <EntryImage image={image} />
@@ -189,12 +198,7 @@ export function CardStack({
             )}
             <p role="status" className="sr-only">
                 {moved &&
-                    `${t('cards.position')
-                        .replace(':current', String(front + 1))
-                        .replace(
-                            ':total',
-                            String(count),
-                        )}: ${entries[front].title ?? ''}`}
+                    `${t('cards.position', { current: front + 1, total: count })}: ${entries[front].title ?? ''}`}
             </p>
         </div>
     );

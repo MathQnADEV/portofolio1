@@ -1,3 +1,4 @@
+import '../../../css/poster.css';
 import '../../../css/home.css';
 import '../../../css/home-parts.css';
 import { Head, usePage } from '@inertiajs/react';
@@ -25,6 +26,8 @@ export default function Home({ world, contact, ...content }: HomeProps) {
     const curtain = useRef<HTMLDivElement>(null);
     const active = useActiveScene(root);
     const isStill = useReducedMotion();
+    const figures = sections.flatMap(({ figure }) => figure?.url ?? []);
+    const ownPhoto = content.photo ? [content.photo.url] : [];
 
     useEffect(() => {
         if (isStill) {
@@ -58,7 +61,19 @@ export default function Home({ world, contact, ...content }: HomeProps) {
                 >
                     <Logo />
                 </a>
-                <SiteMenu {...content} world={world} locale={locale.current} />
+                <SiteMenu
+                    items={sections.map(({ anchor, title, subtitle }) => ({
+                        title,
+                        subtitle,
+                        url: `#${anchor}`,
+                    }))}
+                    top="#top"
+                    world={world}
+                    figures={figures.length > 0 ? figures : ownPhoto}
+                    latest={content.news.pinned[0] ?? null}
+                    hasCv={content.hasCv}
+                    locale={locale.current}
+                />
             </header>
             <main>
                 <FirstScreen {...content} locale={locale.current} />

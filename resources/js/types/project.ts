@@ -26,6 +26,8 @@ export type ProjectDetails = {
     posterColor: string;
     isFeatured: boolean;
     isPublished: boolean;
+    /** Halamannya untuk pengunjung. Belum bisa dibuka selama masih Draf. */
+    siteAddress: string;
 };
 
 export type ProjectPhoto = {

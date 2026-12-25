@@ -35,10 +35,19 @@ export function ScrollButton({ sections, active, onTop }: Props) {
             data-aksen={accent}
             onClick={onTop}
         >
-            <Face text="To Top" label={t('home.top')}>
-                <ArrowUp aria-hidden="true" />
-            </Face>
+            <ToTopFace />
         </button>
+    );
+}
+
+/** Isi tombol bulat yang mengembalikan halaman ke atas. */
+export function ToTopFace() {
+    const t = useTranslations();
+
+    return (
+        <Face text="To Top" label={t('home.top')}>
+            <ArrowUp aria-hidden="true" />
+        </Face>
     );
 }
 

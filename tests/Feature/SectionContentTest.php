@@ -53,10 +53,10 @@ test('a list follows the order from the panel and stops at the chosen number', f
     expect(array_column(shownSection('Projects')['entries'], 'title'))->toBe(['Pertama', 'Kedua']);
 });
 
-test('a project shows its cover, its colour, and the site before the repository', function () {
+test('a project shows its cover and its colour, and leads to its own page', function () {
     Storage::fake('public');
     $project = Project::factory()->published()->create([
-        'poster_color' => '#c5cf8e', 'site_url' => 'https://example.com', 'repo_url' => 'https://github.com/x/y',
+        'name' => 'EksporIn', 'poster_color' => '#c5cf8e', 'site_url' => 'https://example.com',
         'role' => ['id' => 'Pembuat', 'en' => 'Maker'], 'summary' => ['id' => 'Ringkasan'],
     ]);
     $project->photos()->create(['path' => 'projects/dua.webp', 'width' => 4, 'height' => 3, 'position' => 2]);
@@ -67,11 +67,8 @@ test('a project shows its cover, its colour, and the site before the repository'
         'detail' => 'Ringkasan',
         'image' => ['url' => '/storage/projects/satu.webp', 'width' => 40, 'height' => 30],
         'color' => '#c5cf8e',
-        'url' => 'https://example.com',
+        'url' => '/en/projects/eksporin',
     ]);
-
-    $project->update(['site_url' => null]);
-    expect(shownSection('Projects')['entries'][0]['url'])->toBe('https://github.com/x/y');
 });
 
 test('an achievement uses its own image, then the one of its published certificate', function () {

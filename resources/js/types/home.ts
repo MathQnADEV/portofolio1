@@ -1,3 +1,4 @@
+import type { SiteClosing } from './page';
 import type { Accent, SectionLayout, StoredImage } from './section';
 
 /** Bentuknya sama dari sumber mana pun, lihat App\Support\Entry. */
@@ -12,6 +13,7 @@ export type Entry = {
     image: StoredImage | null;
     /** Warna poster. */
     color: string | null;
+    /** Diawali garis miring bila halamannya ada di situs ini. */
     url: string | null;
 };
 
@@ -25,18 +27,14 @@ export type HomeSection = {
     /** Tokoh. */
     figure: StoredImage | null;
     entries: Entry[];
+    /** Halaman yang memuat semua isinya, bila sudah ada. */
+    more: string | null;
 };
 
-export type HomeProps = {
+export type HomeProps = SiteClosing & {
     tagline: string | null;
     photo: StoredImage | null;
-    world: { large: string; small: string } | null;
     hasCv: boolean;
-    contact: {
-        email: string | null;
-        linkedin: string | null;
-        github: string | null;
-    };
     news: {
         pinned: Pick<Entry, 'key' | 'type' | 'title' | 'text'>[];
         anchor: string | null;
@@ -45,7 +43,7 @@ export type HomeProps = {
         name: string;
         role: string;
         cover: string | null;
-        anchor: string | null;
+        url: string;
     } | null;
     /** Hanya Bagian yang mendapat nomor. */
     sections: HomeSection[];

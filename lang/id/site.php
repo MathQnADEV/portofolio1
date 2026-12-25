@@ -17,6 +17,7 @@ return [
         'sections' => 'Bagian di halaman ini',
         'open' => 'Buka menu',
         'close' => 'Tutup menu',
+        'pages' => 'Halaman di situs ini',
     ],
     'news' => [
         'title' => 'Kabar',
@@ -28,6 +29,7 @@ return [
     ],
     'link' => [
         'new_tab' => 'terbuka di tab baru',
+        'more' => 'Lihat semua',
     ],
     'cards' => [
         'previous' => 'Kartu sebelumnya',
@@ -36,5 +38,29 @@ return [
     ],
     'closing' => [
         'title' => 'Kontak',
+    ],
+    'projects' => [
+        // Dipakai bila Bagian Projects sedang tidak tampil di halaman depan.
+        'title' => 'Projects',
+        'subtitle' => 'Proyek',
+        'count' => ':count proyek',
+        'empty' => 'Belum ada proyek yang terbit.',
+        'facts' => 'Fakta proyek',
+        'role' => 'Peran',
+        'year' => 'Tahun',
+        'technologies' => 'Teknologi',
+        'visit' => 'Buka situs',
+        'code' => 'Lihat kode',
+        'all' => 'Semua proyek',
+        'previous' => 'Proyek sebelumnya',
+        'next' => 'Proyek berikutnya',
+        'others' => 'Proyek lain',
+    ],
+    'photos' => [
+        'enlarge' => 'Perbesar gambar :current dari :total',
+        'position' => 'Gambar :current dari :total',
+        'previous' => 'Gambar sebelumnya',
+        'next' => 'Gambar berikutnya',
+        'close' => 'Tutup gambar',
     ],
 ];

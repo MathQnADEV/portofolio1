@@ -29,6 +29,7 @@ final readonly class Entry implements Arrayable
      * @param  string|null  $detail  Tulisan panjang. Alineanya dipisah baris kosong
      * @param  Image|null  $image
      * @param  string|null  $color  Warna poster
+     * @param  string|null  $url  Halaman lain di situs ini bila diawali garis miring, selain itu situs luar
      */
     private function __construct(
         public string $key,
@@ -53,7 +54,7 @@ final readonly class Entry implements Arrayable
             publishedAt: $project->published_at,
             image: $project->photos->first()?->details(),
             color: $project->poster_color,
-            url: $project->site_url ?? $project->repo_url,
+            url: route('site.projects.show', ['locale' => app()->getLocale(), 'slug' => $project->slug], absolute: false),
         );
     }
 

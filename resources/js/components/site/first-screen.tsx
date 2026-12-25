@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { LocaleSwitcher } from '@/components/locale-switcher';
@@ -63,14 +64,14 @@ export function FirstScreen({
                         </h1>
                     </div>
                     {featured && (
-                        <Jump anchor={featured.anchor} className="featured">
+                        <Link href={featured.url} className="featured">
                             {featured.cover && (
                                 <img src={featured.cover} alt="" />
                             )}
                             <small>{t('home.featured')}</small>
                             <b>{featured.name}</b>
                             <span>{featured.role}</span>
-                        </Jump>
+                        </Link>
                     )}
                 </div>
                 <div className="first__right">
@@ -102,18 +103,14 @@ export function FirstScreen({
 /** Tautan ke sebuah Bagian, atau kotak biasa bila Bagiannya sedang tidak tampil. */
 function Jump({
     anchor,
-    className,
     children,
 }: {
     anchor: string | null;
-    className?: string;
     children: ReactNode;
 }) {
     return anchor ? (
-        <a href={`#${anchor}`} className={className}>
-            {children}
-        </a>
+        <a href={`#${anchor}`}>{children}</a>
     ) : (
-        <div className={className}>{children}</div>
+        <div>{children}</div>
     );
 }

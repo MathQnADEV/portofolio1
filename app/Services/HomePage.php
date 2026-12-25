@@ -4,13 +4,12 @@ namespace App\Services;
 
 use App\Enums\Locale;
 use App\Enums\SectionSource;
+use App\Enums\SitePage;
 use App\Models\Project;
-use App\Models\Section;
 use App\Models\SiteProfile;
 use App\Support\Entry;
+use App\Support\ShownSection;
 use Illuminate\Support\Arr;
-use Illuminate\Support\Collection;
-use Illuminate\Support\Str;
 
 /**
  * Satu-satunya tempat yang menyusun data halaman depan, supaya isi Draf tidak mungkin ikut terkirim.
@@ -22,7 +21,8 @@ class HomePage
 
     public function __construct(
         private readonly News $news,
-        private readonly SectionContent $content,
+        private readonly ShownSections $sections,
+        private readonly SiteFrame $frame,
     ) {}
 
     /**
@@ -31,34 +31,32 @@ class HomePage
     public function data(Locale $locale): array
     {
         $profile = SiteProfile::current();
-        $sections = $this->sections();
+        $sections = $this->sections->all();
 
         return [
+            ...$this->frame->closing(),
             'tagline' => $profile->tagline === null ? null : (string) $profile->tagline,
             'photo' => $profile->imageDetails(),
-            'world' => $profile->worldUrls(),
             'hasCv' => $profile->cvFor($locale) !== null,
-            'contact' => [
-                'email' => $profile->email,
-                'linkedin' => $profile->linkedin_url,
-                'github' => $profile->github_url,
-            ],
             'news' => [
                 'pinned' => array_map(
                     fn (Entry $entry): array => Arr::only($entry->toArray(), ['key', 'type', 'title', 'text']),
                     $this->news->pinned(self::PinnedNews),
                 ),
-                'anchor' => $this->anchorOf(SectionSource::News, $sections),
+                'anchor' => $sections
+                    ->first(fn (ShownSection $shown): bool => $shown->section->source === SectionSource::News)
+                    ?->anchor(),
             ],
-            'featured' => $this->featured($this->anchorOf(SectionSource::Projects, $sections)),
-            'sections' => $sections->map(fn (array $shown): array => [
-                'anchor' => $this->anchor($shown['section']),
-                'title' => $shown['section']->title,
-                'subtitle' => (string) $shown['section']->subtitle,
-                'layout' => $shown['section']->layout->value,
-                'accent' => $shown['section']->accent->value,
-                'figure' => $shown['section']->imageDetails(),
-                'entries' => array_map(fn (Entry $entry): array => $entry->toArray(), $shown['entries']),
+            'featured' => $this->featured(),
+            'sections' => $sections->map(fn (ShownSection $shown): array => [
+                'anchor' => $shown->anchor(),
+                'title' => $shown->section->title,
+                'subtitle' => (string) $shown->section->subtitle,
+                'layout' => $shown->section->layout->value,
+                'accent' => $shown->section->accent->value,
+                'figure' => $shown->section->imageDetails(),
+                'entries' => array_map(fn (Entry $entry): array => $entry->toArray(), $shown->entries),
+                'more' => SitePage::of($shown->section->source)?->url(),
             ]),
         ];
     }
@@ -66,48 +64,23 @@ class HomePage
     /**
      * Proyek unggulan teratas.
      *
-     * @return array{name: string, role: string, cover: string|null, anchor: string|null}|null
+     * @return array{name: string|null, role: string|null, cover: string|null, url: string|null}|null
      */
-    private function featured(?string $anchor): ?array
+    private function featured(): ?array
     {
-        $project = Project::query()->published()->where('is_featured', true)->inOrder()->first();
+        $project = Project::query()->published()->where('is_featured', true)->inOrder()->with('photos')->first();
 
-        return $project === null ? null : [
-            'name' => $project->name,
-            'role' => (string) $project->role,
-            'cover' => $project->photos()->first()?->url(),
-            'anchor' => $anchor,
+        if ($project === null) {
+            return null;
+        }
+
+        $entry = Entry::project($project);
+
+        return [
+            'name' => $entry->title,
+            'role' => $entry->text,
+            'cover' => $entry->image['url'] ?? null,
+            'url' => $entry->url,
         ];
-    }
-
-    /**
-     * Bagian yang mendapat nomor beserta isinya, dari atas ke bawah.
-     *
-     * @return Collection<int, array{section: Section, entries: non-empty-list<Entry>}>
-     */
-    private function sections(): Collection
-    {
-        return Section::query()->published()->inOrder()->get()->toBase()
-            ->map(fn (Section $section): array => ['section' => $section, 'entries' => $this->content->entries($section)])
-            ->filter(fn (array $shown): bool => $shown['entries'] !== [])
-            ->values();
-    }
-
-    /** Alamat sebuah Bagian di halaman ini. Id-nya ikut, karena dua Bagian boleh berjudul sama. */
-    private function anchor(Section $section): string
-    {
-        return Str::slug("{$section->title} {$section->id}");
-    }
-
-    /**
-     * Bagian pertama yang isinya dari sumber ini.
-     *
-     * @param  Collection<int, array{section: Section, entries: non-empty-list<Entry>}>  $sections
-     */
-    private function anchorOf(SectionSource $source, Collection $sections): ?string
-    {
-        $shown = $sections->first(fn (array $shown): bool => $shown['section']->source === $source);
-
-        return $shown === null ? null : $this->anchor($shown['section']);
     }
 }

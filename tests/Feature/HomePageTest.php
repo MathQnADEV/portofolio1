@@ -103,15 +103,14 @@ test('only sections with something to see are on the page, in their own order', 
         ->has('sections', 2)
         ->where('sections.0.anchor', "projects-{$projects->id}")
         ->where('sections.1.anchor', "news-{$news->id}")
-        ->where('featured.anchor', "projects-{$projects->id}")
         ->where('news.anchor', "news-{$news->id}"));
 
     // A link may not lead to a section that is gone.
-    $projects->unpublish();
+    $news->unpublish();
 
     $this->get('/id')->assertInertia(fn (Assert $page) => $page
         ->has('sections', 1)
-        ->where('featured.anchor', null));
+        ->where('news.anchor', null));
 });
 
 test('the world starts loading before the scripts do', function () {

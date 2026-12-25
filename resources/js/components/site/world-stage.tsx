@@ -37,7 +37,8 @@ export function WorldCurtain({
     );
 }
 
-function WorldPicture({
+/** Yang bukan utama baru diunduh saat hampir terlihat. */
+export function WorldPicture({
     world,
     isMain = false,
 }: {

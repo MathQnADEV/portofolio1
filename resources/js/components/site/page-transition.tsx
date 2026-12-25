@@ -10,6 +10,11 @@ const COVERED = 'page-covered';
 /** Halamannya mulai diganti sebelum lingkaran terakhir selesai. */
 const LEAVE_AFTER = 660;
 
+/** Selama tertutup lingkaran, gerak pembuka halaman barunya ditahan. Lihat page.css. */
+function setCovered(isCovered: boolean): void {
+    document.documentElement.toggleAttribute('data-covered', isCovered);
+}
+
 /** Tautan yang membuka halaman publik lain, bukan unduhan atau bagian halaman ini. */
 function pageLink(event: MouseEvent): HTMLAnchorElement | null {
     const link =
@@ -91,6 +96,7 @@ export function PageTransition() {
             }
 
             isLeaving = true;
+            setCovered(true);
 
             const covered = cover(circles, origin(event, link), {
                 duration: 800,
@@ -109,7 +115,10 @@ export function PageTransition() {
                 router.visit(link.href, {
                     onFinish: () => {
                         isLeaving = false;
-                        void covered.then(() => uncover(circles));
+                        void covered.then(() => {
+                            setCovered(false);
+                            void uncover(circles);
+                        });
                     },
                 });
             }, LEAVE_AFTER);
@@ -120,6 +129,7 @@ export function PageTransition() {
             if (event.persisted) {
                 isLeaving = false;
                 sessionStorage.removeItem(COVERED);
+                setCovered(false);
                 clear(circles);
             }
         };

@@ -17,6 +17,7 @@ return [
         'sections' => 'このページのセクション',
         'open' => 'メニューを開く',
         'close' => 'メニューを閉じる',
+        'pages' => 'サイト内のページ',
     ],
     'news' => [
         'title' => 'お知らせ',
@@ -28,6 +29,7 @@ return [
     ],
     'link' => [
         'new_tab' => '新しいタブで開きます',
+        'more' => 'すべて見る',
     ],
     'cards' => [
         'previous' => '前のカード',
@@ -36,5 +38,29 @@ return [
     ],
     'closing' => [
         'title' => '連絡先',
+    ],
+    'projects' => [
+        // Dipakai bila Bagian Projects sedang tidak tampil di halaman depan.
+        'title' => 'Projects',
+        'subtitle' => '制作実績',
+        'count' => 'プロジェクト:count件',
+        'empty' => '公開中のプロジェクトはまだありません。',
+        'facts' => 'プロジェクト概要',
+        'role' => '担当',
+        'year' => '制作年',
+        'technologies' => '使用技術',
+        'visit' => 'サイトを見る',
+        'code' => 'コードを見る',
+        'all' => 'プロジェクト一覧',
+        'previous' => '前のプロジェクト',
+        'next' => '次のプロジェクト',
+        'others' => 'その他のプロジェクト',
+    ],
+    'photos' => [
+        'enlarge' => ':total枚中:current枚目の画像を拡大',
+        'position' => ':total枚中:current枚目の画像',
+        'previous' => '前の画像',
+        'next' => '次の画像',
+        'close' => '画像を閉じる',
     ],
 ];

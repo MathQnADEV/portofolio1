@@ -1,6 +1,6 @@
 /*
- * Isi Bagian di halaman depan: empat Tata letak, Tokoh, dan penutup. Ukurannya
- * docs/gaya-situs.md bagian 7 dan 8, dan `--u` dijelaskan di home.css.
+ * Isi Bagian di halaman depan: empat Tata letak dan Tokoh. Ukurannya
+ * docs/gaya-situs.md bagian 7, dan `--u` dijelaskan di frame.css.
  */
 .part {
     position: relative;
@@ -17,6 +17,21 @@
 .part button:focus-visible {
     outline-color: var(--aksen);
     box-shadow: 0 0 0 3px #fff;
+}
+
+/* ---------- Ke halaman yang memuat semuanya ---------- */
+.part__more {
+    width: max-content;
+    margin: 44px auto 0;
+    color: #fff;
+}
+/* Di antara judul Bagian dan tombol gulir, yang sama-sama menempel di tepi bawah. */
+.posters > .part__more {
+    position: absolute;
+    bottom: var(--edge);
+    left: 50%;
+    margin: 0;
+    translate: -50% 0;
 }
 
 /* ---------- Isi yang muncul bergiliran ---------- */
@@ -67,23 +82,6 @@
     width: auto;
     max-width: none;
     height: 100%;
-}
-
-/* ---------- Tulisan melingkar ---------- */
-.circular-text {
-    overflow: visible;
-    animation: spin-slowly 18s linear infinite;
-}
-.circular-text text {
-    font-size: 13px;
-    font-weight: 800;
-    text-transform: uppercase;
-    fill: currentcolor;
-}
-@keyframes spin-slowly {
-    to {
-        transform: rotate(360deg);
-    }
 }
 
 /* ---------- Daftar ---------- */
@@ -354,9 +352,12 @@
 
 /* ---------- Pita poster ---------- */
 .part[data-layout='posters'] {
+    /* Pitanya menempel sejak Bagiannya sampai di atas layar, bukan dari tengahnya. */
+    align-content: start;
     padding: 0;
 }
 .posters {
+    position: relative;
     display: grid;
     min-height: 100vh;
     align-content: center;
@@ -399,130 +400,15 @@
     background: var(--poster);
     perspective: 900px;
 }
-.posters__name {
-    display: flex;
-    flex: none;
-    flex-direction: column;
-    align-items: center;
-    padding: 28px 0;
-}
-.posters__name span {
-    padding: 0 6px 12px;
-    margin-bottom: 14px;
-    border-bottom: 1.5px solid currentcolor;
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1;
-}
-.posters__name h3 {
-    overflow: hidden;
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    text-wrap: balance;
-    writing-mode: vertical-rl;
-}
-.poster {
-    display: flex;
+.posters .poster {
     min-width: 0;
     max-width: 420px;
     height: 108%;
     flex: 1;
-    flex-direction: column;
     align-self: end;
-    border: 8px solid #fff;
-    color: var(--color-tinta);
-    background: #fff;
-    box-shadow: 0 10px 26px rgb(34 34 34 / 0.35);
     transform: translateY(16%) rotateX(16deg);
     transform-origin: 50% 100%;
     transition: transform 0.5s var(--smooth);
-}
-.poster img,
-.poster__blank {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    border-bottom: 1.5px solid var(--color-tinta);
-    object-fit: cover;
-}
-.poster__blank {
-    display: grid;
-    padding: 16px;
-    place-items: center;
-    color: #fff;
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1.15;
-    text-align: center;
-    background: var(--aksen);
-}
-.poster__text {
-    display: grid;
-    align-content: start;
-    gap: 8px;
-    padding: 14px 10px;
-    font-size: 15px;
-    line-height: 1.4;
-}
-.poster__text small {
-    font-size: 14px;
-}
-
-/* ---------- Penutup ---------- */
-.closing {
-    position: relative;
-    display: grid;
-    min-height: 100vh;
-    align-content: center;
-    justify-items: center;
-    gap: 34px;
-    padding: 120px var(--edge) 160px;
-}
-.closing__badge {
-    position: relative;
-    width: min(320px, 68vw);
-    aspect-ratio: 1;
-}
-.closing .circular-text {
-    animation-duration: 32s;
-    /* Garis tepi gelap, supaya terbaca di atas langit yang terang. */
-    paint-order: stroke fill;
-    stroke: var(--color-tinta);
-    stroke-linejoin: round;
-    stroke-width: 3px;
-}
-.closing__badge > svg:last-child {
-    position: absolute;
-    inset: 25%;
-    width: 50%;
-}
-.closing ul {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    border: 1.5px solid var(--color-tinta);
-    color: var(--color-tinta);
-    background: #fff;
-    --stabilo: var(--color-bara-muda);
-}
-.closing li + li {
-    border-left: 1.5px solid var(--color-tinta);
-}
-.closing li a {
-    display: grid;
-    min-height: 56px;
-    place-items: center;
-    padding: 0 28px;
-    font-size: 18px;
-    font-weight: 800;
-}
-.closing > p {
-    padding: 2px 14px;
-    border-radius: 20px;
-    font-size: 14px;
-    background: rgb(var(--night) / 0.72);
 }
 
 /* ---------- Tirai saat kembali ke atas ---------- */
@@ -649,22 +535,25 @@
     .is-moving .posters__column[data-reveal]:nth-child(even):not([data-seen]) {
         transform: translateX(40%);
     }
-    .posters__name {
+    .posters > .part__more {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        margin: 36px auto 0;
+        translate: none;
+    }
+    .posters .poster-name {
         padding: 0;
     }
-    .posters__name h3 {
+    .posters .poster-name h3 {
         max-height: 230px;
         font-size: 20px;
     }
-    .poster,
+    .posters .poster,
     .posters__column:hover .poster,
     .posters__column:focus-within .poster {
         height: auto;
         align-self: start;
         transform: none;
-    }
-    .closing li a {
-        padding: 0 18px;
-        font-size: 16px;
     }
 }

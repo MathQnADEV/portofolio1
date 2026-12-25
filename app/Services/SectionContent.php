@@ -26,7 +26,7 @@ class SectionContent
 
         return match ($section->source) {
             SectionSource::News => $this->news->latest($limit),
-            SectionSource::Projects => array_values(Project::query()->published()->inOrder()->with('photos')->limit($limit)->get()
+            SectionSource::Projects => array_values(Project::query()->published()->featuredFirst()->with('photos')->limit($limit)->get()
                 ->map(Entry::project(...))->all()),
             SectionSource::Achievements => array_values(Achievement::query()->published()->inOrder()->with('certificate')->limit($limit)->get()
                 ->map(Entry::achievement(...))->all()),

@@ -17,6 +17,7 @@ return [
         'sections' => 'Sections on this page',
         'open' => 'Open menu',
         'close' => 'Close menu',
+        'pages' => 'Pages on this site',
     ],
     'news' => [
         'title' => 'News',
@@ -28,6 +29,7 @@ return [
     ],
     'link' => [
         'new_tab' => 'opens in a new tab',
+        'more' => 'See all',
     ],
     'cards' => [
         'previous' => 'Previous card',
@@ -36,5 +38,29 @@ return [
     ],
     'closing' => [
         'title' => 'Contact',
+    ],
+    'projects' => [
+        // Dipakai bila Bagian Projects sedang tidak tampil di halaman depan.
+        'title' => 'Projects',
+        'subtitle' => 'What I\'ve built',
+        'count' => '{1} :count project|[2,*] :count projects',
+        'empty' => 'No projects have been published yet.',
+        'facts' => 'Project facts',
+        'role' => 'Role',
+        'year' => 'Year',
+        'technologies' => 'Technology',
+        'visit' => 'Visit site',
+        'code' => 'View code',
+        'all' => 'All projects',
+        'previous' => 'Previous project',
+        'next' => 'Next project',
+        'others' => 'Other projects',
+    ],
+    'photos' => [
+        'enlarge' => 'Enlarge image :current of :total',
+        'position' => 'Image :current of :total',
+        'previous' => 'Previous image',
+        'next' => 'Next image',
+        'close' => 'Close image',
     ],
 ];

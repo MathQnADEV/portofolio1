@@ -268,6 +268,9 @@
 .panel-rows {
     border-bottom: 1.5px solid var(--color-tinta);
 }
+.panel-rows + p {
+    margin-top: 20px;
+}
 .panel-row {
     display: grid;
     grid-template-columns: 210px minmax(0, 1fr) auto;
