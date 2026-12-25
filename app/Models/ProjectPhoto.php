@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Concerns\Sortable;
+use App\Services\WebImages;
 use Database\Factories\ProjectPhotoFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -26,9 +27,6 @@ class ProjectPhoto extends Model
     /** @use HasFactory<ProjectPhotoFactory> */
     use HasFactory, Sortable;
 
-    /** Disk tempat fotonya disimpan. */
-    public const Disk = 'public';
-
     /**
      * @return BelongsTo<Project, $this>
      */
@@ -39,6 +37,6 @@ class ProjectPhoto extends Model
 
     public function url(): string
     {
-        return Storage::disk(self::Disk)->url($this->path);
+        return Storage::disk(WebImages::Disk)->url($this->path);
     }
 }

@@ -6,23 +6,68 @@ export type TranslatableField = {
     name: string;
     label: string;
     max: number;
+    hint?: string;
     /** Jumlah baris bila isiannya panjang. */
     rows?: number;
     value?: TranslatedText;
 };
 
-type Props = {
-    fields: TranslatableField[];
-    errors: Record<string, string | undefined>;
-};
+type Errors = Record<string, string | undefined>;
 
 const LANGUAGES: { code: Exclude<LocaleCode, 'id'>; name: string }[] = [
     { code: 'en', name: 'Inggris' },
     { code: 'ja', name: 'Jepang' },
 ];
 
+/** Satu isian dalam satu bahasa. Hanya versi Indonesia yang wajib. */
+export function TranslatableInput({
+    field: { name, label, max, hint, rows, value },
+    code,
+    errors,
+}: {
+    field: TranslatableField;
+    code: LocaleCode;
+    errors: Errors;
+}) {
+    const isSource = code === 'id';
+
+    return (
+        <Field
+            label={label}
+            hint={isSource ? hint : undefined}
+            error={
+                errors[`${name}.${code}`] ??
+                (isSource ? errors[name] : undefined)
+            }
+        >
+            {(control) => {
+                const shared = {
+                    ...control,
+                    name: `${name}.${code}`,
+                    lang: code,
+                    maxLength: max,
+                    required: isSource,
+                    defaultValue: value?.[code],
+                };
+
+                return rows ? (
+                    <textarea {...shared} rows={rows} />
+                ) : (
+                    <input {...shared} />
+                );
+            }}
+        </Field>
+    );
+}
+
 /** Versi Inggris dan Jepang. Dilipat karena boleh menyusul. */
-export function Translations({ fields, errors }: Props) {
+export function Translations({
+    fields,
+    errors,
+}: {
+    fields: TranslatableField[];
+    errors: Errors;
+}) {
     const [open, setOpen] = useState(false);
     const hasError = LANGUAGES.some(({ code }) =>
         fields.some(({ name }) => errors[`${name}.${code}`]),
@@ -52,31 +97,16 @@ export function Translations({ fields, errors }: Props) {
             </summary>
             <p>Yang masih kosong tampil dalam bahasa Indonesia.</p>
             <div className="panel-form__pair">
-                {LANGUAGES.map(({ code, name: language }) => (
+                {LANGUAGES.map(({ code, name }) => (
                     <fieldset key={code} className="panel-form">
-                        <legend>{language}</legend>
-                        {fields.map(({ name, label, max, rows, value }) => (
-                            <Field
-                                key={name}
-                                label={label}
-                                error={errors[`${name}.${code}`]}
-                            >
-                                {(control) => {
-                                    const shared = {
-                                        ...control,
-                                        name: `${name}.${code}`,
-                                        lang: code,
-                                        maxLength: max,
-                                        defaultValue: value?.[code],
-                                    };
-
-                                    return rows ? (
-                                        <textarea {...shared} rows={rows} />
-                                    ) : (
-                                        <input {...shared} />
-                                    );
-                                }}
-                            </Field>
+                        <legend>{name}</legend>
+                        {fields.map((field) => (
+                            <TranslatableInput
+                                key={field.name}
+                                field={field}
+                                code={code}
+                                errors={errors}
+                            />
                         ))}
                     </fieldset>
                 ))}

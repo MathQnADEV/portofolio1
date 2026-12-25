@@ -189,6 +189,46 @@
     outline-offset: -3px;
 }
 
+/* ---------- Saringan ---------- */
+.panel-filter {
+    display: flex;
+    flex-wrap: wrap;
+    border-top: 1.5px solid var(--color-tinta);
+    background: #fff;
+}
+.panel-filter > div {
+    display: flex;
+    padding-left: calc(var(--sisi) - 20px);
+}
+.panel-filter button {
+    min-height: 56px;
+    padding: 0 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.panel-filter button[aria-pressed='true'] {
+    color: #fff;
+    background: var(--color-tinta);
+}
+.panel-filter select,
+.panel-filter input {
+    min-width: 0;
+    height: 56px;
+    flex: 1 1 180px;
+    padding: 0 18px;
+    border-left: 1px solid var(--garis);
+    border-radius: 0;
+    font-weight: 700;
+    background: transparent;
+}
+.panel-filter input::placeholder {
+    color: var(--redup);
+    opacity: 1;
+}
+.panel-filter :focus-visible {
+    outline-offset: -3px;
+}
+
 /* ---------- Bagian isi ---------- */
 .panel-section {
     padding: clamp(32px, 4vw, 64px) var(--sisi);
@@ -269,6 +309,10 @@
     color: #fff;
     background: var(--color-tinta);
 }
+.panel-badge.is-bahaya {
+    border-color: var(--bahaya);
+    color: var(--bahaya);
+}
 .panel-move {
     display: flex;
 }
@@ -290,6 +334,37 @@
 }
 .panel-move button:focus-visible {
     z-index: 1;
+}
+
+/* ---------- Nomor halaman ---------- */
+.panel-pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+    font-weight: 700;
+}
+.panel-pages button {
+    min-width: 48px;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 1.5px solid var(--color-tinta);
+    background: #fff;
+    cursor: pointer;
+}
+.panel-pages button[aria-current] {
+    color: #fff;
+    background: var(--color-tinta);
+}
+.panel-pages button:disabled {
+    border-color: var(--garis);
+    color: var(--redup);
+    cursor: not-allowed;
+}
+.panel-pages p {
+    margin-left: auto;
+    color: var(--redup);
 }
 
 /* ---------- Tombol ---------- */
@@ -364,6 +439,7 @@
     font-weight: 800;
 }
 .panel-field input,
+.panel-field select,
 .panel-field textarea {
     width: 100%;
     min-height: 52px;
@@ -374,6 +450,45 @@
 }
 .panel-field textarea {
     resize: vertical;
+}
+.panel-choice > div {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0 1.5px 1.5px 0;
+}
+.panel-form .panel-choice legend {
+    margin-bottom: 6px;
+    font-size: 16px;
+    letter-spacing: 0;
+}
+.panel-choice label {
+    position: relative;
+    display: flex;
+    min-height: 52px;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    margin: 0 -1.5px -1.5px 0;
+    padding: 0 18px;
+    border: 1.5px solid var(--color-tinta);
+    font-weight: 700;
+    background: #fff;
+    cursor: pointer;
+}
+.panel-choice input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: inherit;
+}
+.panel-choice label:has(:checked) {
+    color: #fff;
+    background: var(--color-tinta);
+}
+.panel-choice label:has(:focus-visible) {
+    z-index: 1;
+    outline: 3px solid var(--color-bara);
+    outline-offset: 3px;
 }
 .panel-field input[type='color'] {
     height: 52px;
@@ -500,6 +615,31 @@
 }
 .panel-upload:has(:disabled) {
     cursor: progress;
+}
+
+/* Satu berkas: gambarnya di kiri, pilihannya di kanan. */
+.panel-file {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    align-items: start;
+    gap: 24px;
+}
+.panel-file__image {
+    display: grid;
+    min-height: 240px;
+    place-items: center;
+    border: 1.5px solid var(--color-tinta);
+    background: var(--color-krem);
+}
+.panel-file__image img {
+    width: 100%;
+    height: auto;
+}
+.panel-file__image p {
+    max-width: 34ch;
+    padding: 24px;
+    font-weight: 700;
+    text-align: center;
 }
 
 /* ---------- Verifikasi dua langkah ---------- */
@@ -718,6 +858,7 @@ body [data-sonner-toaster] {
         background-size: calc(100% - 14px) 10px;
     }
     .panel-popover li > :hover,
+    .panel-pages button:not(:disabled, [aria-current]):hover,
     .panel-move button:not([aria-disabled='true']):hover {
         background: var(--color-krem);
     }
@@ -736,9 +877,12 @@ body [data-sonner-toaster] {
         margin-right: auto;
     }
     .panel-nav > ul {
-        width: calc(100% + 20px);
+        width: calc(100% + 36px);
         order: 3;
-        margin-inline: -10px;
+        margin-inline: -18px;
+        padding-inline: 8px;
+        overflow-x: auto;
+        scrollbar-width: none;
     }
     .panel-nav__account {
         min-height: 44px;
@@ -751,6 +895,20 @@ body [data-sonner-toaster] {
     }
     .panel-check.is-kotak {
         margin-top: 0;
+    }
+    .panel-filter > div {
+        width: 100%;
+        padding: 0;
+        overflow-x: auto;
+        border-bottom: 1px solid var(--garis);
+        scrollbar-width: none;
+    }
+    .panel-filter button {
+        flex: 1 0 auto;
+        padding: 0 14px;
+    }
+    .panel-filter select {
+        border-left: 0;
     }
     .panel-actions > .panel-button,
     .panel-actions > form,

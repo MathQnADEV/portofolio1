@@ -1,6 +1,7 @@
 import { Form, Head } from '@inertiajs/react';
 import { ConfirmDialog } from '@/components/panel/confirm-dialog';
 import { PageHeader } from '@/components/panel/page-header';
+import { PublicationButton } from '@/components/panel/publication-button';
 import { StatusBadge } from '@/components/panel/status-badge';
 import { ProjectForm } from '@/components/project-form';
 import { ProjectPhotos } from '@/components/project-photos';
@@ -10,8 +11,6 @@ import type { ProjectDetails, ProjectPhoto } from '@/types';
 type Props = { project: ProjectDetails; photos: ProjectPhoto[] };
 
 export default function ProjectEdit({ project, photos }: Props) {
-    const changeStatus = project.isPublished ? unpublish : publish;
-
     return (
         <>
             <Head title={project.name} />
@@ -20,16 +19,11 @@ export default function ProjectEdit({ project, photos }: Props) {
                 back={{ text: 'Semua proyek', href: index.url() }}
                 status={<StatusBadge published={project.isPublished} />}
             >
-                <Form
-                    {...changeStatus.form(project.id)}
-                    options={{ preserveScroll: true }}
-                >
-                    {({ processing }) => (
-                        <button className="panel-button" disabled={processing}>
-                            {project.isPublished ? 'Jadikan draf' : 'Terbitkan'}
-                        </button>
-                    )}
-                </Form>
+                <PublicationButton
+                    published={project.isPublished}
+                    publish={publish.form(project.id)}
+                    unpublish={unpublish.form(project.id)}
+                />
             </PageHeader>
             <section className="panel-section is-putih">
                 <h2>Foto</h2>

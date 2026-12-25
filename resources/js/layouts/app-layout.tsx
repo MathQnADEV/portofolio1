@@ -1,8 +1,10 @@
 import '../../css/panel.css';
 import { Link, router, usePage } from '@inertiajs/react';
-import type { MouseEvent, ReactNode } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import { Logo } from '@/components/logo';
 import { dashboard, home, logout } from '@/routes';
+import { index as achievements } from '@/routes/achievements';
+import { index as certificates } from '@/routes/certificates';
 import { edit as editProfile } from '@/routes/profile';
 import { index as projects } from '@/routes/projects';
 
@@ -11,6 +13,8 @@ const HOME = dashboard.url();
 const MENU = [
     { text: 'Ringkasan', href: HOME },
     { text: 'Proyek', href: projects.url() },
+    { text: 'Prestasi', href: achievements.url() },
+    { text: 'Sertifikat', href: certificates.url() },
 ];
 
 /** Halaman di dalam sebuah menu ikut menandai menunya. */
@@ -27,6 +31,14 @@ export default function AppLayout({ children }: { children: ReactNode }) {
     const { props, url } = usePage();
     const { user } = props.auth;
     const path = url.split('?')[0];
+    const menu = useRef<HTMLUListElement>(null);
+
+    // Di HP menunya bisa digeser, jadi halaman yang dibuka dibawa ke dalam layar.
+    useEffect(() => {
+        menu.current
+            ?.querySelector('[aria-current]')
+            ?.scrollIntoView({ inline: 'center', block: 'nearest' });
+    }, [path]);
 
     return (
         <div className="panel">
@@ -38,7 +50,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
                 >
                     <Logo />
                 </Link>
-                <ul>
+                <ul ref={menu}>
                     {MENU.map(({ text, href }) => (
                         <li key={href}>
                             <Link

@@ -32,30 +32,30 @@ Lampiran [PRD](PRD.md). Polanya diambil dari panel petugas Sipakainge, dengan wa
 | ------ | ---------- | ------------------------------------------------------------------------------------------------------- |
 | 1      | Menu       | Menempel di atas, 88 px, putih. Logo, tautan 18 px dengan stabilo di halaman aktif, kotak akun di kanan |
 | 2      | Kepala     | Satu angka penting atau tautan kembali, judul besar, lalu tombol utama di kanan                         |
-| 3      | Saringan   | Pita putih 56 px: tab, pilihan, dan pencarian. Hanya bila isinya lebih dari sepuluh                     |
+| 3      | Saringan   | Pita putih 56 px: tab, pilihan, dan pencarian. Hanya di daftar yang bisa panjang, seperti Sertifikat    |
 | 4      | Bagian isi | Berselang-seling krem dan putih, dipisah garis                                                          |
 | 5      | Kaki       | Satu baris kecil                                                                                        |
 
 ## 4. Komponen
 
-| Komponen       | Bentuk                                                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| Baris daftar   | Kolom kiri 210 px berisi label kecil dan nilai tebal, tengah berisi judul dan keterangan, kanan berisi status dan tombol |
-| Urutan         | Dua tombol panah 44 px. Layar langsung berubah, fokus tetap di tombolnya, dan posisi barunya dibacakan                   |
-| Terjemahan     | Isian Inggris dan Jepang berdampingan di dalam lipatan, dengan hitungan yang sudah terisi                                |
-| Unggah foto    | Satu kotak putus-putus yang bisa diklik atau dijatuhi file. Pesan salah menyebut nama filenya                            |
-| Status         | Kotak kecil bergaris. Draf putih, Terbit hitam, selalu dengan tulisan                                                    |
-| Daftar kosong  | Kotak putus-putus dengan satu kalimat dan langkah berikutnya                                                             |
-| Catatan        | Garis kiri 6 px                                                                                                          |
-| Isian          | Label di atas, isian bergaris 1,5 px, pesan salah tepat di bawahnya                                                      |
-| Pilihan pendek | Deretan kotak yang bisa diklik, bukan daftar turun, bila pilihannya lima atau kurang                                     |
-| Dialog         | `<dialog>` bawaan browser, judul berupa pertanyaan, tombol Batal dan satu tindakan                                       |
-| Lipatan        | `<details>` bawaan browser dengan tanda + dan −                                                                          |
-| Nomor halaman  | Sepuluh isi per halaman                                                                                                  |
-| Pesan singkat  | Kotak siku di sudut, hilang sendiri                                                                                      |
-| Sedang memuat  | Garis tipis di tepi atas layar                                                                                           |
-| Halaman galat  | Kode, satu kalimat, dan satu tombol pulang                                                                               |
-| Halaman masuk  | Layar dibagi dua: lambang besar di kiri, formulir di kanan. Di HP lambang ada di atas                                    |
+| Komponen       | Bentuk                                                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Baris daftar   | Kolom kiri 210 px berisi label kecil dan nilai tebal, tengah berisi judul dan keterangan, kanan berisi status dan tombol   |
+| Urutan         | Dua tombol panah 44 px. Layar langsung berubah, fokus tetap di tombolnya, dan posisi barunya dibacakan                     |
+| Terjemahan     | Isian Inggris dan Jepang berdampingan di dalam lipatan, dengan hitungan yang sudah terisi                                  |
+| Unggah foto    | Satu kotak putus-putus yang bisa diklik atau dijatuhi file. Pesan salah menyebut nama filenya                              |
+| Status         | Kotak kecil bergaris. Draf putih, Terbit hitam, selalu dengan tulisan                                                      |
+| Daftar kosong  | Kotak putus-putus dengan satu kalimat dan langkah berikutnya                                                               |
+| Catatan        | Garis kiri 6 px                                                                                                            |
+| Isian          | Label di atas, isian bergaris 1,5 px, pesan salah tepat di bawahnya                                                        |
+| Pilihan pendek | Deretan kotak yang bisa diklik, bukan daftar turun, bila pilihannya lima atau kurang                                       |
+| Dialog         | `<dialog>` bawaan browser, judul berupa pertanyaan, tombol Batal dan satu tindakan. Menutup sendiri begitu server menjawab |
+| Lipatan        | `<details>` bawaan browser dengan tanda + dan −                                                                            |
+| Nomor halaman  | Sepuluh isi per halaman                                                                                                    |
+| Pesan singkat  | Kotak siku di sudut, hilang sendiri                                                                                        |
+| Sedang memuat  | Garis tipis di tepi atas layar                                                                                             |
+| Halaman galat  | Kode, satu kalimat, dan satu tombol pulang                                                                                 |
+| Halaman masuk  | Layar dibagi dua: lambang besar di kiri, formulir di kanan. Di HP lambang ada di atas                                      |
 
 ## 5. Tulisan
 

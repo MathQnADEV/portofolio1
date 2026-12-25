@@ -1,7 +1,8 @@
 import { Form, router } from '@inertiajs/react';
-import { useId, useState, type ChangeEvent } from 'react';
+import { useState, type ChangeEvent } from 'react';
 import { ConfirmDialog } from '@/components/panel/confirm-dialog';
 import { MoveButtons } from '@/components/panel/move-buttons';
+import { UploadBox } from '@/components/panel/upload-box';
 import { saveOrder } from '@/lib/save-order';
 import { destroy, reorder, store } from '@/routes/projects/photos';
 import type { ProjectPhoto } from '@/types';
@@ -78,7 +79,6 @@ export function ProjectPhotos({ projectId, photos }: Props) {
 }
 
 function PhotoUpload({ projectId }: { projectId: number }) {
-    const id = useId();
     const [progress, setProgress] = useState<number | null>(null);
     const [messages, setMessages] = useState<string[]>([]);
 
@@ -116,37 +116,20 @@ function PhotoUpload({ projectId }: { projectId: number }) {
     };
 
     return (
-        <div className="panel-upload">
-            <label htmlFor={id}>
-                <b>
-                    {progress === null
-                        ? 'Pilih foto, atau seret ke sini'
-                        : progress < 100
-                          ? `Mengunggah ${Math.round(progress)}%`
-                          : 'Mengecilkan foto…'}
-                </b>
-                <small id={`${id}-hint`}>
-                    JPG, PNG, atau WebP, paling besar 15 MB per foto. Foto
-                    pertama menjadi sampul.
-                </small>
-            </label>
-            {/* Menutupi seluruh kotak, jadi menyeret file ke sini ditangani browser. */}
-            <input
-                id={id}
-                type="file"
-                multiple
-                accept="image/jpeg,image/png,image/webp"
-                aria-describedby={`${id}-hint`}
-                disabled={progress !== null}
-                onChange={upload}
-            />
-            {messages.length > 0 && (
-                <ul role="alert" className="panel-field__error">
-                    {messages.map((message) => (
-                        <li key={message}>{message}</li>
-                    ))}
-                </ul>
-            )}
-        </div>
+        <UploadBox
+            title={
+                progress === null
+                    ? 'Pilih foto, atau seret ke sini'
+                    : progress < 100
+                      ? `Mengunggah ${Math.round(progress)}%`
+                      : 'Mengecilkan foto…'
+            }
+            hint="JPG, PNG, atau WebP, paling besar 15 MB per foto. Foto pertama menjadi sampul."
+            multiple
+            accept="image/jpeg,image/png,image/webp"
+            disabled={progress !== null}
+            errors={messages}
+            onChange={upload}
+        />
     );
 }

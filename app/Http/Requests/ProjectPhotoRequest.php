@@ -2,17 +2,16 @@
 
 namespace App\Http\Requests;
 
+use App\Concerns\ImageUploadRules;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\UploadedFile;
 
 class ProjectPhotoRequest extends FormRequest
 {
+    use ImageUploadRules;
+
     private const MaxPerUpload = 10;
-
-    private const MaxMegabytes = 15;
-
-    private const MaxPixels = 6000;
 
     /**
      * @return array<string, ValidationRule|array<mixed>|string>
@@ -21,13 +20,7 @@ class ProjectPhotoRequest extends FormRequest
     {
         return [
             'photos' => ['required', 'array', 'list', 'max:'.self::MaxPerUpload],
-            'photos.*' => [
-                'bail',
-                'file',
-                'mimes:jpg,jpeg,png,webp',
-                'max:'.self::MaxMegabytes * 1024,
-                'dimensions:max_width='.self::MaxPixels.',max_height='.self::MaxPixels,
-            ],
+            'photos.*' => $this->imageRules(),
         ];
     }
 
@@ -39,17 +32,11 @@ class ProjectPhotoRequest extends FormRequest
         return [
             'photos.required' => 'Pilih foto dulu.',
             'photos.max' => 'Sekali unggah paling banyak '.self::MaxPerUpload.' foto.',
-            'photos.*.file' => ':Attribute gagal diunggah.',
-            'photos.*.uploaded' => ':Attribute gagal diunggah. Ukurannya mungkin terlalu besar untuk server.',
-            'photos.*.mimes' => ':Attribute bukan foto JPG, PNG, atau WebP.',
-            'photos.*.max' => ':Attribute lebih besar dari '.self::MaxMegabytes.' MB.',
-            'photos.*.dimensions' => ':Attribute tidak bisa dibaca, atau sisinya lebih dari '.self::MaxPixels.' piksel.',
+            ...$this->uploadMessages('photos.*'),
         ];
     }
 
     /**
-     * Menyebut nama filenya, supaya jelas foto mana yang bermasalah.
-     *
      * @return array<string, string>
      */
     public function attributes(): array
@@ -57,9 +44,7 @@ class ProjectPhotoRequest extends FormRequest
         $names = [];
 
         foreach ((array) $this->file('photos') as $index => $photo) {
-            if ($photo instanceof UploadedFile) {
-                $names["photos.{$index}"] = "file \"{$photo->getClientOriginalName()}\"";
-            }
+            $names["photos.{$index}"] = $this->uploadLabel($photo);
         }
 
         return $names;

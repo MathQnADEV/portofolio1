@@ -1,5 +1,10 @@
 <?php
 
+use App\Http\Controllers\AchievementController;
+use App\Http\Controllers\AchievementPublicationController;
+use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\CertificatePdfController;
+use App\Http\Controllers\CertificatePublicationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProjectController;
 use App\Http\Controllers\ProjectPhotoController;
@@ -25,6 +30,21 @@ Route::prefix('projects/{project}')
         Route::put('photos/order', [ProjectPhotoController::class, 'reorder'])->name('photos.reorder');
         Route::delete('photos/{photo}', [ProjectPhotoController::class, 'destroy'])->name('photos.destroy');
     });
+
+Route::put('achievements/order', [AchievementController::class, 'reorder'])->name('achievements.reorder');
+Route::resource('achievements', AchievementController::class)->except('show')->whereNumber('achievement');
+Route::put('achievements/{achievement}/publication', [AchievementPublicationController::class, 'store'])
+    ->whereNumber('achievement')->name('achievements.publish');
+Route::delete('achievements/{achievement}/publication', [AchievementPublicationController::class, 'destroy'])
+    ->whereNumber('achievement')->name('achievements.unpublish');
+
+Route::resource('certificates', CertificateController::class)->except('show')->whereNumber('certificate');
+Route::get('certificates/{certificate}/pdf', CertificatePdfController::class)
+    ->whereNumber('certificate')->name('certificates.pdf');
+Route::put('certificates/{certificate}/publication', [CertificatePublicationController::class, 'store'])
+    ->whereNumber('certificate')->name('certificates.publish');
+Route::delete('certificates/{certificate}/publication', [CertificatePublicationController::class, 'destroy'])
+    ->whereNumber('certificate')->name('certificates.unpublish');
 
 Route::redirect('settings', '/admin/settings/profile');
 

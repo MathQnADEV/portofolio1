@@ -2,6 +2,7 @@
 
 namespace App\Concerns;
 
+use App\Exceptions\ActionRefused;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
@@ -37,11 +38,27 @@ trait Publishable
     /** Menerbitkan lagi yang sudah Terbit tidak mengubah waktu terbitnya. */
     public function publish(): void
     {
+        $this->ensureCanBePublished();
         $this->forceFill(['published_at' => $this->published_at ?? now()])->save();
     }
 
     public function unpublish(): void
     {
+        $this->ensureCanBeHidden();
         $this->forceFill(['published_at' => null])->save();
     }
+
+    /**
+     * Ditimpa oleh isi yang punya syarat sebelum Terbit.
+     *
+     * @throws ActionRefused
+     */
+    protected function ensureCanBePublished(): void {}
+
+    /**
+     * Ditimpa oleh isi yang dipakai isi lain, jadi tidak boleh hilang begitu saja.
+     *
+     * @throws ActionRefused
+     */
+    public function ensureCanBeHidden(): void {}
 }

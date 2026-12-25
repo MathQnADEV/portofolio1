@@ -1,4 +1,5 @@
-import { useId, useRef, type ReactNode } from 'react';
+import { router } from '@inertiajs/react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 type Props = {
     /** Tulisan tombol yang membuka dialog. */
@@ -17,6 +18,9 @@ export function ConfirmDialog({ action, label, title, text, children }: Props) {
     const dialog = useRef<HTMLDialogElement>(null);
     const cancel = useRef<HTMLButtonElement>(null);
     const titleId = useId();
+
+    // Tindakannya bisa ditolak server. Dialog ditutup supaya pesannya terbaca.
+    useEffect(() => router.on('finish', () => dialog.current?.close()), []);
 
     /** Fokus awal di Batal, supaya Enter yang tidak sengaja tidak menjalankan tindakannya. */
     function open(): void {
